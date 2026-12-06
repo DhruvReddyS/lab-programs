@@ -1,4 +1,4 @@
-# DSCC Lab Internals: Distributed Systems & Cloud Computing
+# DSCC Lab External: Distributed Systems & Cloud Computing
 
 Short, simple code + step-by-step Ubuntu instructions + real outputs for all 10 sets.
 
