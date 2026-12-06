@@ -2,7 +2,7 @@
 
 **Aim:** The server waits for exactly two clients and forwards each client's messages to the other one.
 
-> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set08/q1_one_to_one_chat` gives you all the files ready.
+> **Get the files:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set08/q1_one_to_one_chat` downloads every file for this program.
 
 ## Code
 
@@ -23,7 +23,6 @@ public class Server {
         relay(c2, c1);
     }
 
-    // forward every message from one client to the other
     static void relay(Socket from, Socket to) {
         new Thread(() -> {
             try {
@@ -56,7 +55,7 @@ public class Client {
         System.out.print("Enter your name: ");
         String name = sc.nextLine();
 
-        new Thread(() -> {                       // keeps printing messages from server
+        new Thread(() -> {
             try {
                 String msg;
                 while ((msg = in.readLine()) != null) System.out.println(msg);
@@ -86,7 +85,7 @@ mkdir set08_q1
 cd set08_q1
 ```
 
-3. Create each file with the EXACT same name and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
+3. Create each file with the exact name shown and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
 
 ```bash
 vi Server.java
@@ -140,7 +139,7 @@ Ravi: Great, see you in the lab
 (Messages typed by one client go only to the other client.)
 ```
 
-## If something goes wrong
+## Troubleshooting
 - **javac: command not found**: Java is not installed: sudo apt install -y default-jdk
 - **Address already in use**: An old server is still running. Press Ctrl+C in its terminal, or run: pkill java
 - **Connection refused**: Start the server first (Terminal 1), then the client.

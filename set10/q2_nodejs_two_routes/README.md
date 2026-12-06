@@ -2,7 +2,7 @@
 
 **Aim:** app.js answers / with a Home page and /about with an About page. Test locally, then run it on an AWS EC2 Ubuntu instance.
 
-> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set10/q2_nodejs_two_routes` gives you all the files ready.
+> **Get the files:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set10/q2_nodejs_two_routes` downloads every file for this program.
 
 ## Code
 
@@ -45,21 +45,20 @@ mkdir set10_q2
 cd set10_q2
 ```
 
-2. Create each file with the EXACT same name and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
+2. Create each file with the exact name shown and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
 
 ```bash
 vi app.js
 vi package.json
 ```
 
-3. Test locally on Ubuntu
+3. Test locally on Ubuntu, then open http://localhost:3000 and http://localhost:3000/about
 
 ```bash
 sudo apt update
 sudo apt install -y nodejs npm
 node -v
 node app.js
-# open http://localhost:3000 and http://localhost:3000/about
 ```
 
 4. Create the cloud VM (AWS console)
@@ -101,6 +100,6 @@ Server running on port 3000
 <h1>404 Page Not Found</h1>
 ```
 
-## If something goes wrong
+## Troubleshooting
 - **node: command not found**: sudo apt install -y nodejs npm
 - **Page does not open on the public IP**: Add an inbound rule for TCP port 3000 (0.0.0.0/0) in the EC2 security group.

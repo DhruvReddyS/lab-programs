@@ -9,16 +9,16 @@ public class Client {
         PrintWriter out = new PrintWriter(s.getOutputStream(), true);
         BufferedReader file = new BufferedReader(new FileReader(fileName));
 
-        out.println(fileName);                    // send file name
+        out.println(fileName);
         String line;
         while ((line = file.readLine()) != null) {
-            out.println(line);                    // send file content
+            out.println(line);
         }
         out.println("EOF");
         file.close();
 
         System.out.println("Uploaded " + fileName);
-        System.out.println(in.readLine());        // confirmation from server
+        System.out.println(in.readLine());
         s.close();
     }
 }

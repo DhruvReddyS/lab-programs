@@ -19,7 +19,7 @@ public class Server {
                     String msg;
                     while ((msg = in.readLine()) != null) {
                         System.out.println("Broadcast: " + msg);
-                        for (PrintWriter c : clients) c.println(msg);   // send to everyone
+                        for (PrintWriter c : clients) c.println(msg);
                     }
                 } catch (Exception e) { }
                 clients.remove(out);

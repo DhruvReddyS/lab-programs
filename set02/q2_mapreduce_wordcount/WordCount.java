@@ -11,10 +11,8 @@ import org.apache.hadoop.mapreduce.Reducer;
 import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
 import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
 
-// Hadoop MapReduce word count over every file in the input folder
 public class WordCount {
 
-    // Map: (offset, line) -> (word, 1)
     public static class TokenizerMapper extends Mapper<Object, Text, Text, IntWritable> {
         private final static IntWritable one = new IntWritable(1);
         private final Text word = new Text();
@@ -28,7 +26,6 @@ public class WordCount {
         }
     }
 
-    // Reduce: (word, [1,1,1...]) -> (word, total)
     public static class IntSumReducer extends Reducer<Text, IntWritable, Text, IntWritable> {
         private final IntWritable result = new IntWritable();
 

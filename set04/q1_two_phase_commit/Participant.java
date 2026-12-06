@@ -1,7 +1,6 @@
 import java.io.*;
 import java.net.*;
 
-// Run: java Participant <port> <COMMIT or ABORT>
 public class Participant {
     public static void main(String[] args) throws Exception {
         int port = Integer.parseInt(args[0]);
@@ -12,11 +11,11 @@ public class Participant {
         BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
         PrintWriter out = new PrintWriter(s.getOutputStream(), true);
 
-        System.out.println("Received: " + in.readLine());     // PREPARE
+        System.out.println("Received: " + in.readLine());
         out.println(vote);
         System.out.println("Voted: " + vote);
 
-        System.out.println("Received: " + in.readLine());     // GLOBAL_COMMIT / GLOBAL_ABORT
+        System.out.println("Received: " + in.readLine());
         s.close();
         ss.close();
     }

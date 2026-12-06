@@ -2,7 +2,7 @@
 
 **Aim:** server.js serves index.html. Test it locally, then run the same files on an AWS EC2 Ubuntu instance and open its public URL.
 
-> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set04/q2_nodejs_cloud_deploy` gives you all the files ready.
+> **Get the files:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set04/q2_nodejs_cloud_deploy` downloads every file for this program.
 
 ## Code
 
@@ -52,7 +52,7 @@ mkdir set04_q2
 cd set04_q2
 ```
 
-2. Create each file with the EXACT same name and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
+2. Create each file with the exact name shown and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
 
 ```bash
 vi server.js
@@ -60,14 +60,13 @@ vi index.html
 vi package.json
 ```
 
-3. Test locally on Ubuntu
+3. Test locally on Ubuntu, then open http://localhost:3000 in the browser
 
 ```bash
 sudo apt update
 sudo apt install -y nodejs npm
 node -v
 node server.js
-# open http://localhost:3000
 ```
 
 4. Create the cloud VM (AWS console)
@@ -127,6 +126,6 @@ Browser shows:
 </html>
 ```
 
-## If something goes wrong
+## Troubleshooting
 - **node: command not found**: sudo apt install -y nodejs npm
 - **Page does not open on the public IP**: Add an inbound rule for TCP port 3000 (0.0.0.0/0) in the EC2 security group.

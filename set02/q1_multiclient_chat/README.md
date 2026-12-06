@@ -2,7 +2,7 @@
 
 **Aim:** The server accepts many clients (one thread each). Whatever one client sends is broadcast to every connected client.
 
-> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set02/q1_multiclient_chat` gives you all the files ready.
+> **Get the files:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set02/q1_multiclient_chat` downloads every file for this program.
 
 ## Code
 
@@ -29,7 +29,7 @@ public class Server {
                     String msg;
                     while ((msg = in.readLine()) != null) {
                         System.out.println("Broadcast: " + msg);
-                        for (PrintWriter c : clients) c.println(msg);   // send to everyone
+                        for (PrintWriter c : clients) c.println(msg);
                     }
                 } catch (Exception e) { }
                 clients.remove(out);
@@ -55,7 +55,7 @@ public class Client {
         System.out.print("Enter your name: ");
         String name = sc.nextLine();
 
-        new Thread(() -> {                       // keeps printing messages from server
+        new Thread(() -> {
             try {
                 String msg;
                 while ((msg = in.readLine()) != null) System.out.println(msg);
@@ -85,7 +85,7 @@ mkdir set02_q1
 cd set02_q1
 ```
 
-3. Create each file with the EXACT same name and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
+3. Create each file with the exact name shown and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
 
 ```bash
 vi Server.java
@@ -149,7 +149,7 @@ Charlie: Hey Alice and Bob
 (Every message typed in one client appears in ALL clients = broadcast.)
 ```
 
-## If something goes wrong
+## Troubleshooting
 - **javac: command not found**: Java is not installed: sudo apt install -y default-jdk
 - **Address already in use**: An old server is still running. Press Ctrl+C in its terminal, or run: pkill java
 - **Connection refused**: Start the server first (Terminal 1), then the client.

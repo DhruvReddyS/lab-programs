@@ -12,7 +12,7 @@ public class Client {
         System.out.print("Enter your name: ");
         String name = sc.nextLine();
 
-        new Thread(() -> {                       // keeps printing messages from server
+        new Thread(() -> {
             try {
                 String msg;
                 while ((msg = in.readLine()) != null) System.out.println(msg);

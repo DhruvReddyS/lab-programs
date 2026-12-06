@@ -2,7 +2,7 @@
 
 **Aim:** Create a MySQL database on the cloud (AWS RDS), connect to it from Ubuntu, create the Employee table, insert 5 records and SELECT them.
 
-> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set03/q2_cloud_mysql_employee` gives you all the files ready.
+> **Get the files:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set03/q2_cloud_mysql_employee` downloads every file for this program.
 
 ## Code
 
@@ -11,7 +11,6 @@
 CREATE DATABASE IF NOT EXISTS company;
 USE company;
 
--- 1. Create Employee table
 CREATE TABLE Employee (
     emp_id INT PRIMARY KEY,
     name VARCHAR(50),
@@ -19,7 +18,6 @@ CREATE TABLE Employee (
     salary DECIMAL(10,2)
 );
 
--- 2. Insert 5 records
 INSERT INTO Employee VALUES
 (1, 'Arjun',  'HR',      45000.00),
 (2, 'Priya',  'IT',      65000.00),
@@ -27,7 +25,6 @@ INSERT INTO Employee VALUES
 (4, 'Sneha',  'IT',      70000.00),
 (5, 'Kiran',  'Sales',   40000.00);
 
--- 3. Retrieve with SELECT
 SELECT * FROM Employee;
 ```
 
@@ -40,7 +37,7 @@ mkdir set03_q2
 cd set03_q2
 ```
 
-2. Create each file with the EXACT same name and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
+2. Create each file with the exact name shown and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
 
 ```bash
 vi employee.sql
@@ -108,6 +105,6 @@ mysql> SELECT * FROM Employee;
 +--------+-------+------------+----------+
 ```
 
-## If something goes wrong
+## Troubleshooting
 - **Can't connect / timeout**: Add an inbound rule for port 3306 in the RDS security group and make sure Public access = Yes.
 - **Access denied**: Check the username (admin) and password you set while creating the database.

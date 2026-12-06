@@ -2,7 +2,7 @@
 
 **Aim:** The client sends the file name and the file's lines to the server. The server saves it as received_<name> and replies with a confirmation.
 
-> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set03/q1_ftp_upload` gives you all the files ready.
+> **Get the files:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set03/q1_ftp_upload` downloads every file for this program.
 
 ## Code
 
@@ -21,10 +21,10 @@ public class Server {
         BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
         PrintWriter out = new PrintWriter(s.getOutputStream(), true);
 
-        String fileName = in.readLine();                       // first line = file name
+        String fileName = in.readLine();
         PrintWriter file = new PrintWriter("received_" + fileName);
         String line;
-        while (!(line = in.readLine()).equals("EOF")) {        // file content till "EOF"
+        while (!(line = in.readLine()).equals("EOF")) {
             file.println(line);
         }
         file.close();
@@ -50,16 +50,16 @@ public class Client {
         PrintWriter out = new PrintWriter(s.getOutputStream(), true);
         BufferedReader file = new BufferedReader(new FileReader(fileName));
 
-        out.println(fileName);                    // send file name
+        out.println(fileName);
         String line;
         while ((line = file.readLine()) != null) {
-            out.println(line);                    // send file content
+            out.println(line);
         }
         out.println("EOF");
         file.close();
 
         System.out.println("Uploaded " + fileName);
-        System.out.println(in.readLine());        // confirmation from server
+        System.out.println(in.readLine());
         s.close();
     }
 }
@@ -88,7 +88,7 @@ mkdir set03_q1
 cd set03_q1
 ```
 
-3. Create each file with the EXACT same name and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
+3. Create each file with the exact name shown and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
 
 ```bash
 vi Server.java
@@ -140,7 +140,7 @@ Hello from the FTP client.
 This file is uploaded to the FTP server.
 ```
 
-## If something goes wrong
+## Troubleshooting
 - **javac: command not found**: Java is not installed: sudo apt install -y default-jdk
 - **Address already in use**: An old server is still running. Press Ctrl+C in its terminal, or run: pkill java
 - **Connection refused**: Start the server first (Terminal 1), then the client.

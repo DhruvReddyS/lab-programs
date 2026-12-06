@@ -2,7 +2,7 @@
 
 **Aim:** The server keeps a table of 5 domain names → IP addresses. The client sends a domain name over UDP and the server replies with the IP (or 'Domain not found').
 
-> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set05/q1_dns_server` gives you all the files ready.
+> **Get the files:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set05/q1_dns_server` downloads every file for this program.
 
 ## Code
 
@@ -80,7 +80,7 @@ mkdir set05_q1
 cd set05_q1
 ```
 
-3. Create each file with the EXACT same name and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
+3. Create each file with the exact name shown and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
 
 ```bash
 vi Server.java
@@ -136,7 +136,7 @@ IP Address: Domain not found
 Enter domain (or exit): exit
 ```
 
-## If something goes wrong
+## Troubleshooting
 - **javac: command not found**: Java is not installed: sudo apt install -y default-jdk
 - **Address already in use**: An old server is still running. Press Ctrl+C in its terminal, or run: pkill java
 - **Connection refused**: Start the server first (Terminal 1), then the client.

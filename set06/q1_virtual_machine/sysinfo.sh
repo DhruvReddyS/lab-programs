@@ -1,5 +1,4 @@
 #!/bin/bash
-# Run this INSIDE the virtual machine to show its system details
 
 echo "===== Hostname ====="
 hostname

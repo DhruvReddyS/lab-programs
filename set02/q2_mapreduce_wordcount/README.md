@@ -2,7 +2,7 @@
 
 **Aim:** Mapper emits (word, 1) for every word; reducer adds the 1s for each word. Input files are in input/.
 
-> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set02/q2_mapreduce_wordcount` gives you all the files ready.
+> **Get the files:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set02/q2_mapreduce_wordcount` downloads every file for this program.
 
 ## Code
 
@@ -43,10 +43,8 @@ import org.apache.hadoop.mapreduce.Reducer;
 import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
 import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
 
-// Hadoop MapReduce word count over every file in the input folder
 public class WordCount {
 
-    // Map: (offset, line) -> (word, 1)
     public static class TokenizerMapper extends Mapper<Object, Text, Text, IntWritable> {
         private final static IntWritable one = new IntWritable(1);
         private final Text word = new Text();
@@ -60,7 +58,6 @@ public class WordCount {
         }
     }
 
-    // Reduce: (word, [1,1,1...]) -> (word, total)
     public static class IntSumReducer extends Reducer<Text, IntWritable, Text, IntWritable> {
         private final IntWritable result = new IntWritable();
 
@@ -99,7 +96,7 @@ mkdir set02_q2
 cd set02_q2
 ```
 
-2. Create each file with the EXACT same name and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
+2. Create each file with the exact name shown and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
 
 ```bash
 vi mapper.py
@@ -176,7 +173,7 @@ words	1
 (same counts as Method 1)
 ```
 
-## If something goes wrong
+## Troubleshooting
 - **javac: command not found**: Java is not installed: sudo apt install -y default-jdk
 - **Address already in use**: An old server is still running. Press Ctrl+C in its terminal, or run: pkill java
 - **Connection refused**: Start the server first (Terminal 1), then the client.

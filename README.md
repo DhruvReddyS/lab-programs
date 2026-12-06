@@ -17,13 +17,13 @@ cd lab-programs
 ```
 
 ## How every Java program runs
+Go into the program folder, compile, start the server in one terminal and the client in a second terminal (new tab: Ctrl+Shift+T). Stop a server with **Ctrl+C**.
 ```bash
-cd setXX/qY_name      # go into the program folder
-javac *.java          # compile
-java Server           # Terminal 1
-java Client           # Terminal 2 (new tab: Ctrl+Shift+T)
+cd setXX/qY_name
+javac *.java
+java Server
+java Client
 ```
-Stop a server with **Ctrl+C**.
 
 ## Sets
 

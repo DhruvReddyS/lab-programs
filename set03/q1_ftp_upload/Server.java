@@ -11,10 +11,10 @@ public class Server {
         BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
         PrintWriter out = new PrintWriter(s.getOutputStream(), true);
 
-        String fileName = in.readLine();                       // first line = file name
+        String fileName = in.readLine();
         PrintWriter file = new PrintWriter("received_" + fileName);
         String line;
-        while (!(line = in.readLine()).equals("EOF")) {        // file content till "EOF"
+        while (!(line = in.readLine()).equals("EOF")) {
             file.println(line);
         }
         file.close();

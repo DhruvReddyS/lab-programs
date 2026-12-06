@@ -2,19 +2,17 @@
 
 **Aim:** Create a Library table, insert books, add an index on author and query books by author.
 
-> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set08/q2_cassandra_library` gives you all the files ready.
+> **Get the files:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set08/q2_cassandra_library` downloads every file for this program.
 
 ## Code
 
 ### library.cql
 ```sql
--- 1. Create keyspace
 CREATE KEYSPACE IF NOT EXISTS librarydb
 WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};
 
 USE librarydb;
 
--- 2. Create Library table
 CREATE TABLE IF NOT EXISTS library (
     book_id INT PRIMARY KEY,
     title TEXT,
@@ -22,20 +20,16 @@ CREATE TABLE IF NOT EXISTS library (
     price DECIMAL
 );
 
--- 3. Index on author so we can search by author
 CREATE INDEX IF NOT EXISTS author_idx ON library (author);
 
--- 4. INSERT records
 INSERT INTO library (book_id, title, author, price) VALUES (101, 'Distributed Systems', 'Tanenbaum', 650.00);
 INSERT INTO library (book_id, title, author, price) VALUES (102, 'Computer Networks', 'Tanenbaum', 720.50);
 INSERT INTO library (book_id, title, author, price) VALUES (103, 'Cloud Computing', 'Rajkumar Buyya', 540.00);
 INSERT INTO library (book_id, title, author, price) VALUES (104, 'Operating Systems', 'Galvin', 800.00);
 INSERT INTO library (book_id, title, author, price) VALUES (105, 'Mastering Cloud Computing', 'Rajkumar Buyya', 610.00);
 
--- 5. Retrieve all books
 SELECT * FROM library;
 
--- 6. Retrieve books by author
 SELECT * FROM library WHERE author = 'Tanenbaum';
 SELECT * FROM library WHERE author = 'Rajkumar Buyya';
 ```
@@ -49,19 +43,18 @@ mkdir set08_q2
 cd set08_q2
 ```
 
-2. Create each file with the EXACT same name and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
+2. Create each file with the exact name shown and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
 
 ```bash
 vi library.cql
 ```
 
-3. Start Cassandra and open cqlsh (if cqlsh is already installed in your lab, just type cqlsh)
+3. Start Cassandra, wait about one minute, then open cqlsh (if cqlsh is already installed in the lab, just type cqlsh)
 
 ```bash
 sudo apt update
 sudo apt install -y docker.io
 sudo docker run -d --name cassandra -p 9042:9042 cassandra:4.1
-# wait about 1 minute for Cassandra to start, then:
 sudo docker exec -it cassandra cqlsh
 ```
 
@@ -127,6 +120,6 @@ cqlsh:librarydb> SELECT * FROM library WHERE author = 'Rajkumar Buyya';
 (2 rows)
 ```
 
-## If something goes wrong
+## Troubleshooting
 - **Connection error / cqlsh fails**: Cassandra needs about 1 minute to start. Wait and run the cqlsh command again.
 - **permission denied (docker)**: Put sudo in front of the docker command.

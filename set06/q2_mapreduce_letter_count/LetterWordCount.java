@@ -11,8 +11,6 @@ import org.apache.hadoop.mapreduce.Reducer;
 import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
 import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
 
-// Hadoop MapReduce: count only the words that start with a given letter
-// Usage: hadoop jar lwc.jar LetterWordCount <input> <output> <letter>
 public class LetterWordCount {
 
     public static class LetterMapper extends Mapper<Object, Text, Text, IntWritable> {
@@ -28,7 +26,7 @@ public class LetterWordCount {
             StringTokenizer itr = new StringTokenizer(value.toString().toLowerCase());
             while (itr.hasMoreTokens()) {
                 String w = itr.nextToken();
-                if (w.startsWith(letter)) {          // keep only words with the given first letter
+                if (w.startsWith(letter)) {
                     word.set(w);
                     context.write(word, one);
                 }

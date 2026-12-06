@@ -2,7 +2,7 @@
 
 **Aim:** A remote Calculator object lives on the server. The client looks it up in the RMI registry and calls add, sub, mul and div as if they were local methods.
 
-> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set01/q1_rmi_calculator` gives you all the files ready.
+> **Get the files:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set01/q1_rmi_calculator` downloads every file for this program.
 
 ## Code
 
@@ -75,7 +75,7 @@ mkdir set01_q1
 cd set01_q1
 ```
 
-3. Create each file with the EXACT same name and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
+3. Create each file with the exact name shown and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
 
 ```bash
 vi Calculator.java
@@ -118,7 +118,7 @@ Multiply: 100
 Divide: 4
 ```
 
-## If something goes wrong
+## Troubleshooting
 - **javac: command not found**: Java is not installed: sudo apt install -y default-jdk
 - **Address already in use**: An old server is still running. Press Ctrl+C in its terminal, or run: pkill java
 - **Connection refused**: Start the server first (Terminal 1), then the client.

@@ -2,14 +2,13 @@
 
 **Aim:** Create a VM with Multipass (on Ubuntu), open a shell in it, and run sysinfo.sh to show its OS, CPU, memory and disk.
 
-> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set06/q1_virtual_machine` gives you all the files ready.
+> **Get the files:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set06/q1_virtual_machine` downloads every file for this program.
 
 ## Code
 
 ### sysinfo.sh
 ```bash
 #!/bin/bash
-# Run this INSIDE the virtual machine to show its system details
 
 echo "===== Hostname ====="
 hostname
@@ -40,7 +39,7 @@ mkdir set06_q1
 cd set06_q1
 ```
 
-2. Create each file with the EXACT same name and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
+2. Create each file with the exact name shown and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
 
 ```bash
 vi sysinfo.sh
@@ -134,6 +133,6 @@ Filesystem      Size  Used Avail Use% Mounted on
  CPU(s) = 2 and Mem total ~2G match the --cpus 2 --memory 2G we gave the VM.)
 ```
 
-## If something goes wrong
+## Troubleshooting
 - **multipass: command not found**: sudo snap install multipass
 - **launch failed / timed out**: Make sure virtualization (VT-x / AMD-V) is enabled in BIOS, then retry.

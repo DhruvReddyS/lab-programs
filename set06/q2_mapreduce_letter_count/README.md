@@ -2,7 +2,7 @@
 
 **Aim:** Same as word count, but the mapper only emits words that start with the given letter. input/large.txt has 5000 lines.
 
-> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set06/q2_mapreduce_letter_count` gives you all the files ready.
+> **Get the files:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set06/q2_mapreduce_letter_count` downloads every file for this program.
 
 ## Code
 
@@ -10,7 +10,7 @@
 ```python
 import sys
 
-letter = sys.argv[1] if len(sys.argv) > 1 else "d"   # letter to count
+letter = sys.argv[1] if len(sys.argv) > 1 else "d"
 
 for line in sys.stdin:
     for word in line.lower().split():
@@ -46,8 +46,6 @@ import org.apache.hadoop.mapreduce.Reducer;
 import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
 import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
 
-// Hadoop MapReduce: count only the words that start with a given letter
-// Usage: hadoop jar lwc.jar LetterWordCount <input> <output> <letter>
 public class LetterWordCount {
 
     public static class LetterMapper extends Mapper<Object, Text, Text, IntWritable> {
@@ -63,7 +61,7 @@ public class LetterWordCount {
             StringTokenizer itr = new StringTokenizer(value.toString().toLowerCase());
             while (itr.hasMoreTokens()) {
                 String w = itr.nextToken();
-                if (w.startsWith(letter)) {          // keep only words with the given first letter
+                if (w.startsWith(letter)) {
                     word.set(w);
                     context.write(word, one);
                 }
@@ -110,7 +108,7 @@ mkdir set06_q2
 cd set06_q2
 ```
 
-2. Create each file with the EXACT same name and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
+2. Create each file with the exact name shown and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
 
 ```bash
 vi mapper.py
@@ -175,7 +173,7 @@ cpu	1551
 (same counts as Method 1 for letter d)
 ```
 
-## If something goes wrong
+## Troubleshooting
 - **javac: command not found**: Java is not installed: sudo apt install -y default-jdk
 - **Address already in use**: An old server is still running. Press Ctrl+C in its terminal, or run: pkill java
 - **Connection refused**: Start the server first (Terminal 1), then the client.

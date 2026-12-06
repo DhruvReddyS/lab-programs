@@ -2,7 +2,7 @@
 
 **Aim:** Phase 1: the coordinator sends PREPARE and every participant votes. Phase 2: all voted COMMIT, so the coordinator sends GLOBAL_COMMIT.
 
-> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set04/q1_two_phase_commit` gives you all the files ready.
+> **Get the files:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set04/q1_two_phase_commit` downloads every file for this program.
 
 ## Code
 
@@ -47,7 +47,6 @@ public class Coordinator {
 import java.io.*;
 import java.net.*;
 
-// Run: java Participant <port> <COMMIT or ABORT>
 public class Participant {
     public static void main(String[] args) throws Exception {
         int port = Integer.parseInt(args[0]);
@@ -58,11 +57,11 @@ public class Participant {
         BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
         PrintWriter out = new PrintWriter(s.getOutputStream(), true);
 
-        System.out.println("Received: " + in.readLine());     // PREPARE
+        System.out.println("Received: " + in.readLine());
         out.println(vote);
         System.out.println("Voted: " + vote);
 
-        System.out.println("Received: " + in.readLine());     // GLOBAL_COMMIT / GLOBAL_ABORT
+        System.out.println("Received: " + in.readLine());
         s.close();
         ss.close();
     }
@@ -86,7 +85,7 @@ mkdir set04_q1
 cd set04_q1
 ```
 
-3. Create each file with the EXACT same name and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
+3. Create each file with the exact name shown and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
 
 ```bash
 vi Coordinator.java
@@ -151,7 +150,7 @@ Sent GLOBAL_COMMIT to Participant 3
 Transaction COMMITTED
 ```
 
-## If something goes wrong
+## Troubleshooting
 - **javac: command not found**: Java is not installed: sudo apt install -y default-jdk
 - **Address already in use**: An old server is still running. Press Ctrl+C in its terminal, or run: pkill java
 - **Connection refused**: Start the server first (Terminal 1), then the client.

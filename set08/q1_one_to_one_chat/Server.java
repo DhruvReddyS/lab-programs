@@ -13,7 +13,6 @@ public class Server {
         relay(c2, c1);
     }
 
-    // forward every message from one client to the other
     static void relay(Socket from, Socket to) {
         new Thread(() -> {
             try {
