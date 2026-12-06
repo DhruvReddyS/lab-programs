@@ -52,12 +52,12 @@ mkdir set04_q2
 cd set04_q2
 ```
 
-2. Create each file with the EXACT same name and paste its code (nano: paste = Ctrl+Shift+V, save = Ctrl+O then Enter, exit = Ctrl+X)
+2. Create each file with the EXACT same name and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
 
 ```bash
-nano server.js
-nano index.html
-nano package.json
+vi server.js
+vi index.html
+vi package.json
 ```
 
 3. Test locally on Ubuntu
@@ -84,14 +84,14 @@ chmod 400 mykey.pem
 ssh -i mykey.pem ubuntu@PUBLIC-IP
 ```
 
-6. On the instance: install Node and create the two files (paste server.js and index.html with nano)
+6. On the instance: install Node and create the two files (paste server.js and index.html with vi: i, paste, Esc, :wq)
 
 ```bash
 sudo apt update
 sudo apt install -y nodejs npm
 mkdir myapp && cd myapp
-nano server.js
-nano index.html
+vi server.js
+vi index.html
 ```
 
 7. Run it (nohup keeps it running after you close SSH)

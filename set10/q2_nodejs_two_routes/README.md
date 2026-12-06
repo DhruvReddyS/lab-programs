@@ -45,11 +45,11 @@ mkdir set10_q2
 cd set10_q2
 ```
 
-2. Create each file with the EXACT same name and paste its code (nano: paste = Ctrl+Shift+V, save = Ctrl+O then Enter, exit = Ctrl+X)
+2. Create each file with the EXACT same name and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
 
 ```bash
-nano app.js
-nano package.json
+vi app.js
+vi package.json
 ```
 
 3. Test locally on Ubuntu
@@ -75,7 +75,7 @@ node app.js
 ssh -i mykey.pem ubuntu@PUBLIC-IP
 sudo apt update
 sudo apt install -y nodejs npm
-nano app.js
+vi app.js
 nohup node app.js &
 ```
 

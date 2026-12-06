@@ -99,21 +99,21 @@ mkdir set02_q2
 cd set02_q2
 ```
 
-2. Create each file with the EXACT same name and paste its code (nano: paste = Ctrl+Shift+V, save = Ctrl+O then Enter, exit = Ctrl+X)
+2. Create each file with the EXACT same name and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
 
 ```bash
-nano mapper.py
-nano reducer.py
-nano WordCount.java
+vi mapper.py
+vi reducer.py
+vi WordCount.java
 ```
 
-3. Create the input folder with a few text files (type any sentences, or copy the ones from the Output section)
+3. Create the input folder with a few text files (in vi: i, type a few sentences, Esc, :wq)
 
 ```bash
 mkdir input
-nano input/file1.txt
-nano input/file2.txt
-nano input/file3.txt
+vi input/file1.txt
+vi input/file2.txt
+vi input/file3.txt
 ```
 
 4. Method 1 (simple, works on any Ubuntu, no Hadoop needed)

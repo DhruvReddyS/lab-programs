@@ -110,12 +110,12 @@ mkdir set06_q2
 cd set06_q2
 ```
 
-2. Create each file with the EXACT same name and paste its code (nano: paste = Ctrl+Shift+V, save = Ctrl+O then Enter, exit = Ctrl+X)
+2. Create each file with the EXACT same name and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
 
 ```bash
-nano mapper.py
-nano reducer.py
-nano LetterWordCount.java
+vi mapper.py
+vi reducer.py
+vi LetterWordCount.java
 ```
 
 3. Get the input file (input/large.txt is 5000 lines, so download it instead of typing)

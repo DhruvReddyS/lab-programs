@@ -50,10 +50,10 @@ mkdir set01_q2
 cd set01_q2
 ```
 
-2. Create each file with the EXACT same name and paste its code (nano: paste = Ctrl+Shift+V, save = Ctrl+O then Enter, exit = Ctrl+X)
+2. Create each file with the EXACT same name and paste its code (vi: press i to start typing, paste with Ctrl+Shift+V, then press Esc and type :wq and Enter to save and exit. If the pasted code gets extra spaces, type :set paste first, then i)
 
 ```bash
-nano student.cql
+vi student.cql
 ```
 
 3. Start Cassandra and open cqlsh (if cqlsh is already installed in your lab, just type cqlsh)
