@@ -2,6 +2,8 @@
 
 **Aim:** Store 3 student rows, update one cell (marks of s2), delete row s3, then display the table.
 
+> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set09/q2_bigtable_students` gives you all the files ready.
+
 ## Code
 
 ### bigtable.sh
@@ -146,3 +148,7 @@ $ cbt read student cells-per-column=1
   "info:name"                              @ 2026/12/06-12:12:47.201000
     "Priya"
 ```
+
+## If something goes wrong
+- **cbt: command not found**: Run in Google Cloud Shell, or: gcloud components install cbt
+- **PERMISSION_DENIED / API not enabled**: Run: gcloud services enable bigtable.googleapis.com bigtableadmin.googleapis.com

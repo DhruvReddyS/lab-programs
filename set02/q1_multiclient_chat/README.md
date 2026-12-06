@@ -2,6 +2,8 @@
 
 **Aim:** The server accepts many clients (one thread each). Whatever one client sends is broadcast to every connected client.
 
+> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set02/q1_multiclient_chat` gives you all the files ready.
+
 ## Code
 
 ### Server.java
@@ -68,7 +70,7 @@ public class Client {
 
 ## How to run (Ubuntu)
 
-1. Install Java (once)
+1. Open a terminal (Ctrl+Alt+T) and install Java (only once per computer; skip if java -version already works)
 
 ```bash
 sudo apt update
@@ -76,23 +78,41 @@ sudo apt install -y default-jdk
 java -version
 ```
 
-2. Compile
+2. Make a folder for this program and go into it
+
+```bash
+mkdir set02_q1
+cd set02_q1
+```
+
+3. Create each file with the EXACT same name and paste its code (nano: paste = Ctrl+Shift+V, save = Ctrl+O then Enter, exit = Ctrl+X)
+
+```bash
+nano Server.java
+nano Client.java
+```
+
+4. Compile
 
 ```bash
 javac *.java
 ```
 
-3. Terminal 1: start the server
+5. Terminal 1: start the server
 
 ```bash
 java Server
 ```
 
-4. Terminals 2, 3, 4: start clients, type a name, then type messages
+6. Terminals 2, 3, 4: start clients, type a name, then type messages
+
+   - Open a NEW terminal tab with Ctrl+Shift+T (it opens in the same folder; if not, cd into the folder again)
 
 ```bash
 java Client
 ```
+
+7. When finished, stop the server: click its terminal and press Ctrl+C
 
 ## Output
 ```text
@@ -128,3 +148,9 @@ Charlie: Hey Alice and Bob
 
 (Every message typed in one client appears in ALL clients = broadcast.)
 ```
+
+## If something goes wrong
+- **javac: command not found**: Java is not installed: sudo apt install -y default-jdk
+- **Address already in use**: An old server is still running. Press Ctrl+C in its terminal, or run: pkill java
+- **Connection refused**: Start the server first (Terminal 1), then the client.
+- **Could not find or load main class**: You are in the wrong folder, or did not compile. cd into the folder and run javac *.java again.

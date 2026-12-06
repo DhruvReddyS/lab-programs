@@ -2,6 +2,8 @@
 
 **Aim:** app.js answers / with a Home page and /about with an About page. Test locally, then run it on an AWS EC2 Ubuntu instance.
 
+> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set10/q2_nodejs_two_routes` gives you all the files ready.
+
 ## Code
 
 ### app.js
@@ -36,7 +38,21 @@ http.createServer((req, res) => {
 
 ## How to run (Ubuntu)
 
-1. Test locally on Ubuntu
+1. Open a terminal (Ctrl+Alt+T), make a folder for this program and go into it
+
+```bash
+mkdir set10_q2
+cd set10_q2
+```
+
+2. Create each file with the EXACT same name and paste its code (nano: paste = Ctrl+Shift+V, save = Ctrl+O then Enter, exit = Ctrl+X)
+
+```bash
+nano app.js
+nano package.json
+```
+
+3. Test locally on Ubuntu
 
 ```bash
 sudo apt update
@@ -46,14 +62,14 @@ node app.js
 # open http://localhost:3000 and http://localhost:3000/about
 ```
 
-2. Create the cloud VM (AWS console)
+4. Create the cloud VM (AWS console)
 
    - EC2 → Launch instance → Name: nodeapp, AMI: Ubuntu, type: t2.micro / t3.micro
    - Key pair: create one and download the .pem file
    - Network settings → Allow SSH, and Add security group rule: Custom TCP, port 3000, Source 0.0.0.0/0
    - Launch, then copy the instance's Public IPv4 address
 
-3. Connect, install Node, paste app.js and run
+5. Connect, install Node, paste app.js and run
 
 ```bash
 ssh -i mykey.pem ubuntu@PUBLIC-IP
@@ -63,7 +79,7 @@ nano app.js
 nohup node app.js &
 ```
 
-4. Open in the browser
+6. Open in the browser
 
 ```bash
 http://PUBLIC-IP:3000
@@ -84,3 +100,7 @@ Server running on port 3000
 ===== curl http://localhost:3000/xyz =====
 <h1>404 Page Not Found</h1>
 ```
+
+## If something goes wrong
+- **node: command not found**: sudo apt install -y nodejs npm
+- **Page does not open on the public IP**: Add an inbound rule for TCP port 3000 (0.0.0.0/0) in the EC2 security group.

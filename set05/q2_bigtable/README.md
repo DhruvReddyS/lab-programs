@@ -2,6 +2,8 @@
 
 **Aim:** Create a Bigtable instance, a table with two column families (personal, professional), insert 3 rows and read them back with the cbt tool.
 
+> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set05/q2_bigtable` gives you all the files ready.
+
 ## Code
 
 ### bigtable.sh
@@ -133,3 +135,7 @@ $ cbt lookup employee emp2
   "professional:salary"                    @ 2026/12/06-12:12:45.664000
     "45000"
 ```
+
+## If something goes wrong
+- **cbt: command not found**: Run in Google Cloud Shell, or: gcloud components install cbt
+- **PERMISSION_DENIED / API not enabled**: Run: gcloud services enable bigtable.googleapis.com bigtableadmin.googleapis.com

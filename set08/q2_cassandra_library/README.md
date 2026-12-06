@@ -2,6 +2,8 @@
 
 **Aim:** Create a Library table, insert books, add an index on author and query books by author.
 
+> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set08/q2_cassandra_library` gives you all the files ready.
+
 ## Code
 
 ### library.cql
@@ -40,7 +42,20 @@ SELECT * FROM library WHERE author = 'Rajkumar Buyya';
 
 ## How to run (Ubuntu)
 
-1. Start Cassandra and open cqlsh (if cqlsh is already installed in your lab, just type cqlsh)
+1. Open a terminal (Ctrl+Alt+T), make a folder for this program and go into it
+
+```bash
+mkdir set08_q2
+cd set08_q2
+```
+
+2. Create each file with the EXACT same name and paste its code (nano: paste = Ctrl+Shift+V, save = Ctrl+O then Enter, exit = Ctrl+X)
+
+```bash
+nano library.cql
+```
+
+3. Start Cassandra and open cqlsh (if cqlsh is already installed in your lab, just type cqlsh)
 
 ```bash
 sudo apt update
@@ -50,9 +65,9 @@ sudo docker run -d --name cassandra -p 9042:9042 cassandra:4.1
 sudo docker exec -it cassandra cqlsh
 ```
 
-2. Paste the commands from library.cql one by one into cqlsh
+4. Paste the commands from library.cql one by one into cqlsh
 
-3. Or run the whole file at once
+5. Or run the whole file at once
 
 ```bash
 sudo docker exec -i cassandra cqlsh < library.cql
@@ -111,3 +126,7 @@ cqlsh:librarydb> SELECT * FROM library WHERE author = 'Rajkumar Buyya';
 
 (2 rows)
 ```
+
+## If something goes wrong
+- **Connection error / cqlsh fails**: Cassandra needs about 1 minute to start. Wait and run the cqlsh command again.
+- **permission denied (docker)**: Put sudo in front of the docker command.

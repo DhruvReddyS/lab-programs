@@ -1,14 +1,29 @@
 # DSCC Lab Internals: Distributed Systems & Cloud Computing
 
-Simple code, Ubuntu run steps and real outputs for all 10 sets. Each folder has the code, a README (code + how to run + output) and `output.txt`.
+Short, simple code + step-by-step Ubuntu instructions + real outputs for all 10 sets.
 
-**Website:** https://dhruvreddys.github.io/lab-programs/
+**Website (easiest to use):** https://dhruvreddys.github.io/lab-programs/
 
 ## One-time setup on Ubuntu
 ```bash
 sudo apt update
 sudo apt install -y default-jdk nodejs npm python3
 ```
+
+## Get all the files
+```bash
+git clone https://github.com/DhruvReddyS/lab-programs.git
+cd lab-programs
+```
+
+## How every Java program runs
+```bash
+cd setXX/qY_name      # go into the program folder
+javac *.java          # compile
+java Server           # Terminal 1
+java Client           # Terminal 2 (new tab: Ctrl+Shift+T)
+```
+Stop a server with **Ctrl+C**.
 
 ## Sets
 
@@ -36,4 +51,4 @@ sudo apt install -y default-jdk nodejs npm python3
 | DNS (Set 5) | 9876 (UDP) |
 | Node.js (Sets 4, 10) | 3000 |
 
-**Tips:** run every Java program from inside its own folder. If you see `Address already in use`, an old server is still running: press Ctrl+C in that terminal (or run `pkill java`).
+**Address already in use?** An old server is still running: press Ctrl+C in that terminal (or run `pkill java`).

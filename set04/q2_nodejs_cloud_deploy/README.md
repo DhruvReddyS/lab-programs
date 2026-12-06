@@ -2,6 +2,8 @@
 
 **Aim:** server.js serves index.html. Test it locally, then run the same files on an AWS EC2 Ubuntu instance and open its public URL.
 
+> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set04/q2_nodejs_cloud_deploy` gives you all the files ready.
+
 ## Code
 
 ### server.js
@@ -43,7 +45,22 @@ http.createServer((req, res) => {
 
 ## How to run (Ubuntu)
 
-1. Test locally on Ubuntu
+1. Open a terminal (Ctrl+Alt+T), make a folder for this program and go into it
+
+```bash
+mkdir set04_q2
+cd set04_q2
+```
+
+2. Create each file with the EXACT same name and paste its code (nano: paste = Ctrl+Shift+V, save = Ctrl+O then Enter, exit = Ctrl+X)
+
+```bash
+nano server.js
+nano index.html
+nano package.json
+```
+
+3. Test locally on Ubuntu
 
 ```bash
 sudo apt update
@@ -53,21 +70,21 @@ node server.js
 # open http://localhost:3000
 ```
 
-2. Create the cloud VM (AWS console)
+4. Create the cloud VM (AWS console)
 
    - EC2 → Launch instance → Name: nodeapp, AMI: Ubuntu, type: t2.micro / t3.micro
    - Key pair: create one and download the .pem file
    - Network settings → Allow SSH, and Add security group rule: Custom TCP, port 3000, Source 0.0.0.0/0
    - Launch, then copy the instance's Public IPv4 address
 
-3. Connect to the instance
+5. Connect to the instance
 
 ```bash
 chmod 400 mykey.pem
 ssh -i mykey.pem ubuntu@PUBLIC-IP
 ```
 
-4. On the instance: install Node and create the two files (paste server.js and index.html with nano)
+6. On the instance: install Node and create the two files (paste server.js and index.html with nano)
 
 ```bash
 sudo apt update
@@ -77,13 +94,13 @@ nano server.js
 nano index.html
 ```
 
-5. Run it (nohup keeps it running after you close SSH)
+7. Run it (nohup keeps it running after you close SSH)
 
 ```bash
 nohup node server.js &
 ```
 
-6. Open in the browser
+8. Open in the browser
 
 ```bash
 http://PUBLIC-IP:3000
@@ -109,3 +126,7 @@ Browser shows:
 </body>
 </html>
 ```
+
+## If something goes wrong
+- **node: command not found**: sudo apt install -y nodejs npm
+- **Page does not open on the public IP**: Add an inbound rule for TCP port 3000 (0.0.0.0/0) in the EC2 security group.

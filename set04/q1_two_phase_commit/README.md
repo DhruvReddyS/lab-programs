@@ -2,6 +2,8 @@
 
 **Aim:** Phase 1: the coordinator sends PREPARE and every participant votes. Phase 2: all voted COMMIT, so the coordinator sends GLOBAL_COMMIT.
 
+> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set04/q1_two_phase_commit` gives you all the files ready.
+
 ## Code
 
 ### Coordinator.java
@@ -69,7 +71,7 @@ public class Participant {
 
 ## How to run (Ubuntu)
 
-1. Install Java (once)
+1. Open a terminal (Ctrl+Alt+T) and install Java (only once per computer; skip if java -version already works)
 
 ```bash
 sudo apt update
@@ -77,13 +79,29 @@ sudo apt install -y default-jdk
 java -version
 ```
 
-2. Compile
+2. Make a folder for this program and go into it
+
+```bash
+mkdir set04_q1
+cd set04_q1
+```
+
+3. Create each file with the EXACT same name and paste its code (nano: paste = Ctrl+Shift+V, save = Ctrl+O then Enter, exit = Ctrl+X)
+
+```bash
+nano Coordinator.java
+nano Participant.java
+```
+
+4. Compile
 
 ```bash
 javac *.java
 ```
 
-3. Terminals 1, 2, 3: start three participants (all vote COMMIT)
+5. Terminals 1, 2, 3: start three participants (all vote COMMIT)
+
+   - Open a NEW terminal tab with Ctrl+Shift+T (it opens in the same folder; if not, cd into the folder again)
 
 ```bash
 java Participant 7001 COMMIT
@@ -91,11 +109,15 @@ java Participant 7002 COMMIT
 java Participant 7003 COMMIT
 ```
 
-4. Terminal 4: start the coordinator
+6. Terminal 4: start the coordinator
+
+   - Open a NEW terminal tab with Ctrl+Shift+T (it opens in the same folder; if not, cd into the folder again)
 
 ```bash
 java Coordinator
 ```
+
+7. When finished, stop the server: click its terminal and press Ctrl+C
 
 ## Output
 ```text
@@ -128,3 +150,9 @@ Sent GLOBAL_COMMIT to Participant 2
 Sent GLOBAL_COMMIT to Participant 3
 Transaction COMMITTED
 ```
+
+## If something goes wrong
+- **javac: command not found**: Java is not installed: sudo apt install -y default-jdk
+- **Address already in use**: An old server is still running. Press Ctrl+C in its terminal, or run: pkill java
+- **Connection refused**: Start the server first (Terminal 1), then the client.
+- **Could not find or load main class**: You are in the wrong folder, or did not compile. cd into the folder and run javac *.java again.

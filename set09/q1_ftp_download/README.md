@@ -2,6 +2,8 @@
 
 **Aim:** The client asks for a file name. If the file exists on the server it is sent and saved as downloaded_<name>; otherwise the server replies NOT_FOUND and the client prints an error.
 
+> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set09/q1_ftp_download` gives you all the files ready.
+
 ## Code
 
 ### Server.java
@@ -78,7 +80,7 @@ It was downloaded by the FTP client.
 
 ## How to run (Ubuntu)
 
-1. Install Java (once)
+1. Open a terminal (Ctrl+Alt+T) and install Java (only once per computer; skip if java -version already works)
 
 ```bash
 sudo apt update
@@ -86,29 +88,48 @@ sudo apt install -y default-jdk
 java -version
 ```
 
-2. Compile
+2. Make a folder for this program and go into it
+
+```bash
+mkdir set09_q1
+cd set09_q1
+```
+
+3. Create each file with the EXACT same name and paste its code (nano: paste = Ctrl+Shift+V, save = Ctrl+O then Enter, exit = Ctrl+X)
+
+```bash
+nano Server.java
+nano Client.java
+nano notes.txt
+```
+
+4. Compile
 
 ```bash
 javac *.java
 ```
 
-3. Terminal 1: start the server (in the folder that has notes.txt)
+5. Terminal 1: start the server (in the folder that has notes.txt)
 
 ```bash
 java Server
 ```
 
-4. Terminal 2: run the client and type notes.txt (exists)
+6. Terminal 2: run the client and type notes.txt (exists)
+
+   - Open a NEW terminal tab with Ctrl+Shift+T (it opens in the same folder; if not, cd into the folder again)
 
 ```bash
 java Client
 ```
 
-5. Run the client again and type a missing file, e.g. report.pdf
+7. Run the client again and type a missing file, e.g. report.pdf
 
 ```bash
 java Client
 ```
+
+8. When finished, stop the server: click its terminal and press Ctrl+C
 
 ## Output
 ```text
@@ -131,3 +152,9 @@ It was downloaded by the FTP client.
 Enter file name to download: report.pdf
 Error: File not found on server
 ```
+
+## If something goes wrong
+- **javac: command not found**: Java is not installed: sudo apt install -y default-jdk
+- **Address already in use**: An old server is still running. Press Ctrl+C in its terminal, or run: pkill java
+- **Connection refused**: Start the server first (Terminal 1), then the client.
+- **Could not find or load main class**: You are in the wrong folder, or did not compile. cd into the folder and run javac *.java again.

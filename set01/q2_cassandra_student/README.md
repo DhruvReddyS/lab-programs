@@ -2,6 +2,8 @@
 
 **Aim:** Create a keyspace and a Student table, then run INSERT, SELECT, UPDATE and DELETE in cqlsh.
 
+> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set01/q2_cassandra_student` gives you all the files ready.
+
 ## Code
 
 ### student.cql
@@ -41,7 +43,20 @@ SELECT * FROM student;
 
 ## How to run (Ubuntu)
 
-1. Start Cassandra and open cqlsh (if cqlsh is already installed in your lab, just type cqlsh)
+1. Open a terminal (Ctrl+Alt+T), make a folder for this program and go into it
+
+```bash
+mkdir set01_q2
+cd set01_q2
+```
+
+2. Create each file with the EXACT same name and paste its code (nano: paste = Ctrl+Shift+V, save = Ctrl+O then Enter, exit = Ctrl+X)
+
+```bash
+nano student.cql
+```
+
+3. Start Cassandra and open cqlsh (if cqlsh is already installed in your lab, just type cqlsh)
 
 ```bash
 sudo apt update
@@ -51,9 +66,9 @@ sudo docker run -d --name cassandra -p 9042:9042 cassandra:4.1
 sudo docker exec -it cassandra cqlsh
 ```
 
-2. Paste the commands from student.cql one by one into cqlsh
+4. Paste the commands from student.cql one by one into cqlsh
 
-3. Or run the whole file at once
+5. Or run the whole file at once
 
 ```bash
 sudo docker exec -i cassandra cqlsh < student.cql
@@ -118,3 +133,7 @@ cqlsh:college> SELECT * FROM student;
 
 (3 rows)
 ```
+
+## If something goes wrong
+- **Connection error / cqlsh fails**: Cassandra needs about 1 minute to start. Wait and run the cqlsh command again.
+- **permission denied (docker)**: Put sudo in front of the docker command.

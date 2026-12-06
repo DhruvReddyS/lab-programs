@@ -2,6 +2,8 @@
 
 **Aim:** Same as word count, but the mapper only emits words that start with the given letter. input/large.txt has 5000 lines.
 
+> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set06/q2_mapreduce_letter_count` gives you all the files ready.
+
 ## Code
 
 ### mapper.py
@@ -101,19 +103,41 @@ public class LetterWordCount {
 
 ## How to run (Ubuntu)
 
-1. Method 1 (simple, no Hadoop needed): letter d
+1. Open a terminal (Ctrl+Alt+T), make a folder for this program and go into it
+
+```bash
+mkdir set06_q2
+cd set06_q2
+```
+
+2. Create each file with the EXACT same name and paste its code (nano: paste = Ctrl+Shift+V, save = Ctrl+O then Enter, exit = Ctrl+X)
+
+```bash
+nano mapper.py
+nano reducer.py
+nano LetterWordCount.java
+```
+
+3. Get the input file (input/large.txt is 5000 lines, so download it instead of typing)
+
+```bash
+mkdir input
+wget -O input/large.txt https://raw.githubusercontent.com/DhruvReddyS/lab-programs/main/set06/q2_mapreduce_letter_count/input/large.txt
+```
+
+4. Method 1 (simple, no Hadoop needed): letter d
 
 ```bash
 cat input/large.txt | python3 mapper.py d | sort | python3 reducer.py
 ```
 
-2. Any other letter, e.g. c
+5. Any other letter, e.g. c
 
 ```bash
 cat input/large.txt | python3 mapper.py c | sort | python3 reducer.py
 ```
 
-3. Method 2 (if Hadoop is installed)
+6. Method 2 (if Hadoop is installed)
 
 ```bash
 javac -cp $(hadoop classpath) LetterWordCount.java
@@ -123,6 +147,8 @@ hdfs dfs -put input/large.txt /lc_input
 hadoop jar lwc.jar LetterWordCount /lc_input /lc_output d
 hdfs dfs -cat /lc_output/part-r-00000
 ```
+
+7. When finished, stop the server: click its terminal and press Ctrl+C
 
 ## Output
 ```text
@@ -148,3 +174,9 @@ cpu	1551
 ... INFO mapreduce.Job: Job job_local329399015_0001 completed successfully
 (same counts as Method 1 for letter d)
 ```
+
+## If something goes wrong
+- **javac: command not found**: Java is not installed: sudo apt install -y default-jdk
+- **Address already in use**: An old server is still running. Press Ctrl+C in its terminal, or run: pkill java
+- **Connection refused**: Start the server first (Terminal 1), then the client.
+- **Could not find or load main class**: You are in the wrong folder, or did not compile. cd into the folder and run javac *.java again.

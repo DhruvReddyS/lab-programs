@@ -2,6 +2,8 @@
 
 **Aim:** The client sends the file name and the file's lines to the server. The server saves it as received_<name> and replies with a confirmation.
 
+> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set03/q1_ftp_upload` gives you all the files ready.
+
 ## Code
 
 ### Server.java
@@ -71,7 +73,7 @@ This file is uploaded to the FTP server.
 
 ## How to run (Ubuntu)
 
-1. Install Java (once)
+1. Open a terminal (Ctrl+Alt+T) and install Java (only once per computer; skip if java -version already works)
 
 ```bash
 sudo apt update
@@ -79,29 +81,48 @@ sudo apt install -y default-jdk
 java -version
 ```
 
-2. Compile
+2. Make a folder for this program and go into it
+
+```bash
+mkdir set03_q1
+cd set03_q1
+```
+
+3. Create each file with the EXACT same name and paste its code (nano: paste = Ctrl+Shift+V, save = Ctrl+O then Enter, exit = Ctrl+X)
+
+```bash
+nano Server.java
+nano Client.java
+nano sample.txt
+```
+
+4. Compile
 
 ```bash
 javac *.java
 ```
 
-3. Terminal 1: start the server
+5. Terminal 1: start the server
 
 ```bash
 java Server
 ```
 
-4. Terminal 2: run the client (uploads sample.txt)
+6. Terminal 2: run the client (uploads sample.txt)
+
+   - Open a NEW terminal tab with Ctrl+Shift+T (it opens in the same folder; if not, cd into the folder again)
 
 ```bash
 java Client
 ```
 
-5. Check the uploaded file
+7. Check the uploaded file
 
 ```bash
 cat received_sample.txt
 ```
+
+8. When finished, stop the server: click its terminal and press Ctrl+C
 
 ## Output
 ```text
@@ -118,3 +139,9 @@ Server: sample.txt received successfully
 Hello from the FTP client.
 This file is uploaded to the FTP server.
 ```
+
+## If something goes wrong
+- **javac: command not found**: Java is not installed: sudo apt install -y default-jdk
+- **Address already in use**: An old server is still running. Press Ctrl+C in its terminal, or run: pkill java
+- **Connection refused**: Start the server first (Terminal 1), then the client.
+- **Could not find or load main class**: You are in the wrong folder, or did not compile. cd into the folder and run javac *.java again.

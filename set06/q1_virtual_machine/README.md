@@ -2,6 +2,8 @@
 
 **Aim:** Create a VM with Multipass (on Ubuntu), open a shell in it, and run sysinfo.sh to show its OS, CPU, memory and disk.
 
+> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set06/q1_virtual_machine` gives you all the files ready.
+
 ## Code
 
 ### sysinfo.sh
@@ -31,33 +33,46 @@ hostname -I
 
 ## How to run (Ubuntu)
 
-1. Install Multipass on the Ubuntu host
+1. Open a terminal (Ctrl+Alt+T), make a folder for this program and go into it
+
+```bash
+mkdir set06_q1
+cd set06_q1
+```
+
+2. Create each file with the EXACT same name and paste its code (nano: paste = Ctrl+Shift+V, save = Ctrl+O then Enter, exit = Ctrl+X)
+
+```bash
+nano sysinfo.sh
+```
+
+3. Install Multipass on the Ubuntu host
 
 ```bash
 sudo snap install multipass
 ```
 
-2. Create the VM (2 CPUs, 2 GB RAM, 10 GB disk)
+4. Create the VM (2 CPUs, 2 GB RAM, 10 GB disk)
 
 ```bash
 multipass launch --name labvm --cpus 2 --memory 2G --disk 10G
 multipass list
 ```
 
-3. Copy the script into the VM and connect (console)
+5. Copy the script into the VM and connect (console)
 
 ```bash
 multipass transfer sysinfo.sh labvm:
 multipass shell labvm
 ```
 
-4. Inside the VM
+6. Inside the VM
 
 ```bash
 bash sysinfo.sh
 ```
 
-5. Or the same details one by one
+7. Or the same details one by one
 
 ```bash
 cat /etc/os-release
@@ -67,7 +82,7 @@ free -h
 df -h
 ```
 
-6. Exit and clean up
+8. Exit and clean up
 
 ```bash
 exit
@@ -75,7 +90,7 @@ multipass delete labvm
 multipass purge
 ```
 
-7. Using VirtualBox instead (GUI)
+9. Using VirtualBox instead (GUI)
 
    - sudo apt install -y virtualbox, open VirtualBox → New
    - Name: labvm, ISO: Ubuntu Server .iso, RAM 2048 MB, 2 CPUs, disk 10 GB → Finish → Start
@@ -118,3 +133,7 @@ Filesystem      Size  Used Avail Use% Mounted on
 (Sample output: CPU model, IP and memory numbers depend on your lab machine.
  CPU(s) = 2 and Mem total ~2G match the --cpus 2 --memory 2G we gave the VM.)
 ```
+
+## If something goes wrong
+- **multipass: command not found**: sudo snap install multipass
+- **launch failed / timed out**: Make sure virtualization (VT-x / AMD-V) is enabled in BIOS, then retry.

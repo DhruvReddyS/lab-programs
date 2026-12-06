@@ -2,6 +2,8 @@
 
 **Aim:** Connect to a cloud MySQL database (AWS RDS), create a Product table and show the table after INSERT, UPDATE and DELETE.
 
+> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set07/q2_cloud_mysql_product` gives you all the files ready.
+
 ## Code
 
 ### product.sql
@@ -37,7 +39,20 @@ SELECT * FROM Product;
 
 ## How to run (Ubuntu)
 
-1. Create the cloud database (AWS console)
+1. Open a terminal (Ctrl+Alt+T), make a folder for this program and go into it
+
+```bash
+mkdir set07_q2
+cd set07_q2
+```
+
+2. Create each file with the EXACT same name and paste its code (nano: paste = Ctrl+Shift+V, save = Ctrl+O then Enter, exit = Ctrl+X)
+
+```bash
+nano product.sql
+```
+
+3. Create the cloud database (AWS console)
 
    - RDS → Create database → Standard create → MySQL → Templates: Free tier
    - DB instance identifier: labdb, Master username: admin, set a password
@@ -45,20 +60,20 @@ SELECT * FROM Product;
    - Create. Wait until Status = Available, then copy the Endpoint
    - Open its VPC security group → Edit inbound rules → Add rule: MYSQL/Aurora (3306), Source: My IP (or 0.0.0.0/0 for the lab)
 
-2. Install the MySQL client on Ubuntu
+4. Install the MySQL client on Ubuntu
 
 ```bash
 sudo apt update
 sudo apt install -y mysql-client
 ```
 
-3. Connect (replace ENDPOINT) and paste product.sql
+5. Connect (replace ENDPOINT) and paste product.sql
 
 ```bash
 mysql -h ENDPOINT -P 3306 -u admin -p
 ```
 
-4. Or run the whole file at once
+6. Or run the whole file at once
 
 ```bash
 mysql -h ENDPOINT -P 3306 -u admin -p -t < product.sql
@@ -122,3 +137,7 @@ mysql> SELECT * FROM Product;
 |          3 | Notebook | Stationery  |    60.00 |      200 |
 +------------+----------+-------------+----------+----------+
 ```
+
+## If something goes wrong
+- **Can't connect / timeout**: Add an inbound rule for port 3306 in the RDS security group and make sure Public access = Yes.
+- **Access denied**: Check the username (admin) and password you set while creating the database.

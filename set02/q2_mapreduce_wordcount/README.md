@@ -2,6 +2,8 @@
 
 **Aim:** Mapper emits (word, 1) for every word; reducer adds the 1s for each word. Input files are in input/.
 
+> **Shortcut:** `git clone https://github.com/DhruvReddyS/lab-programs.git && cd lab-programs/set02/q2_mapreduce_wordcount` gives you all the files ready.
+
 ## Code
 
 ### mapper.py
@@ -90,20 +92,44 @@ public class WordCount {
 
 ## How to run (Ubuntu)
 
-1. Method 1 (simple, works on any Ubuntu, no Hadoop needed)
+1. Open a terminal (Ctrl+Alt+T), make a folder for this program and go into it
+
+```bash
+mkdir set02_q2
+cd set02_q2
+```
+
+2. Create each file with the EXACT same name and paste its code (nano: paste = Ctrl+Shift+V, save = Ctrl+O then Enter, exit = Ctrl+X)
+
+```bash
+nano mapper.py
+nano reducer.py
+nano WordCount.java
+```
+
+3. Create the input folder with a few text files (type any sentences, or copy the ones from the Output section)
+
+```bash
+mkdir input
+nano input/file1.txt
+nano input/file2.txt
+nano input/file3.txt
+```
+
+4. Method 1 (simple, works on any Ubuntu, no Hadoop needed)
 
 ```bash
 cat input/*.txt | python3 mapper.py | sort | python3 reducer.py
 ```
 
-2. Method 2 (if Hadoop is installed): compile the Java version
+5. Method 2 (if Hadoop is installed): compile the Java version
 
 ```bash
 javac -cp $(hadoop classpath) WordCount.java
 jar cf wc.jar WordCount*.class
 ```
 
-3. Copy input to HDFS and run
+6. Copy input to HDFS and run
 
 ```bash
 hdfs dfs -mkdir -p /wc_input
@@ -112,12 +138,14 @@ hadoop jar wc.jar WordCount /wc_input /wc_output
 hdfs dfs -cat /wc_output/part-r-00000
 ```
 
-4. (Hadoop in local mode, no HDFS) works too
+7. (Hadoop in local mode, no HDFS) works too
 
 ```bash
 hadoop jar wc.jar WordCount input output
 cat output/part-r-00000
 ```
+
+8. When finished, stop the server: click its terminal and press Ctrl+C
 
 ## Output
 ```text
@@ -147,3 +175,9 @@ words	1
 ... INFO mapreduce.Job: Job job_local1042094821_0001 completed successfully
 (same counts as Method 1)
 ```
+
+## If something goes wrong
+- **javac: command not found**: Java is not installed: sudo apt install -y default-jdk
+- **Address already in use**: An old server is still running. Press Ctrl+C in its terminal, or run: pkill java
+- **Connection refused**: Start the server first (Terminal 1), then the client.
+- **Could not find or load main class**: You are in the wrong folder, or did not compile. cd into the folder and run javac *.java again.
