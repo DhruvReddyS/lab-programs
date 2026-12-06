@@ -25,6 +25,18 @@ code,pre{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,"Ubuntu Mono",
 .iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;height:36px;min-width:36px;cursor:pointer;font-size:16px}
 #menu{display:none}
 
+.ai{display:flex;gap:6px;align-items:center}
+.ai a{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--chip);display:grid;place-items:center;position:relative;transition:.15s}
+.ai a:hover{border-color:var(--accent);transform:translateY(-1px)}
+.ai img{width:20px;height:20px;border-radius:4px}
+.ai a span{display:none;font-size:12px;font-weight:700}
+.ai a.noimg img{display:none}.ai a.noimg span{display:block}
+.ai a:hover:after{content:attr(data-name);position:absolute;top:40px;left:50%;transform:translateX(-50%);background:#000;color:#fff;font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap;z-index:30}
+.aiside{display:none;padding:2px 12px 12px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.aiside h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.aiside .ai{flex-wrap:wrap}
+.top .ai{margin-left:4px}
+@media (max-width:1200px){.top .ai a:nth-child(n+6){display:none}.aiside{display:block}}
 /* sidebar */
 .side{position:fixed;top:58px;bottom:0;left:0;width:290px;background:var(--side);border-right:1px solid var(--line);overflow-y:auto;padding:14px 10px 40px;z-index:15}
 .grp{margin-top:12px}.grp:first-child{margin-top:0}
@@ -112,6 +124,8 @@ td,th{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left} th{b
   .brand span.t{display:none}
   h1{font-size:23px}
   .kbd{display:none}
+  .top .ai{display:none}
+  .aiside{display:block}
 }
 </style>
 </head>
@@ -124,6 +138,7 @@ td,th{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left} th{b
     <input id="q" type="search" placeholder="Search: rmi, chat, ftp, 2pc, dns, mysql, set 5..." autocomplete="off">
     <span class="kbd">/</span>
   </div>
+  <div class="ai" id="aitop"></div>
 </div>
 <div class="scrim" id="scrim"></div>
 <aside class="side" id="side"></aside>
@@ -135,6 +150,22 @@ const DATA = [{"id": "set01-q1", "set": "Set 1", "setn": 1, "q": 1, "title": "RM
 const $ = s => document.querySelector(s);
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+
+/* ---------- AI quick links ---------- */
+const AI = [
+  ['ChatGPT','https://chatgpt.com','chatgpt.com','GP'],
+  ['Claude','https://claude.ai','claude.ai','C'],
+  ['DeepSeek','https://chat.deepseek.com','deepseek.com','DS'],
+  ['LMArena (free, many models)','https://lmarena.ai','lmarena.ai','LA'],
+  ['Gemini','https://gemini.google.com','gemini.google.com','G'],
+  ['Perplexity','https://www.perplexity.ai','perplexity.ai','P'],
+  ['Grok','https://grok.com','grok.com','X'],
+  ['Qwen','https://chat.qwen.ai','qwen.ai','Q'],
+  ['Le Chat (Mistral)','https://chat.mistral.ai','mistral.ai','M'],
+  ['HuggingChat (free)','https://huggingface.co/chat','huggingface.co','HF'],
+];
+const aiHtml = AI.map(([n,u,d,l]) => `<a href="${u}" target="_blank" rel="noopener" data-name="${n}" aria-label="${n}"><img src="https://www.google.com/s2/favicons?domain=${d}&sz=64" alt="" onerror="this.parentElement.classList.add('noimg')"><span>${l}</span></a>`).join('');
+$('#aitop').innerHTML = aiHtml;
 
 /* ---------- tiny syntax highlighter ---------- */
 const KW = {
@@ -179,7 +210,7 @@ function matches(p, raw) {
 }
 function renderSide() {
   const q = $('#q').value, cur = location.hash.slice(1) || DATA[0].id;
-  let html = '', n = 0;
+  let html = `<div class="aiside"><h4>AI chat</h4><div class="ai">${aiHtml}</div></div>`, n = 0;
   for (let s = 1; s <= 10; s++) {
     const items = DATA.filter(p => p.setn === s && matches(p, q));
     if (!items.length) continue;
