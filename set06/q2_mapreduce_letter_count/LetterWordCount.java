@@ -1,60 +1,37 @@
 import java.io.IOException;
-import java.util.StringTokenizer;
-
 import org.apache.hadoop.conf.Configuration;
 import org.apache.hadoop.fs.Path;
-import org.apache.hadoop.io.IntWritable;
-import org.apache.hadoop.io.Text;
-import org.apache.hadoop.mapreduce.Job;
-import org.apache.hadoop.mapreduce.Mapper;
-import org.apache.hadoop.mapreduce.Reducer;
+import org.apache.hadoop.io.*;
+import org.apache.hadoop.mapreduce.*;
 import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
 import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
 
 public class LetterWordCount {
 
-    public static class LetterMapper extends Mapper<Object, Text, Text, IntWritable> {
-        private final static IntWritable one = new IntWritable(1);
-        private final Text word = new Text();
-        private String letter;
-
-        protected void setup(Context context) {
-            letter = context.getConfiguration().get("start.letter", "d").toLowerCase();
-        }
-
+    public static class Map extends Mapper<Object, Text, Text, IntWritable> {
         public void map(Object key, Text value, Context context) throws IOException, InterruptedException {
-            StringTokenizer itr = new StringTokenizer(value.toString().toLowerCase());
-            while (itr.hasMoreTokens()) {
-                String w = itr.nextToken();
-                if (w.startsWith(letter)) {
-                    word.set(w);
-                    context.write(word, one);
-                }
+            String letter = context.getConfiguration().get("letter");
+            for (String word : value.toString().toLowerCase().split("\\s+")) {
+                if (word.startsWith(letter)) context.write(new Text(word), new IntWritable(1));
             }
         }
     }
 
-    public static class IntSumReducer extends Reducer<Text, IntWritable, Text, IntWritable> {
-        private final IntWritable result = new IntWritable();
-
+    public static class Reduce extends Reducer<Text, IntWritable, Text, IntWritable> {
         public void reduce(Text key, Iterable<IntWritable> values, Context context) throws IOException, InterruptedException {
             int sum = 0;
-            for (IntWritable val : values) {
-                sum += val.get();
-            }
-            result.set(sum);
-            context.write(key, result);
+            for (IntWritable v : values) sum += v.get();
+            context.write(key, new IntWritable(sum));
         }
     }
 
     public static void main(String[] args) throws Exception {
         Configuration conf = new Configuration();
-        conf.set("start.letter", args.length > 2 ? args[2] : "d");
+        conf.set("letter", args[2]);
         Job job = Job.getInstance(conf, "letter word count");
         job.setJarByClass(LetterWordCount.class);
-        job.setMapperClass(LetterMapper.class);
-        job.setCombinerClass(IntSumReducer.class);
-        job.setReducerClass(IntSumReducer.class);
+        job.setMapperClass(Map.class);
+        job.setReducerClass(Reduce.class);
         job.setOutputKeyClass(Text.class);
         job.setOutputValueClass(IntWritable.class);
         FileInputFormat.addInputPath(job, new Path(args[0]));
