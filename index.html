@@ -4,7 +4,8 @@
 <style>
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1115;color:#e6e6e6;line-height:1.5}
 header{padding:24px 20px 8px;max-width:960px;margin:auto} h1{margin:0 0 4px;font-size:26px} header p{margin:0;color:#9aa4b2}
-nav{position:sticky;top:0;background:#0f1115ee;backdrop-filter:blur(6px);border-bottom:1px solid #222;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;z-index:2}
+header{padding-bottom:0} .top{position:sticky;top:0;background:#0f1115f2;backdrop-filter:blur(6px);border-bottom:1px solid #222;z-index:2;padding-top:10px}
+nav{padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;z-index:2}
 nav a{color:#cbd5e1;text-decoration:none;padding:4px 10px;border:1px solid #2a2f3a;border-radius:999px;font-size:14px} nav a:hover{background:#1c2130}
 main{max-width:960px;margin:auto;padding:0 20px 60px} h2{margin:28px 0 10px;font-size:22px;color:#7dd3fc} h3{font-size:15px;color:#9aa4b2;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.05em}
 details.q{background:#161a22;border:1px solid #262b36;border-radius:10px;margin:10px 0;padding:0 16px} summary{cursor:pointer;padding:14px 0;font-size:17px}
@@ -12,10 +13,14 @@ details.q{background:#161a22;border:1px solid #262b36;border-radius:10px;margin:
 .fh{display:flex;justify-content:space-between;align-items:center;background:#1e2330;padding:4px 10px;font-size:13px;color:#9aa4b2;font-family:ui-monospace,Menlo,monospace}
 button{background:#2b3345;color:#e6e6e6;border:0;border-radius:6px;padding:3px 10px;cursor:pointer;font-size:12px} button:hover{background:#3a4560}
 pre{margin:0;padding:12px;overflow-x:auto;background:#0b0d12;font-size:13.5px} code{font-family:ui-monospace,Menlo,Consolas,monospace}
-pre.out{border:1px solid #23412f;border-radius:8px;background:#08130d;color:#b7f7c8;margin-bottom:16px} ol li{margin:8px 0} ul li{margin:2px 0;color:#cbd5e1}
+pre.out{border:1px solid #23412f;border-radius:8px;background:#08130d;color:#b7f7c8;margin-bottom:16px} ol li{margin:8px 0}
+.sb{max-width:960px;margin:0 auto;padding:0 20px;display:flex;gap:10px;align-items:center}
+#q{flex:1;padding:11px 14px;font-size:16px;border-radius:10px;border:1px solid #2f3747;background:#161a22;color:#e6e6e6;outline:none} #q:focus{border-color:#7dd3fc}
+#cnt{color:#9aa4b2;font-size:14px;white-space:nowrap} .hide{display:none} #none{color:#9aa4b2;text-align:center;padding:30px} ul li{margin:2px 0;color:#cbd5e1}
 </style></head><body>
 <header><h1>DSCC Lab Internals</h1><p>Distributed Systems &amp; Cloud Computing: simple code, Ubuntu steps, real outputs. Setup once: <code>sudo apt install -y default-jdk nodejs npm python3</code></p></header>
-<nav><a href="#set01">Set 1</a><a href="#set02">Set 2</a><a href="#set03">Set 3</a><a href="#set04">Set 4</a><a href="#set05">Set 5</a><a href="#set06">Set 6</a><a href="#set07">Set 7</a><a href="#set08">Set 8</a><a href="#set09">Set 9</a><a href="#set10">Set 10</a></nav>
+<div class="top"><div class="sb"><input id="q" type="search" placeholder="Search programs: rmi, chat, ftp, 2pc, dns, cassandra, mysql, bigtable, mapreduce, node, vm..." autocomplete="off"><span id="cnt"></span></div>
+<nav><a href="#set01">Set 1</a><a href="#set02">Set 2</a><a href="#set03">Set 3</a><a href="#set04">Set 4</a><a href="#set05">Set 5</a><a href="#set06">Set 6</a><a href="#set07">Set 7</a><a href="#set08">Set 8</a><a href="#set09">Set 9</a><a href="#set10">Set 10</a></nav></div>
 <main><section id="set01"><h2>Set 1</h2><details class="q"><summary><b>Q1.</b> RMI Calculator (add, subtract, multiply, divide)</summary><p class="aim">A remote Calculator object lives on the server. The client looks it up in the RMI registry and calls add, sub, mul and div as if they were local methods.</p><h3>Code</h3><div class="file"><div class="fh"><span>Calculator.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.rmi.*;
 
 public interface Calculator extends Remote {
@@ -1525,7 +1530,28 @@ Server running on port 3000
 &lt;h1&gt;About Page&lt;/h1&gt;&lt;p&gt;Node.js app with two routes.&lt;/p&gt;&lt;a href=&#x27;/&#x27;&gt;Home&lt;/a&gt;
 
 ===== curl http://localhost:3000/xyz =====
-&lt;h1&gt;404 Page Not Found&lt;/h1&gt;</code></pre></details></section></main>
+&lt;h1&gt;404 Page Not Found&lt;/h1&gt;</code></pre></details></section><p id="none" class="hide">No program matches your search.</p></main>
 <script>
+const q=document.getElementById('q'),cnt=document.getElementById('cnt'),none=document.getElementById('none');
+const syn={'2pc':'two phase commit','tpc':'two phase commit','vm':'virtual machine','ftp':'ftp','node':'node.js','nodejs':'node.js','sql':'mysql','db':'database','wordcount':'word count'};
+q.addEventListener('input',()=>{
+  let raw=q.value.toLowerCase(); const sm=raw.match(/set\s*(\d+)/); const want=sm?'set '+parseInt(sm[1]):null; if(sm) raw=raw.replace(sm[0],' ');
+  const terms=raw.trim().split(/\s+/).filter(Boolean).map(t=>syn[t]||t);
+  let shown=0;
+  document.querySelectorAll('section').forEach(sec=>{
+    const setName=sec.querySelector('h2').textContent.toLowerCase();
+    let any=false; const setOk=!want||setName===want;
+    sec.querySelectorAll('details.q').forEach(d=>{
+      const text=(setName+' '+d.querySelector('summary').textContent+' '+d.querySelector('.aim').textContent+' '+[...d.querySelectorAll('.fh span')].map(x=>x.textContent).filter(x=>x!=='terminal').join(' ')).toLowerCase();
+      const ok=setOk&&terms.every(t=>text.includes(t));
+      d.classList.toggle('hide',!ok); if(ok){any=true;shown++;}
+      d.open=(terms.length>0||!!want)&&ok&&shown<=2;
+    });
+    sec.classList.toggle('hide',!any);
+  });
+  cnt.textContent=(terms.length||want)?shown+' found':'';
+  none.classList.toggle('hide',shown>0);
+});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});
 function cp(b){navigator.clipboard.writeText(b.parentElement.nextElementSibling.innerText);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)}
 </script></body></html>
