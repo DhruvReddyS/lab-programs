@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DSCC Lab Internals</title>
 <style>
-:root{--bg:#f6f7f9;--panel:#fff;--side:#fbfbfc;--text:#1d2330;--muted:#647084;--line:#e3e6ec;--accent:#2563eb;--accentbg:#eaf1ff;--code:#0f1420;--codetext:#e4e8f1;--out:#07150d;--outtext:#a7f3c0;--chip:#eef1f5;
+:root{color-scheme:dark;--bg:#0d1016;--panel:#141922;--side:#11151c;--text:#e6e9ef;--muted:#8d97a8;--line:#232a36;--accent:#60a5fa;--accentbg:#172238;--code:#0a0d13;--codetext:#e4e8f1;--out:#07150d;--outtext:#a7f3c0;--chip:#1c2330;
 --k:#c792ea;--s:#c3e88d;--n:#f78c6c;--c:#6b7a90}
-[data-theme=dark]{--bg:#0d1016;--panel:#141922;--side:#11151c;--text:#e6e9ef;--muted:#8d97a8;--line:#232a36;--accent:#60a5fa;--accentbg:#172238;--code:#0a0d13;--chip:#1c2330}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:15px}
@@ -28,13 +27,12 @@ code,pre{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,"Ubuntu Mono",
 
 /* sidebar */
 .side{position:fixed;top:58px;bottom:0;left:0;width:290px;background:var(--side);border-right:1px solid var(--line);overflow-y:auto;padding:14px 10px 40px;z-index:15}
-.side .home{display:block;padding:8px 12px;border-radius:8px;font-weight:600}
-.grp{margin-top:12px}
+.grp{margin-top:12px}.grp:first-child{margin-top:0}
 .grp h4{margin:0;padding:4px 12px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .item{display:flex;gap:8px;align-items:flex-start;padding:7px 12px;border-radius:8px;font-size:14px;color:var(--text)}
 .item .qn{font-weight:700;color:var(--muted);min-width:22px}
-.item:hover,.side .home:hover{background:var(--chip)}
-.item.active,.side .home.active{background:var(--accentbg);color:var(--accent)}
+.item:hover{background:var(--chip)}
+.item.active{background:var(--accentbg);color:var(--accent)}
 .item.active .qn{color:var(--accent)}
 .empty{padding:16px 12px;color:var(--muted);font-size:14px}
 
@@ -120,13 +118,12 @@ td,th{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left} th{b
 <body>
 <div class="top">
   <button class="iconbtn" id="menu" aria-label="Menu">☰</button>
-  <a class="brand" href="#home"><span class="logo">DS</span><span class="t">DSCC Lab Internals</span></a>
+  <a class="brand" href="#set01-q1"><span class="logo">DS</span><span class="t">DSCC Lab Internals</span></a>
   <div class="search">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Search: rmi, chat, ftp, 2pc, dns, mysql, set 5..." autocomplete="off">
     <span class="kbd">/</span>
   </div>
-  <button class="iconbtn" id="theme" title="Light / dark">◐</button>
 </div>
 <div class="scrim" id="scrim"></div>
 <aside class="side" id="side"></aside>
@@ -138,10 +135,6 @@ const DATA = [{"id": "set01-q1", "set": "Set 1", "setn": 1, "q": 1, "title": "RM
 const $ = s => document.querySelector(s);
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* ---------- theme ---------- */
-const savedTheme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-document.documentElement.dataset.theme = savedTheme;
-$('#theme').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; localStorage.setItem('theme', t); };
 
 /* ---------- tiny syntax highlighter ---------- */
 const KW = {
@@ -185,8 +178,8 @@ function matches(p, raw) {
   return q.split(/\s+/).filter(Boolean).map(t => syn[t] || t).every(t => text.includes(t));
 }
 function renderSide() {
-  const q = $('#q').value, cur = location.hash.slice(1) || 'home';
-  let html = `<a class="home ${cur==='home'?'active':''}" href="#home">🏠 Home &amp; quick start</a>`, n = 0;
+  const q = $('#q').value, cur = location.hash.slice(1) || DATA[0].id;
+  let html = '', n = 0;
   for (let s = 1; s <= 10; s++) {
     const items = DATA.filter(p => p.setn === s && matches(p, q));
     if (!items.length) continue;
@@ -200,31 +193,6 @@ function renderSide() {
 }
 
 /* ---------- pages ---------- */
-function home() {
-  const sets = [...Array(10)].map((_, i) => DATA.filter(p => p.setn === i + 1));
-  return `
-  <div class="hero"><h1>DSCC Lab Internals</h1>
-  <p>Distributed Systems &amp; Cloud Computing: short code, step-by-step Ubuntu instructions and real outputs for all 10 sets. Pick a program from the left (or search with <b>/</b>).</p></div>
-
-  <h2><span class="num">1</span>One-time setup on Ubuntu</h2>
-  ${term('sudo apt update\nsudo apt install -y default-jdk nodejs npm python3')}
-
-  <h2><span class="num">2</span>Get all the files (optional shortcut)</h2>
-  <p class="aim" style="font-size:14.5px">Instead of typing every file, clone the repo; every program is already in its own folder.</p>
-  ${term('git clone https://github.com/DhruvReddyS/lab-programs.git\ncd lab-programs')}
-
-  <h2><span class="num">3</span>How every Java program runs</h2>
-  ${term('cd set01/q1_rmi_calculator   # go into the program folder\njavac *.java                 # compile all files\njava Server                  # Terminal 1 (leave it running)\njava Client                  # Terminal 2: new tab with Ctrl+Shift+T')}
-  <div class="tip"><b>Rule of thumb:</b> start the <b>server first</b>, then the client. Stop a server with <b>Ctrl+C</b>. “Address already in use” means an old server is still running → <code>pkill java</code>.</div>
-
-  <h2><span class="num">4</span>All sets</h2>
-  <div class="cards">${sets.map((ps, i) => `<div class="card"><h3>Set ${i+1}</h3>${ps.map(p => `<a href="#${p.id}"><span class="qn">Q${p.q}</span><span>${esc(p.title)}</span></a>`).join('')}</div>`).join('')}</div>
-
-  <h2><span class="num">5</span>Ports used</h2>
-  <table><tr><th>Program</th><th>Port</th></tr>
-  <tr><td>RMI (Sets 1, 7)</td><td>1099</td></tr><tr><td>Multi-client chat (Set 2)</td><td>5050</td></tr><tr><td>One-to-one chat (Set 8)</td><td>6000</td></tr>
-  <tr><td>FTP (Sets 3, 9)</td><td>2121</td></tr><tr><td>2PC participants (Sets 4, 10)</td><td>7001, 7002, 7003</td></tr><tr><td>DNS (Set 5)</td><td>9876 (UDP)</td></tr><tr><td>Node.js (Sets 4, 10)</td><td>3000</td></tr></table>`;
-}
 function term(cmd) {
   const shown = cmd.split('\n').map(l => l.startsWith('#') || l.startsWith('http') || l === '' ? esc(l) : `<span class="p">$ </span>${hl(l, 'bash')}`).join('\n');
   return `<div class="term"><div class="codehead"><span class="dots"><i></i><i></i><i></i></span><span>terminal</span>${copyBtn(cmd)}</div><pre>${shown}</pre></div>`;
@@ -233,7 +201,7 @@ function program(p) {
   const i = DATA.indexOf(p), prev = DATA[i - 1], next = DATA[i + 1];
   const ext = f => LANG[f.split('.').pop()] || 'text';
   return `
-  <div class="crumb"><a href="#home">Home</a> › ${p.set} › Question ${p.q}</div>
+  <div class="crumb">${p.set} › Question ${p.q}</div>
   <h1>${esc(p.title)}<span class="tag">${p.tag}</span></h1>
   <p class="aim">${esc(p.aim)}</p>
   <nav class="jump"><a href="#" data-go="code">💻 Code</a><a href="#" data-go="run">▶️ How to run</a><a href="#" data-go="out">✅ Output</a>${p.trouble.length?'<a href="#" data-go="help">🛠 If it fails</a>':''}</nav>
@@ -260,10 +228,9 @@ function program(p) {
 }
 
 function route() {
-  const id = location.hash.slice(1) || 'home';
-  const p = DATA.find(x => x.id === id);
-  $('#view').innerHTML = p ? program(p) : home();
-  document.title = p ? `${p.set} Q${p.q}: ${p.title} · DSCC Lab` : 'DSCC Lab Internals';
+  const p = DATA.find(x => x.id === location.hash.slice(1)) || DATA[0];
+  $('#view').innerHTML = program(p);
+  document.title = `${p.set} Q${p.q}: ${p.title} · DSCC Lab`;
   window.scrollTo(0, 0);
   document.body.classList.remove('open');
   renderSide();
@@ -291,9 +258,9 @@ $('#q').addEventListener('keydown', e => {
 document.addEventListener('keydown', e => {
   if (document.activeElement === $('#q')) return;
   if (e.key === '/') { e.preventDefault(); $('#q').focus(); }
-  const i = DATA.findIndex(x => x.id === location.hash.slice(1));
+  const i = Math.max(0, DATA.findIndex(x => x.id === location.hash.slice(1)));
   if (e.key === 'ArrowRight' && i < DATA.length - 1) location.hash = DATA[i + 1].id;
-  if (e.key === 'ArrowLeft') location.hash = i > 0 ? DATA[i - 1].id : 'home';
+  if (e.key === 'ArrowLeft' && i > 0) location.hash = DATA[i - 1].id;
 });
 $('#menu').onclick = () => document.body.classList.toggle('open');
 $('#scrim').onclick = () => document.body.classList.remove('open');
