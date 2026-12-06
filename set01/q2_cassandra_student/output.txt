@@ -1,0 +1,57 @@
+cqlsh> CREATE KEYSPACE IF NOT EXISTS college
+WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};
+
+cqlsh> USE college;
+
+cqlsh:college> CREATE TABLE IF NOT EXISTS student (
+    id INT PRIMARY KEY,
+    name TEXT,
+    branch TEXT,
+    marks INT
+);
+
+cqlsh:college> INSERT INTO student (id, name, branch, marks) VALUES (1, 'Arjun', 'CSE', 85);
+
+cqlsh:college> INSERT INTO student (id, name, branch, marks) VALUES (2, 'Priya', 'ECE', 78);
+
+cqlsh:college> INSERT INTO student (id, name, branch, marks) VALUES (3, 'Rahul', 'IT', 92);
+
+cqlsh:college> INSERT INTO student (id, name, branch, marks) VALUES (4, 'Sneha', 'CSE', 88);
+
+cqlsh:college> SELECT * FROM student;
+ id | branch | marks | name
+----+--------+-------+-------
+  1 |    CSE |    85 | Arjun
+  2 |    ECE |    78 | Priya
+  4 |    CSE |    88 | Sneha
+  3 |     IT |    92 | Rahul
+
+(4 rows)
+
+cqlsh:college> SELECT * FROM student WHERE id = 3;
+ id | branch | marks | name
+----+--------+-------+-------
+  3 |     IT |    92 | Rahul
+
+(1 rows)
+
+cqlsh:college> UPDATE student SET marks = 95 WHERE id = 2;
+
+cqlsh:college> SELECT * FROM student WHERE id = 2;
+ id | branch | marks | name
+----+--------+-------+-------
+  2 |    ECE |    95 | Priya
+
+(1 rows)
+
+cqlsh:college> DELETE FROM student WHERE id = 4;
+
+cqlsh:college> SELECT * FROM student;
+ id | branch | marks | name
+----+--------+-------+-------
+  1 |    CSE |    85 | Arjun
+  2 |    ECE |    95 | Priya
+  3 |     IT |    92 | Rahul
+
+(3 rows)
+

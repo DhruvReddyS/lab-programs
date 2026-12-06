@@ -1,0 +1,25 @@
+===== Method 1 (simple, no Hadoop needed): cat input/*.txt | python3 mapper.py | sort | python3 reducer.py =====
+a	3
+and	1
+cloud	2
+computing	1
+counts	1
+distributed	3
+framework	1
+hadoop	3
+in	1
+is	2
+mapreduce	3
+model	1
+on	1
+programming	1
+runs	1
+systems	1
+the	1
+uses	1
+way	1
+words	1
+
+===== Method 2 (Hadoop Java): hadoop jar wc.jar WordCount input output ; cat output/part-r-00000 =====
+... INFO mapreduce.Job: Job job_local1042094821_0001 completed successfully
+(same counts as Method 1)

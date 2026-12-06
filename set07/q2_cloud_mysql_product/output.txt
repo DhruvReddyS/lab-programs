@@ -1,0 +1,56 @@
+mysql> CREATE DATABASE IF NOT EXISTS store;
+Query OK
+
+mysql> USE store;
+
+mysql> CREATE TABLE Product (
+    product_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    category VARCHAR(30),
+    price DECIMAL(10,2),
+    quantity INT
+);
+Query OK
+
+mysql> INSERT INTO Product VALUES
+(1, 'Laptop',   'Electronics', 55000.00, 10),
+(2, 'Mouse',    'Electronics',   500.00, 50),
+(3, 'Notebook', 'Stationery',     60.00, 200),
+(4, 'Pen',      'Stationery',     20.00, 500);
+Query OK
+
+mysql> SELECT * FROM Product;
++------------+----------+-------------+----------+----------+
+| product_id | name     | category    | price    | quantity |
++------------+----------+-------------+----------+----------+
+|          1 | Laptop   | Electronics | 55000.00 |       10 |
+|          2 | Mouse    | Electronics |   500.00 |       50 |
+|          3 | Notebook | Stationery  |    60.00 |      200 |
+|          4 | Pen      | Stationery  |    20.00 |      500 |
++------------+----------+-------------+----------+----------+
+
+mysql> UPDATE Product SET price = 52000.00, quantity = 8 WHERE product_id = 1;
+Query OK
+
+mysql> SELECT * FROM Product;
++------------+----------+-------------+----------+----------+
+| product_id | name     | category    | price    | quantity |
++------------+----------+-------------+----------+----------+
+|          1 | Laptop   | Electronics | 52000.00 |        8 |
+|          2 | Mouse    | Electronics |   500.00 |       50 |
+|          3 | Notebook | Stationery  |    60.00 |      200 |
+|          4 | Pen      | Stationery  |    20.00 |      500 |
++------------+----------+-------------+----------+----------+
+
+mysql> DELETE FROM Product WHERE product_id = 4;
+Query OK
+
+mysql> SELECT * FROM Product;
++------------+----------+-------------+----------+----------+
+| product_id | name     | category    | price    | quantity |
++------------+----------+-------------+----------+----------+
+|          1 | Laptop   | Electronics | 52000.00 |        8 |
+|          2 | Mouse    | Electronics |   500.00 |       50 |
+|          3 | Notebook | Stationery  |    60.00 |      200 |
++------------+----------+-------------+----------+----------+
+

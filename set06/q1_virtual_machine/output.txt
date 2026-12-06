@@ -1,0 +1,34 @@
+===== On the Ubuntu host =====
+$ multipass launch --name labvm --cpus 2 --memory 2G --disk 10G
+Launched: labvm
+
+$ multipass list
+Name                    State             IPv4             Image
+labvm                   Running           10.95.12.34      Ubuntu 24.04 LTS
+
+$ multipass shell labvm
+Welcome to Ubuntu 24.04.1 LTS (GNU/Linux 6.8.0-49-generic x86_64)
+ubuntu@labvm:~$
+
+===== Inside the VM: bash sysinfo.sh =====
+===== Hostname =====
+labvm
+===== Operating System =====
+PRETTY_NAME="Ubuntu 24.04.1 LTS"
+6.8.0-49-generic
+===== CPU =====
+Architecture:                         x86_64
+CPU(s):                               2
+Model name:                           Intel(R) Core(TM) i5-10500 CPU @ 3.10GHz
+===== Memory =====
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi       212Mi       1.4Gi       1.0Mi       366Mi       1.7Gi
+Swap:             0B          0B          0B
+===== Disk =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       9.6G  1.9G  7.7G  20% /
+===== IP Address =====
+10.95.12.34
+
+(Sample output: CPU model, IP and memory numbers depend on your lab machine.
+ CPU(s) = 2 and Mem total ~2G match the --cpus 2 --memory 2G we gave the VM.)

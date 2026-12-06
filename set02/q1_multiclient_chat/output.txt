@@ -1,0 +1,31 @@
+===== Terminal 1: java Server =====
+Chat server started on port 5050
+New client connected
+New client connected
+New client connected
+Broadcast: Alice: Hi everyone!
+Broadcast: Bob: Hello Alice!
+Broadcast: Charlie: Hey Alice and Bob
+
+===== Terminal 2: java Client =====
+Enter your name: Alice
+Hi everyone!
+Alice: Hi everyone!
+Bob: Hello Alice!
+Charlie: Hey Alice and Bob
+
+===== Terminal 3: java Client =====
+Enter your name: Bob
+Alice: Hi everyone!
+Hello Alice!
+Bob: Hello Alice!
+Charlie: Hey Alice and Bob
+
+===== Terminal 4: java Client =====
+Enter your name: Charlie
+Alice: Hi everyone!
+Bob: Hello Alice!
+Hey Alice and Bob
+Charlie: Hey Alice and Bob
+
+(Every message typed in one client appears in ALL clients = broadcast.)

@@ -1,0 +1,28 @@
+===== Terminal 1: java Participant 7001 COMMIT =====
+Participant on port 7001 waiting...
+Received: PREPARE
+Voted: COMMIT
+Received: GLOBAL_COMMIT
+
+===== Terminal 2: java Participant 7002 COMMIT =====
+Participant on port 7002 waiting...
+Received: PREPARE
+Voted: COMMIT
+Received: GLOBAL_COMMIT
+
+===== Terminal 3: java Participant 7003 COMMIT =====
+Participant on port 7003 waiting...
+Received: PREPARE
+Voted: COMMIT
+Received: GLOBAL_COMMIT
+
+===== Terminal 4: java Coordinator =====
+--- Phase 1: PREPARE ---
+Participant 1 voted COMMIT
+Participant 2 voted COMMIT
+Participant 3 voted COMMIT
+--- Phase 2: GLOBAL_COMMIT ---
+Sent GLOBAL_COMMIT to Participant 1
+Sent GLOBAL_COMMIT to Participant 2
+Sent GLOBAL_COMMIT to Participant 3
+Transaction COMMITTED

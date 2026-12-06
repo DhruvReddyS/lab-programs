@@ -1,0 +1,51 @@
+cqlsh> CREATE KEYSPACE IF NOT EXISTS librarydb
+WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};
+
+cqlsh> USE librarydb;
+
+cqlsh:librarydb> CREATE TABLE IF NOT EXISTS library (
+    book_id INT PRIMARY KEY,
+    title TEXT,
+    author TEXT,
+    price DECIMAL
+);
+
+cqlsh:librarydb> CREATE INDEX IF NOT EXISTS author_idx ON library (author);
+
+cqlsh:librarydb> INSERT INTO library (book_id, title, author, price) VALUES (101, 'Distributed Systems', 'Tanenbaum', 650.00);
+
+cqlsh:librarydb> INSERT INTO library (book_id, title, author, price) VALUES (102, 'Computer Networks', 'Tanenbaum', 720.50);
+
+cqlsh:librarydb> INSERT INTO library (book_id, title, author, price) VALUES (103, 'Cloud Computing', 'Rajkumar Buyya', 540.00);
+
+cqlsh:librarydb> INSERT INTO library (book_id, title, author, price) VALUES (104, 'Operating Systems', 'Galvin', 800.00);
+
+cqlsh:librarydb> INSERT INTO library (book_id, title, author, price) VALUES (105, 'Mastering Cloud Computing', 'Rajkumar Buyya', 610.00);
+
+cqlsh:librarydb> SELECT * FROM library;
+ book_id | author         | price  | title
+---------+----------------+--------+---------------------------
+     105 | Rajkumar Buyya | 610.00 | Mastering Cloud Computing
+     104 |         Galvin | 800.00 |         Operating Systems
+     102 |      Tanenbaum | 720.50 |         Computer Networks
+     101 |      Tanenbaum | 650.00 |       Distributed Systems
+     103 | Rajkumar Buyya | 540.00 |           Cloud Computing
+
+(5 rows)
+
+cqlsh:librarydb> SELECT * FROM library WHERE author = 'Tanenbaum';
+ book_id | author    | price  | title
+---------+-----------+--------+---------------------
+     102 | Tanenbaum | 720.50 |   Computer Networks
+     101 | Tanenbaum | 650.00 | Distributed Systems
+
+(2 rows)
+
+cqlsh:librarydb> SELECT * FROM library WHERE author = 'Rajkumar Buyya';
+ book_id | author         | price  | title
+---------+----------------+--------+---------------------------
+     105 | Rajkumar Buyya | 610.00 | Mastering Cloud Computing
+     103 | Rajkumar Buyya | 540.00 |           Cloud Computing
+
+(2 rows)
+

@@ -1,0 +1,2 @@
+Hello from the FTP client.
+This file is uploaded to the FTP server.

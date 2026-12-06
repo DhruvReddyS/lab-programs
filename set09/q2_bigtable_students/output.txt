@@ -1,0 +1,77 @@
+(Steps 1-3 create the instance; 'gcloud bigtable instances create' prints: Created instance [dscc-instance].)
+(createtable / createfamily / set / deleterow print nothing when they succeed.)
+
+$ cbt createtable student
+
+$ cbt createfamily student info
+
+$ cbt set student s1 info:name=Arjun info:branch=CSE info:marks=85
+
+$ cbt set student s2 info:name=Priya info:branch=ECE info:marks=78
+
+$ cbt set student s3 info:name=Rahul info:branch=IT info:marks=92
+
+$ cbt read student
+----------------------------------------
+"s1"
+  "info:branch"                            @ 2026/12/06-12:12:46.997000
+    "CSE"
+  "info:marks"                             @ 2026/12/06-12:12:46.997000
+    "85"
+  "info:name"                              @ 2026/12/06-12:12:46.997000
+    "Arjun"
+
+----------------------------------------
+"s2"
+  "info:branch"                            @ 2026/12/06-12:12:47.201000
+    "ECE"
+  "info:marks"                             @ 2026/12/06-12:12:47.201000
+    "78"
+  "info:name"                              @ 2026/12/06-12:12:47.201000
+    "Priya"
+
+----------------------------------------
+"s3"
+  "info:branch"                            @ 2026/12/06-12:12:47.421000
+    "IT"
+  "info:marks"                             @ 2026/12/06-12:12:47.421000
+    "92"
+  "info:name"                              @ 2026/12/06-12:12:47.421000
+    "Rahul"
+
+
+$ cbt set student s2 info:marks=95
+
+$ cbt lookup student s2 cells-per-column=1
+----------------------------------------
+"s2"
+  "info:branch"                            @ 2026/12/06-12:12:47.201000
+    "ECE"
+  "info:marks"                             @ 2026/12/06-12:12:47.839000
+    "95"
+  "info:name"                              @ 2026/12/06-12:12:47.201000
+    "Priya"
+
+
+$ cbt deleterow student s3
+
+$ cbt read student cells-per-column=1
+----------------------------------------
+"s1"
+  "info:branch"                            @ 2026/12/06-12:12:46.997000
+    "CSE"
+  "info:marks"                             @ 2026/12/06-12:12:46.997000
+    "85"
+  "info:name"                              @ 2026/12/06-12:12:46.997000
+    "Arjun"
+
+----------------------------------------
+"s2"
+  "info:branch"                            @ 2026/12/06-12:12:47.201000
+    "ECE"
+  "info:marks"                             @ 2026/12/06-12:12:47.839000
+    "95"
+  "info:name"                              @ 2026/12/06-12:12:47.201000
+    "Priya"
+
+

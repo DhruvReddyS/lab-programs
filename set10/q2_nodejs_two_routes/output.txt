@@ -1,0 +1,11 @@
+===== node app.js =====
+Server running on port 3000
+
+===== curl http://localhost:3000/ =====
+<h1>Home Page</h1><a href='/about'>About</a>
+
+===== curl http://localhost:3000/about =====
+<h1>About Page</h1><p>Node.js app with two routes.</p><a href='/'>Home</a>
+
+===== curl http://localhost:3000/xyz =====
+<h1>404 Page Not Found</h1>

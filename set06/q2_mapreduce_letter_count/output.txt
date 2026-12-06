@@ -1,0 +1,21 @@
+===== Method 1 (simple, no Hadoop needed): cat input/large.txt | python3 mapper.py d | sort | python3 reducer.py =====
+data	1568
+database	1564
+deploy	1524
+design	1499
+disk	1488
+distributed	1527
+docker	1500
+domain	1562
+driver	1512
+
+===== Same with letter c: python3 mapper.py c =====
+client	1555
+cloud	1479
+cluster	1496
+compute	1480
+cpu	1551
+
+===== Method 2 (Hadoop Java): hadoop jar lwc.jar LetterWordCount input output d ; cat output/part-r-00000 =====
+... INFO mapreduce.Job: Job job_local329399015_0001 completed successfully
+(same counts as Method 1 for letter d)

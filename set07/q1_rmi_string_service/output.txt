@@ -1,0 +1,14 @@
+===== Terminal 1: java Server =====
+String server ready
+
+===== Terminal 2: java Client =====
+Word: madam
+Reverse: madam
+Palindrome: true
+Uppercase: MADAM
+
+Word: hello
+Reverse: olleh
+Palindrome: false
+Uppercase: HELLO
+

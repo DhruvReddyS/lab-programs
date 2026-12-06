@@ -1,0 +1,2 @@
+This is notes.txt stored on the FTP server.
+It was downloaded by the FTP client.

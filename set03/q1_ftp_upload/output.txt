@@ -1,0 +1,12 @@
+===== Terminal 1: java Server =====
+FTP server started on port 2121
+Client connected
+File saved as received_sample.txt
+
+===== Terminal 2: java Client =====
+Uploaded sample.txt
+Server: sample.txt received successfully
+
+===== cat received_sample.txt =====
+Hello from the FTP client.
+This file is uploaded to the FTP server.

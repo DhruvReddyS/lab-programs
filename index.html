@@ -1,1030 +1,1531 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lab Programs: MAD and DS</title>
-<meta name="description" content="Copy-paste ready code with step-by-step save, compile and run instructions for MAD Lab (Set 0, Set 2) and DS Lab (Programs 2, 3, 5).">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSCC Lab Internals</title>
 <style>
-  :root {
-    --bg: #f7f8fa;
-    --surface: #ffffff;
-    --surface-2: #f1f3f6;
-    --text: #1f2328;
-    --muted: #59636e;
-    --border: #d8dee4;
-    --accent: #1d4ed8;
-    --accent-soft: #e8efff;
-    --mad: #1d4ed8;
-    --ds: #047857;
-    --code-bg: #f6f8fa;
-    --code-text: #1f2328;
-    --term-bg: #1e1e1e;
-    --term-bar: #3a3a3a;
-    --term-text: #e6e6e6;
-    --term-cmd: #7ee787;
-    --term-typed: #ffd866;
-    --ok-bg: #ecfdf5;
-    --ok-border: #a7f3d0;
-    --warn-bg: #fffbeb;
-    --warn-border: #fde68a;
-    --shadow: 0 1px 2px rgba(0,0,0,.05), 0 2px 8px rgba(0,0,0,.04);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0f1115;
-      --surface: #171a20;
-      --surface-2: #1f232b;
-      --text: #e6e8eb;
-      --muted: #9aa4af;
-      --border: #2d333b;
-      --accent: #6b9bff;
-      --accent-soft: #1b2540;
-      --mad: #6b9bff;
-      --ds: #34d399;
-      --code-bg: #12151a;
-      --code-text: #e6e8eb;
-      --ok-bg: #0f2a20;
-      --ok-border: #1f5c45;
-      --warn-bg: #2a2410;
-      --warn-border: #5c4d1f;
-      --shadow: none;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0f1115; --surface: #171a20; --surface-2: #1f232b; --text: #e6e8eb; --muted: #9aa4af;
-    --border: #2d333b; --accent: #6b9bff; --accent-soft: #1b2540; --mad: #6b9bff; --ds: #34d399;
-    --code-bg: #12151a; --code-text: #e6e8eb; --ok-bg: #0f2a20; --ok-border: #1f5c45;
-    --warn-bg: #2a2410; --warn-border: #5c4d1f; --shadow: none;
-  }
-
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 16px; line-height: 1.6;
-  }
-  a { color: var(--accent); }
-  code, pre, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
-
-  /* top bar */
-  .topbar {
-    position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
-  }
-  .topbar-inner { max-width: 1180px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 14px; }
-  .brand { font-weight: 700; text-decoration: none; color: var(--text); white-space: nowrap; }
-  .tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tabs a {
-    text-decoration: none; color: var(--muted); font-size: 14px; padding: 5px 10px; border-radius: 999px; white-space: nowrap;
-  }
-  .tabs a:hover { background: var(--surface-2); color: var(--text); }
-  .tabs a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-
-  /* hero */
-  .hero { max-width: 1180px; margin: 0 auto; padding: 36px 16px 12px; }
-  .hero h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.5px; }
-  .hero p { color: var(--muted); margin: 0 0 20px; max-width: 720px; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-  .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
-    box-shadow: var(--shadow); border-top: 4px solid var(--mad);
-  }
-  .card.ds { border-top-color: var(--ds); }
-  .card h2 { margin: 0 0 4px; font-size: 19px; }
-  .card p { margin: 0 0 10px; font-size: 14.5px; }
-  .card ul { margin: 0 0 12px; padding-left: 18px; font-size: 14.5px; }
-  .card .btns { display: flex; flex-wrap: wrap; gap: 8px; }
-  .btn {
-    display: inline-block; text-decoration: none; font-size: 14px; font-weight: 600; padding: 7px 12px; border-radius: 8px;
-    border: 1px solid var(--border); color: var(--text); background: var(--surface-2);
-  }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .card.ds .btn.primary { background: var(--ds); border-color: var(--ds); }
-
-  /* layout */
-  .layout { max-width: 1180px; margin: 0 auto; padding: 8px 16px 64px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; }
-  .toc { position: sticky; top: 64px; align-self: start; max-height: calc(100vh - 80px); overflow-y: auto; font-size: 14px; padding-top: 20px; }
-  .toc .group { font-weight: 700; margin: 14px 0 4px; color: var(--text); }
-  .toc a { display: block; text-decoration: none; color: var(--muted); padding: 3px 0 3px 10px; border-left: 2px solid var(--border); }
-  .toc a:hover { color: var(--text); }
-  .toc a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
-  main { min-width: 0; }
-  @media (max-width: 900px) {
-    .layout { grid-template-columns: minmax(0, 1fr); }
-    .toc { display: none; }
-  }
-
-  /* sections */
-  .lab-title {
-    margin: 36px 0 10px; padding: 12px 16px; border-radius: 10px; color: #fff; background: var(--mad);
-    font-size: 22px; font-weight: 700;
-  }
-  .lab-title.ds { background: var(--ds); }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lab-title { color: #0f1115; } }
-  section.block {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin: 16px 0;
-    box-shadow: var(--shadow);
-  }
-  @media (max-width: 600px) { section.block { padding: 16px 14px; } }
-  section.block > h2 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.2px; }
-  h3 { font-size: 18px; margin: 22px 0 8px; }
-  h4 { font-size: 16px; margin: 16px 0 6px; }
-  .q {
-    background: var(--surface-2); border-left: 4px solid var(--mad); border-radius: 6px; padding: 10px 14px; margin: 10px 0;
-  }
-  .q.ds { border-left-color: var(--ds); }
-  .step { margin: 24px 0 8px; font-size: 17px; font-weight: 700; line-height: 1.5; }
-  .step .n {
-    display: inline-block; white-space: nowrap; margin-right: 8px; vertical-align: 2px;
-    background: var(--text); color: var(--bg); font-size: 12px; font-weight: 700; border-radius: 6px; padding: 1px 8px; letter-spacing: .3px;
-  }
-  .where {
-    background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 4px; padding: 8px 12px; margin: 8px 0; font-size: 15px;
-  }
-  .note { background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
-  .warn { background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
-  .result { background: var(--ok-bg); border: 1px solid var(--ok-border); border-radius: 8px; padding: 10px 14px; margin: 14px 0 0; }
-  kbd {
-    font-size: 13px; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--surface);
-  }
-  code.i { font-size: 14px; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
-  ul, ol { padding-left: 22px; }
-  li { margin: 3px 0; }
-
-  table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 8px 0; }
-  th, td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; vertical-align: top; }
-  th { background: var(--surface-2); }
-  td code { font-size: 13px; overflow-wrap: anywhere; }
-  .table-wrap { overflow-x: auto; }
-
-  /* code blocks with copy */
-  .code { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 10px 0 14px; background: var(--code-bg); }
-  .code-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 8px 6px 14px;
-    background: var(--surface-2); border-bottom: 1px solid var(--border); font-size: 13.5px;
-  }
-  .code-head .fname { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 600; overflow-wrap: anywhere; }
-  .code pre { margin: 0; padding: 12px 14px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; color: var(--code-text); }
-  .copy {
-    font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border-radius: 7px; padding: 4px 12px;
-    border: 1px solid var(--accent); background: var(--accent); color: #fff; white-space: nowrap;
-  }
-  .copy:hover { filter: brightness(1.08); }
-  .copy.done { background: var(--ds); border-color: var(--ds); }
-  .cmd {
-    display: flex; align-items: center; gap: 10px; background: var(--term-bg); color: var(--term-cmd); border-radius: 8px;
-    padding: 6px 6px 6px 14px; margin: 8px 0; font-size: 14px;
-  }
-  .cmd code { flex: 1; overflow-x: auto; white-space: pre; }
-  .cmd .label { color: #9aa4af; font-family: inherit; font-size: 12.5px; white-space: nowrap; }
-
-  /* terminal output */
-  .terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin: 10px 0; }
-  .terms.tpc { grid-template-columns: 1.2fr 1fr; }
-  .terms.tpc .coord { grid-row: span 2; }
-  @media (max-width: 700px) { .terms.tpc { grid-template-columns: minmax(0, 1fr); } .terms.tpc .coord { grid-row: auto; } }
-  .term { background: var(--term-bg); border-radius: 10px; overflow: hidden; border: 1px solid #111; min-width: 0; }
-  .term .bar { background: var(--term-bar); padding: 6px 10px; display: flex; align-items: center; gap: 6px; color: #d0d0d0; font-size: 12.5px; }
-  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
-  .r { background: #ff5f57; } .y { background: #febc2e; } .g { background: #28c840; }
-  .term .bar .t { margin-left: 6px; }
-  .term pre { margin: 0; padding: 10px 12px 12px; color: var(--term-text); font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .term .c { color: var(--term-cmd); }
-  .term .u { color: var(--term-typed); font-weight: 700; }
-  .legend { font-size: 14px; color: var(--muted); }
-  .legend b { color: #b7791f; }
-
-  .shots { display: flex; flex-wrap: wrap; gap: 18px; margin: 10px 0; }
-  .shots figure { margin: 0; text-align: center; }
-  .shots img { width: 190px; max-width: 100%; border: 1px solid var(--border); border-radius: 10px; display: block; }
-  .shots figcaption { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
-
-  footer { text-align: center; color: var(--muted); font-size: 13.5px; padding: 24px 16px 40px; }
-  .theme-toggle { margin-left: auto; font: inherit; font-size: 13px; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
-</style>
-</head>
-<body>
-
-<div class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="#top">Lab Programs</a>
-    <nav class="tabs" aria-label="Sections">
-      <a href="#set0">MAD Set 0</a>
-      <a href="#set2">MAD Set 2</a>
-      <a href="#ds-start">DS Start</a>
-      <a href="#p2">DS 2: Chat</a>
-      <a href="#p3">DS 3: RMI</a>
-      <a href="#p5">DS 5: 2PC</a>
-    </nav>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">Theme</button>
-  </div>
-</div>
-
-<header class="hero" id="top">
-  <h1>Lab Programs: MAD and DS</h1>
-  <p>Copy-paste ready code with clear, step-by-step instructions to save, compile, run and check the output. Every program here was run and tested.
-     Click <b>Copy</b> on any code block to copy the whole file.</p>
-  <div class="cards">
-    <div class="card">
-      <h2>MAD Lab</h2>
-      <p>Mobile Application Development · Java · Android Studio</p>
-      <ul>
-        <li><b>Set 0:</b> GUI components, font and colors</li>
-        <li><b>Set 2:</b> Basic graphical primitives</li>
-      </ul>
-      <div class="btns">
-        <a class="btn primary" href="#set0">Open MAD Lab</a>
-        <a class="btn" href="pdf/Android_Lab_Set0_Set2.pdf" download>Download PDF</a>
-      </div>
-    </div>
-    <div class="card ds">
-      <h2>DS Lab</h2>
-      <p>Distributed Systems · Java · Terminal</p>
-      <ul>
-        <li><b>Program 2:</b> TCP client–server chat</li>
-        <li><b>Program 3:</b> Java RMI date and time service</li>
-        <li><b>Program 5:</b> Two-Phase Commit (2PC)</li>
-      </ul>
-      <div class="btns">
-        <a class="btn primary" href="#ds-start">Open DS Lab</a>
-        <a class="btn" href="pdf/DS_Lab_Programs_2_3_5.pdf" download>Download PDF</a>
-      </div>
-    </div>
-  </div>
-</header>
-
-<div class="layout">
-  <nav class="toc" aria-label="On this page">
-    <div class="group">MAD Lab</div>
-    <a href="#set0">Set 0: Theory</a>
-    <a href="#set0-exp">Set 0: Experiment</a>
-    <a href="#set2">Set 2: Theory</a>
-    <a href="#set2-exp">Set 2: Experiment</a>
-    <a href="#mad-run">How to run (Android)</a>
-    <div class="group">DS Lab</div>
-    <a href="#ds-start">Before you start</a>
-    <a href="#p2">Program 2: TCP Chat</a>
-    <a href="#p3">Program 3: RMI</a>
-    <a href="#p5">Program 5: 2PC</a>
-    <a href="#ds-fix">If something goes wrong</a>
-  </nav>
-
-<main>
-
-<!-- ======================================================================= -->
-<!--                                MAD LAB                                  -->
-<!-- ======================================================================= -->
-<div class="lab-title">MAD Lab · Mobile Application Development (Android, Java)</div>
-
-<!-- ---------------- SET 0 THEORY ---------------- -->
-<section class="block" id="set0">
-  <h2>Set 0</h2>
-  <div class="q"><b>1. Theory:</b> Explain TextView, EditText and Button in Android. How can font size, font style and text color be set?</div>
-
-  <h4>TextView</h4>
-  <ul>
-    <li>A <b>TextView</b> (<code class="i">android.widget.TextView</code>) is a GUI component that <b>displays text</b> to the user.</li>
-    <li>The user can only read the text, not edit it. It is used for labels, headings and messages.</li>
-    <li>Common attributes: <code class="i">android:text</code>, <code class="i">android:textSize</code>, <code class="i">android:textColor</code>,
-        <code class="i">android:textStyle</code>, <code class="i">android:gravity</code>.</li>
-    <li>In Java: <code class="i">setText("Hello")</code> changes the text.</li>
-  </ul>
-
-  <h4>EditText</h4>
-  <ul>
-    <li>An <b>EditText</b> is a subclass of TextView that lets the user <b>type and edit text</b>, for example a name, password or number.</li>
-    <li>Common attributes: <code class="i">android:hint</code> (grey placeholder text) and <code class="i">android:inputType</code>
-        (<code class="i">text</code>, <code class="i">number</code>, <code class="i">textPassword</code>, <code class="i">phone</code>, <code class="i">textEmailAddress</code>).</li>
-    <li>In Java: <code class="i">String s = editText.getText().toString();</code> reads what the user typed.</li>
-  </ul>
-
-  <h4>Button</h4>
-  <ul>
-    <li>A <b>Button</b> is a subclass of TextView that the user <b>taps to perform an action</b>.</li>
-    <li>The tap is handled with <code class="i">setOnClickListener()</code> in Java, or with <code class="i">android:onClick</code> in XML.</li>
-  </ul>
-
-  <h4>Example (XML)</h4>
-  <div class="code"><div class="code-head"><span class="fname">Example</span><button class="copy" type="button">Copy</button></div>
-<pre><code>&lt;TextView
-    android:text="Hello"
-    android:textSize="20sp"
-    android:textStyle="bold"
-    android:textColor="#FF0000" /&gt;
-
-&lt;EditText
-    android:hint="Enter your name"
-    android:inputType="text" /&gt;
-
-&lt;Button
-    android:text="Submit" /&gt;</code></pre></div>
-
-  <h4>Setting font size, font style and text color</h4>
-  <div class="table-wrap"><table>
-    <tr><th>Property</th><th>In XML</th><th>In Java</th></tr>
-    <tr><td><b>Font size</b></td><td><code>android:textSize="20sp"</code></td><td><code>textView.setTextSize(20);</code></td></tr>
-    <tr><td><b>Font style</b></td><td><code>android:textStyle="bold"</code> (normal, bold, italic, bold|italic)<br><code>android:typeface="serif"</code> (sans, serif, monospace)</td>
-        <td><code>textView.setTypeface(Typeface.SERIF, Typeface.BOLD);</code></td></tr>
-    <tr><td><b>Text color</b></td><td><code>android:textColor="#FF0000"</code></td><td><code>textView.setTextColor(Color.RED);</code></td></tr>
-    <tr><td><b>Background color</b></td><td><code>android:background="#FFFF00"</code></td><td><code>view.setBackgroundColor(Color.YELLOW);</code></td></tr>
-  </table></div>
-  <p><b>sp</b> (scale-independent pixels) is used for text size, so the text scales with the user's font settings. Colors are written as <b>#RRGGBB</b> hex values or with constants like <code class="i">Color.RED</code>.</p>
-</section>
-
-<!-- ---------------- SET 0 EXPERIMENT ---------------- -->
-<section class="block" id="set0-exp">
-  <h2>Set 0</h2>
-  <div class="q"><b>2. Execution Experiment:</b> To develop a Simple Android/iOS Application that uses GUI components, Font and Colors.</div>
-
-  <div class="step"><span class="n">STEP 1</span> Create the project</div>
-  <ol>
-    <li>Open Android Studio and click <b>New Project</b>.</li>
-    <li>Select <b>Empty Views Activity</b>, then click <b>Next</b>.</li>
-    <li><b>Name:</b> <code class="i">Set 0</code> · <b>Package name:</b> <code class="i">com.example.set0</code> (fills in automatically) · <b>Language:</b> <code class="i">Java</code> · <b>Minimum SDK:</b> leave the default</li>
-    <li>Click <b>Finish</b> and wait until the loading bar at the bottom stops. The first time can take a few minutes.</li>
-  </ol>
-
-  <div class="step"><span class="n">STEP 2</span> Paste the layout (XML)</div>
-  <div class="where"><b>Where:</b> left panel → <b>app → res → layout → activity_main.xml</b>. If you see a phone picture instead of code, click <b>Code</b> at the top right.<br>
-    <b>Do:</b> click <b>Copy</b> below, then in Android Studio press <kbd>Ctrl</kbd>+<kbd>A</kbd> (select all) and <kbd>Ctrl</kbd>+<kbd>V</kbd> (paste). On Mac use <kbd>Cmd</kbd>.</div>
-  <div class="code"><div class="code-head"><span class="fname">activity_main.xml</span><button class="copy" type="button">Copy</button></div>
-<pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
-&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"&gt;
-
-    &lt;TextView
-        android:id="@+id/text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Hello World"
-        android:textSize="20sp" /&gt;
-
-    &lt;Button
-        android:id="@+id/button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Click Me" /&gt;
-
-&lt;/LinearLayout&gt;</code></pre></div>
-
-  <div class="step"><span class="n">STEP 3</span> Paste the Java code</div>
-  <div class="where"><b>Where:</b> left panel → <b>app → java</b> (may say <b>kotlin+java</b>) → <b>com.example.set0 → MainActivity</b><br>
-    <b>Do:</b> <kbd>Ctrl</kbd>+<kbd>A</kbd>, then <kbd>Ctrl</kbd>+<kbd>V</kbd>.</div>
-  <div class="code"><div class="code-head"><span class="fname">MainActivity.java</span><button class="copy" type="button">Copy</button></div>
-<pre><code>package com.example.set0;
-
-import android.graphics.Color;
-import android.graphics.Typeface;
-import android.os.Bundle;
-import android.widget.Button;
-import android.widget.TextView;
-import androidx.appcompat.app.AppCompatActivity;
-
-public class MainActivity extends AppCompatActivity {
-    protected void onCreate(Bundle b) {
-        super.onCreate(b);
-        setContentView(R.layout.activity_main);
-
-        TextView t = findViewById(R.id.text);
-        Button btn = findViewById(R.id.button);
-
-        btn.setOnClickListener(v -&gt; {
-            t.setTextSize(40);                            // font size
-            t.setTypeface(Typeface.SERIF, Typeface.BOLD); // font style
-            t.setTextColor(Color.RED);                    // color
-        });
-    }
-}</code></pre></div>
-  <p class="legend">If you named the project something else, keep the first line <code class="i">package ...;</code> that Android Studio created.</p>
-
-  <div class="step"><span class="n">STEP 4</span> Run and output</div>
-  <p>Click the green <b>▶ Run</b> button (see <a href="#mad-run">How to run</a>).</p>
-  <div class="shots">
-    <figure><img src="images/set0_before.png" alt="Set 0 app before tapping: Hello World and a Click Me button"><figcaption>Before tapping</figcaption></figure>
-    <figure><img src="images/set0_after.png" alt="Set 0 app after tapping: Hello World in large bold red serif text"><figcaption>After tapping CLICK ME</figcaption></figure>
-  </div>
-  <p><b>Output:</b> The screen shows "Hello World" and a <b>CLICK ME</b> button. When the button is tapped, the text becomes <b>size 40</b>, <b>bold serif</b> and <b>red</b>.</p>
-  <p><b>How it works:</b> The XML places a TextView and a Button. <code class="i">findViewById</code> links them to Java, and <code class="i">setOnClickListener</code> changes the font size, font style and color when the button is tapped.</p>
-  <div class="result"><b>Result:</b> A simple Android application using GUI components, font and colors was developed and executed successfully.</div>
-</section>
-
-<!-- ---------------- SET 2 THEORY ---------------- -->
-<section class="block" id="set2">
-  <h2>Set 2</h2>
-  <div class="q"><b>1. Theory:</b> What are graphical primitives? Explain how Canvas and Paint are used to draw shapes in Android.</div>
-
-  <h4>Graphical primitives</h4>
-  <p><b>Graphical primitives</b> are the basic shapes that all graphics are built from. Complex drawings are combinations of them.</p>
-  <ul>
-    <li><b>Point</b>: a single dot at (x, y)</li>
-    <li><b>Line</b>: joins two points</li>
-    <li><b>Rectangle</b>: four sides, given by left, top, right, bottom</li>
-    <li><b>Circle</b>: given by a center (cx, cy) and a radius</li>
-    <li><b>Oval / Ellipse</b> and <b>Arc</b>: drawn inside a rectangle</li>
-    <li><b>Text</b>: a string drawn at a position</li>
-  </ul>
-
-  <h4>Canvas</h4>
-  <ul>
-    <li><b>Canvas</b> (<code class="i">android.graphics.Canvas</code>) is the <b>drawing surface</b>. It provides methods that draw each primitive.</li>
-    <li>Coordinates are in pixels. <b>(0, 0) is the top-left corner</b>; x increases to the right and y increases downward.</li>
-  </ul>
-  <div class="table-wrap"><table>
-    <tr><th>Canvas method</th><th>Draws</th></tr>
-    <tr><td><code>drawPoint(x, y, paint)</code></td><td>a point</td></tr>
-    <tr><td><code>drawLine(x1, y1, x2, y2, paint)</code></td><td>a line between two points</td></tr>
-    <tr><td><code>drawRect(left, top, right, bottom, paint)</code></td><td>a rectangle</td></tr>
-    <tr><td><code>drawCircle(cx, cy, radius, paint)</code></td><td>a circle</td></tr>
-    <tr><td><code>drawOval(left, top, right, bottom, paint)</code></td><td>an oval inside that rectangle</td></tr>
-    <tr><td><code>drawText(text, x, y, paint)</code></td><td>text</td></tr>
-    <tr><td><code>drawColor(color)</code></td><td>fills the whole background</td></tr>
-  </table></div>
-
-  <h4>Paint</h4>
-  <ul><li><b>Paint</b> (<code class="i">android.graphics.Paint</code>) describes <b>how</b> to draw: color, thickness, fill and text size.</li></ul>
-  <div class="table-wrap"><table>
-    <tr><th>Paint method</th><th>Purpose</th></tr>
-    <tr><td><code>setColor(Color.RED)</code></td><td>drawing color</td></tr>
-    <tr><td><code>setStrokeWidth(10)</code></td><td>thickness of lines and outlines</td></tr>
-    <tr><td><code>setStyle(Paint.Style.FILL / STROKE)</code></td><td>filled shape or outline only</td></tr>
-    <tr><td><code>setTextSize(60)</code></td><td>size of text drawn with drawText</td></tr>
-    <tr><td><code>setAntiAlias(true)</code></td><td>smooth edges</td></tr>
-  </table></div>
-
-  <h4>Steps to draw shapes</h4>
-  <ol>
-    <li>Create a class that <b>extends View</b>.</li>
-    <li>Override <code class="i">onDraw(Canvas canvas)</code>. Android calls it automatically whenever the view is shown.</li>
-    <li>Create a <b>Paint</b> object and set its color, stroke width and text size.</li>
-    <li>Call the Canvas draw methods, for example <code class="i">canvas.drawCircle(700, 450, 150, paint)</code>.</li>
-    <li>Show the view with <code class="i">setContentView(new MyView(this))</code>. Calling <code class="i">invalidate()</code> redraws it.</li>
-  </ol>
-</section>
-
-<!-- ---------------- SET 2 EXPERIMENT ---------------- -->
-<section class="block" id="set2-exp">
-  <h2>Set 2</h2>
-  <div class="q"><b>2. Execution Experiment:</b> To develop a Simple Android/iOS Application that draws basic Graphical Primitives on the screen.</div>
-
-  <div class="step"><span class="n">STEP 1</span> Create the project</div>
-  <ol>
-    <li><b>File → New → New Project</b> (or <b>New Project</b> on the welcome screen).</li>
-    <li>Select <b>Empty Views Activity</b>, then click <b>Next</b>.</li>
-    <li><b>Name:</b> <code class="i">Set 2</code> · <b>Package name:</b> <code class="i">com.example.set2</code> · <b>Language:</b> <code class="i">Java</code></li>
-    <li>Click <b>Finish</b> and wait for loading to stop.</li>
-  </ol>
-
-  <div class="step"><span class="n">STEP 2</span> Paste the Java code (no XML change needed)</div>
-  <div class="where"><b>Where:</b> left panel → <b>app → java</b> (may say <b>kotlin+java</b>) → <b>com.example.set2 → MainActivity</b><br>
-    <b>Do:</b> <kbd>Ctrl</kbd>+<kbd>A</kbd>, then <kbd>Ctrl</kbd>+<kbd>V</kbd>. On Mac use <kbd>Cmd</kbd>.</div>
-  <div class="code"><div class="code-head"><span class="fname">MainActivity.java</span><button class="copy" type="button">Copy</button></div>
-<pre><code>package com.example.set2;
-
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.os.Bundle;
-import android.view.View;
-import androidx.appcompat.app.AppCompatActivity;
-
-public class MainActivity extends AppCompatActivity {
-    protected void onCreate(Bundle b) {
-        super.onCreate(b);
-        setContentView(new View(this) {
-            protected void onDraw(Canvas c) {
-                Paint p = new Paint();
-                p.setStrokeWidth(10);
-                p.setTextSize(60);
-
-                p.setColor(Color.RED);
-                c.drawLine(100, 200, 900, 200, p);         // line
-
-                p.setColor(Color.BLUE);
-                c.drawRect(100, 300, 450, 600, p);         // rectangle
-
-                p.setColor(Color.GREEN);
-                c.drawCircle(700, 450, 150, p);            // circle
-
-                p.setColor(Color.BLACK);
-                c.drawText("Hello Graphics", 100, 800, p); // text
-            }
-        });
-    }
-}</code></pre></div>
-
-  <div class="step"><span class="n">STEP 3</span> Run and output</div>
-  <div class="shots">
-    <figure><img src="images/set2_output.png" alt="Set 2 app showing a red line, blue rectangle, green circle and the text Hello Graphics"><figcaption>Output</figcaption></figure>
-    <div style="flex:1; min-width: 240px;">
-      <p>Click the green <b>▶ Run</b> button (see <a href="#mad-run">How to run</a>).</p>
-      <p><b>Output:</b> a red <b>line</b>, a blue <b>rectangle</b>, a green <b>circle</b> and the <b>text</b> "Hello Graphics".</p>
-      <p><b>How it works:</b> Instead of an XML layout, the app shows a custom View. Android calls its <code class="i">onDraw()</code> with a Canvas. Paint sets the color, thickness and text size, and <code class="i">drawLine</code>, <code class="i">drawRect</code>, <code class="i">drawCircle</code> and <code class="i">drawText</code> draw the primitives at the given (x, y) pixel positions.</p>
-    </div>
-  </div>
-  <div class="result"><b>Result:</b> A simple Android application that draws basic graphical primitives was developed and executed successfully.</div>
-</section>
-
-<!-- ---------------- MAD HOW TO RUN ---------------- -->
-<section class="block" id="mad-run">
-  <h2>How to run (Android Studio, same for Set 0 and Set 2)</h2>
-  <ol>
-    <li>Look at the top toolbar for the <b>device dropdown</b>, next to the green <b>▶ Run</b> button.</li>
-    <li><b>If a phone name is shown</b> (for example <i>Medium Phone</i>), go to step 4.</li>
-    <li><b>If it says "No Devices":</b>
-      <ol type="a">
-        <li>Open <b>Device Manager</b>: click the phone icon on the right side, or use <b>View → Tool Windows → Device Manager</b>.</li>
-        <li>Click <b>+</b>, then <b>Create Virtual Device</b>, choose <b>Medium Phone</b> (or any phone), and click <b>Next → Finish</b>.</li>
-        <li>Click <b>▶</b> next to the new phone to start it.</li>
-      </ol></li>
-    <li>Click the green <b>▶ Run</b> button, or press <kbd>Shift</kbd>+<kbd>F10</kbd> on Windows or <kbd>Ctrl</kbd>+<kbd>R</kbd> on Mac.</li>
-    <li>Wait for the emulator to start. Your app opens on it automatically.</li>
-  </ol>
-  <h4>If something goes wrong</h4>
-  <div class="table-wrap"><table>
-    <tr><th>Problem</th><th>Fix</th></tr>
-    <tr><td><code>R</code> or the code is red</td><td><b>Build → Rebuild Project</b> and wait.</td></tr>
-    <tr><td>Error on the first line <code>package ...</code></td><td>You gave the project a different name. Change the first line to the <code>package</code> line Android Studio made, for example <code>package com.example.myapplication;</code></td></tr>
-    <tr><td>Can't find the <b>java</b> folder</td><td>Set the dropdown at the top of the left panel to <b>Android</b>.</td></tr>
-    <tr><td>Layout file shows a phone picture, not code</td><td>Click <b>Code</b> at the top right of the editor.</td></tr>
-    <tr><td>Emulator is very slow</td><td>Wait. The first boot can take 1–2 minutes.</td></tr>
-  </table></div>
-</section>
-
-<!-- ======================================================================= -->
-<!--                                 DS LAB                                  -->
-<!-- ======================================================================= -->
-<div class="lab-title ds">DS Lab · Distributed Systems (Java)</div>
-
-<section class="block" id="ds-start">
-  <h2>Before you start (read once)</h2>
-  <ol>
-    <li><b>Check Java is installed.</b> Open a terminal (Command Prompt on Windows) and run the command below. If it prints a version number you are ready. If it says <i>"not recognized"</i>, install the JDK first.
-      <div class="cmd"><code>javac -version</code><button class="copy" type="button">Copy</button></div></li>
-    <li><b>One folder per program.</b> For example, make <code class="i">TCPChat</code>, <code class="i">RMI</code> and <code class="i">2PC</code> folders on the Desktop.</li>
-    <li><b>Save each file with the exact name shown</b> (capital letters matter). The file name must match the class name: <code class="i">public class ChatServer</code> must be saved as <code class="i">ChatServer.java</code>.</li>
-    <li><b>Open the terminal inside that folder.</b>
-      <ul>
-        <li><b>Windows:</b> open the folder in File Explorer, click the address bar, type <code class="i">cmd</code> and press <kbd>Enter</kbd>.</li>
-        <li><b>Mac:</b> open Terminal, type <code class="i">cd </code> (with a space), drag the folder into the window and press <kbd>Enter</kbd>.</li>
-      </ul></li>
-    <li><b>Always start the server first</b>, then the client. Each one runs in its <b>own terminal window</b>, and all of them are opened in the same folder.</li>
-  </ol>
-
-  <div class="warn">
-    <b>How to save a .java file correctly</b>
-    <ul>
-      <li><b>Notepad (Windows):</b> paste the code, then <b>File → Save As</b>. Choose the folder, set <b>Save as type: All Files</b>, and type the name, for example <code class="i">ChatServer.java</code>. Without "All Files" it becomes <code class="i">ChatServer.java.txt</code> and won't compile.</li>
-      <li><b>VS Code (Windows / Mac):</b> <b>File → New File</b>, paste, then <b>File → Save As</b> with the exact name.</li>
-      <li><b>TextEdit (Mac):</b> first click <b>Format → Make Plain Text</b>, then save with the exact name and choose <b>Use .java</b>.</li>
-    </ul>
-  </div>
-
-  <h4>Quick overview</h4>
-  <div class="table-wrap"><table>
-    <tr><th>Program</th><th>Folder</th><th>Files to save</th><th>Terminals</th><th>Port</th></tr>
-    <tr><td><b>2.</b> TCP Client–Server Chat</td><td><code>TCPChat</code></td><td><code>ChatServer.java</code>, <code>ChatClient.java</code></td><td>2</td><td>5050</td></tr>
-    <tr><td><b>3.</b> Java RMI Date and Time</td><td><code>RMI</code></td><td><code>DateService.java</code>, <code>Server.java</code>, <code>Client.java</code></td><td>2</td><td>1099</td></tr>
-    <tr><td><b>5.</b> Two-Phase Commit (2PC)</td><td><code>2PC</code></td><td><code>Coordinator.java</code>, <code>Participant.java</code></td><td>3</td><td>6789</td></tr>
-  </table></div>
-</section>
-
-<!-- ---------------- PROGRAM 2 ---------------- -->
-<section class="block" id="p2">
-  <h2>Program 2: TCP Client–Server Chat Application</h2>
-  <div class="q ds"><b>Aim:</b> To develop a client–server chat application in Java using TCP sockets.</div>
-
-  <h4>Theory</h4>
-  <ul>
-    <li><b>TCP</b> (Transmission Control Protocol) is <b>connection-oriented</b>: a connection is made first, then data is sent <b>reliably and in order</b>.</li>
-    <li>The server creates a <code class="i">ServerSocket</code> on a port (5050) and calls <code class="i">accept()</code>, which waits for a client. The client connects with <code class="i">new Socket("localhost", 5050)</code>.</li>
-    <li>Messages are sent with <code class="i">PrintWriter</code> and received with <code class="i">BufferedReader</code>.</li>
-    <li>The chat is <b>turn by turn</b>: the client sends a message, then the server replies, and so on. Typing <code class="i">bye</code> ends the chat.</li>
-  </ul>
-
-  <div class="step"><span class="n">STEP 1</span> Save the two files in a folder named <code class="i">TCPChat</code></div>
-  <div class="code"><div class="code-head"><span class="fname">ChatServer.java</span><button class="copy" type="button">Copy</button></div>
-<pre><code>import java.io.*;
-import java.net.*;
-
-public class ChatServer {
-    public static void main(String[] args) throws Exception {
-        ServerSocket server = new ServerSocket(5050);
-        System.out.println("Server started. Waiting for client...");
-        Socket s = server.accept();
-        System.out.println("Client connected. Type 'bye' to exit.");
-
-        BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
-        PrintWriter out = new PrintWriter(s.getOutputStream(), true);
-        BufferedReader kb = new BufferedReader(new InputStreamReader(System.in));
-
-        while (true) {
-            String msg = in.readLine();                  // receive from client
-            if (msg == null || msg.equalsIgnoreCase("bye")) break;
-            System.out.println("Client: " + msg);
-
-            System.out.print("Server: ");
-            String reply = kb.readLine();                // type a reply
-            out.println(reply);                          // send to client
-            if (reply.equalsIgnoreCase("bye")) break;
-        }
-        System.out.println("Chat ended.");
-        s.close();
-        server.close();
-    }
-}</code></pre></div>
-
-  <div class="code"><div class="code-head"><span class="fname">ChatClient.java</span><button class="copy" type="button">Copy</button></div>
-<pre><code>import java.io.*;
-import java.net.*;
-
-public class ChatClient {
-    public static void main(String[] args) throws Exception {
-        Socket s = new Socket("localhost", 5050);
-        System.out.println("Connected to server. Type 'bye' to exit.");
-
-        BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
-        PrintWriter out = new PrintWriter(s.getOutputStream(), true);
-        BufferedReader kb = new BufferedReader(new InputStreamReader(System.in));
-
-        while (true) {
-            System.out.print("Client: ");
-            String msg = kb.readLine();                  // type a message
-            out.println(msg);                            // send to server
-            if (msg.equalsIgnoreCase("bye")) break;
-
-            String reply = in.readLine();                // receive from server
-            if (reply == null || reply.equalsIgnoreCase("bye")) break;
-            System.out.println("Server: " + reply);
-        }
-        System.out.println("Chat ended.");
-        s.close();
-    }
-}</code></pre></div>
-
-  <div class="step"><span class="n">STEP 2</span> Compile (once)</div>
-  <p>Open a terminal in the <code class="i">TCPChat</code> folder and run the command below. If nothing is printed, it compiled successfully.</p>
-  <div class="cmd"><code>javac ChatServer.java ChatClient.java</code><button class="copy" type="button">Copy</button></div>
-
-  <div class="step"><span class="n">STEP 3</span> Run</div>
-  <ol>
-    <li><b>Terminal 1</b>: the server. Start this first.
-      <div class="cmd"><code>java ChatServer</code><button class="copy" type="button">Copy</button></div></li>
-    <li><b>Terminal 2</b>: open another terminal in the same folder.
-      <div class="cmd"><code>java ChatClient</code><button class="copy" type="button">Copy</button></div></li>
-    <li>Type a message in the <b>client</b> window and press <kbd>Enter</kbd>. Then type a reply in the <b>server</b> window and press <kbd>Enter</kbd>. Keep taking turns.</li>
-    <li>Type <code class="i">bye</code> in either window to end the chat.</li>
-  </ol>
-
-  <div class="step"><span class="n">OUTPUT</span></div>
-  <p class="legend"><b>Yellow text</b> = what was typed on the keyboard.</p>
-  <div class="terms">
-    <div class="term"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t">Terminal 1: Server</span></div>
-<pre><span class="c">&gt; java ChatServer</span>
-Server started. Waiting for client...
-Client connected. Type 'bye' to exit.
-Client: Hello Server
-Server: <span class="u">Hi Client, how are you?</span>
-Client: I am fine. What about you?
-Server: <span class="u">I am good too. Nice to chat!</span>
-Chat ended.</pre></div>
-    <div class="term"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t">Terminal 2: Client</span></div>
-<pre><span class="c">&gt; java ChatClient</span>
-Connected to server. Type 'bye' to exit.
-Client: <span class="u">Hello Server</span>
-Server: Hi Client, how are you?
-Client: <span class="u">I am fine. What about you?</span>
-Server: I am good too. Nice to chat!
-Client: <span class="u">bye</span>
-Chat ended.</pre></div>
-  </div>
-  <div class="result"><b>Result:</b> A TCP client–server chat application was developed and executed successfully.</div>
-</section>
-
-<!-- ---------------- PROGRAM 3 ---------------- -->
-<section class="block" id="p3">
-  <h2>Program 3: Java RMI (Remote Method Invocation): Date and Time Service</h2>
-  <div class="q ds"><b>Aim:</b> To develop a Java RMI application in which the client gets the current date and time from a remote server.</div>
-
-  <h4>Theory</h4>
-  <ul>
-    <li><b>RMI</b> lets a Java program <b>call a method of an object that runs in another JVM</b>, even on another computer, as if it were a local method.</li>
-    <li><b>Remote interface</b> (<code class="i">DateService</code>): extends <code class="i">Remote</code> and lists the methods the client can call. Each method throws <code class="i">RemoteException</code>.</li>
-    <li><b>Implementation</b> (<code class="i">Server</code>): extends <code class="i">UnicastRemoteObject</code> and contains the real code of the method.</li>
-    <li><b>RMI Registry</b>: a name service on port <b>1099</b>. The server registers its object under a name with <code class="i">Naming.rebind</code>, and the client finds it with <code class="i">Naming.lookup</code>.</li>
-    <li><b>Stub</b>: a client-side proxy created automatically. It sends the method call over the network and brings back the result.</li>
-  </ul>
-
-  <div class="step"><span class="n">STEP 1</span> Save the three files in a folder named <code class="i">RMI</code></div>
-  <div class="code"><div class="code-head"><span class="fname">DateService.java</span><button class="copy" type="button">Copy</button></div>
-<pre><code>import java.rmi.*;
-
-public interface DateService extends Remote {
-    String getDateTime() throws RemoteException;
-}</code></pre></div>
-
-  <div class="code"><div class="code-head"><span class="fname">Server.java</span><button class="copy" type="button">Copy</button></div>
-<pre><code>import java.rmi.*;
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1115;color:#e6e6e6;line-height:1.5}
+header{padding:24px 20px 8px;max-width:960px;margin:auto} h1{margin:0 0 4px;font-size:26px} header p{margin:0;color:#9aa4b2}
+nav{position:sticky;top:0;background:#0f1115ee;backdrop-filter:blur(6px);border-bottom:1px solid #222;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;z-index:2}
+nav a{color:#cbd5e1;text-decoration:none;padding:4px 10px;border:1px solid #2a2f3a;border-radius:999px;font-size:14px} nav a:hover{background:#1c2130}
+main{max-width:960px;margin:auto;padding:0 20px 60px} h2{margin:28px 0 10px;font-size:22px;color:#7dd3fc} h3{font-size:15px;color:#9aa4b2;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.05em}
+details.q{background:#161a22;border:1px solid #262b36;border-radius:10px;margin:10px 0;padding:0 16px} summary{cursor:pointer;padding:14px 0;font-size:17px}
+.aim{color:#cbd5e1;margin-top:0} .file{border:1px solid #2a2f3a;border-radius:8px;margin:8px 0;overflow:hidden}
+.fh{display:flex;justify-content:space-between;align-items:center;background:#1e2330;padding:4px 10px;font-size:13px;color:#9aa4b2;font-family:ui-monospace,Menlo,monospace}
+button{background:#2b3345;color:#e6e6e6;border:0;border-radius:6px;padding:3px 10px;cursor:pointer;font-size:12px} button:hover{background:#3a4560}
+pre{margin:0;padding:12px;overflow-x:auto;background:#0b0d12;font-size:13.5px} code{font-family:ui-monospace,Menlo,Consolas,monospace}
+pre.out{border:1px solid #23412f;border-radius:8px;background:#08130d;color:#b7f7c8;margin-bottom:16px} ol li{margin:8px 0} ul li{margin:2px 0;color:#cbd5e1}
+</style></head><body>
+<header><h1>DSCC Lab Internals</h1><p>Distributed Systems &amp; Cloud Computing: simple code, Ubuntu steps, real outputs. Setup once: <code>sudo apt install -y default-jdk nodejs npm python3</code></p></header>
+<nav><a href="#set01">Set 1</a><a href="#set02">Set 2</a><a href="#set03">Set 3</a><a href="#set04">Set 4</a><a href="#set05">Set 5</a><a href="#set06">Set 6</a><a href="#set07">Set 7</a><a href="#set08">Set 8</a><a href="#set09">Set 9</a><a href="#set10">Set 10</a></nav>
+<main><section id="set01"><h2>Set 1</h2><details class="q"><summary><b>Q1.</b> RMI Calculator (add, subtract, multiply, divide)</summary><p class="aim">A remote Calculator object lives on the server. The client looks it up in the RMI registry and calls add, sub, mul and div as if they were local methods.</p><h3>Code</h3><div class="file"><div class="fh"><span>Calculator.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.rmi.*;
+
+public interface Calculator extends Remote {
+    int add(int a, int b) throws RemoteException;
+    int sub(int a, int b) throws RemoteException;
+    int mul(int a, int b) throws RemoteException;
+    int div(int a, int b) throws RemoteException;
+}</code></pre></div><div class="file"><div class="fh"><span>Server.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.rmi.*;
 import java.rmi.registry.*;
 import java.rmi.server.*;
-import java.util.Date;
 
-public class Server extends UnicastRemoteObject implements DateService {
-    Server() throws RemoteException {
-        super();
-    }
+public class Server extends UnicastRemoteObject implements Calculator {
+    Server() throws RemoteException { }
 
-    public String getDateTime() {
-        return new Date().toString();
-    }
+    public int add(int a, int b) { return a + b; }
+    public int sub(int a, int b) { return a - b; }
+    public int mul(int a, int b) { return a * b; }
+    public int div(int a, int b) { return a / b; }
 
     public static void main(String[] args) throws Exception {
-        LocateRegistry.createRegistry(1099);
-        Naming.rebind("rmi://localhost/DateService", new Server());
-        System.out.println("RMI Server is ready...");
+        Registry r = LocateRegistry.createRegistry(1099);
+        r.rebind(&quot;calc&quot;, new Server());
+        System.out.println(&quot;Calculator server ready&quot;);
     }
-}</code></pre></div>
-
-  <div class="code"><div class="code-head"><span class="fname">Client.java</span><button class="copy" type="button">Copy</button></div>
-<pre><code>import java.rmi.*;
+}</code></pre></div><div class="file"><div class="fh"><span>Client.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.rmi.registry.*;
 
 public class Client {
     public static void main(String[] args) throws Exception {
-        DateService d = (DateService) Naming.lookup("rmi://localhost/DateService");
-        System.out.println("Date and Time from server: " + d.getDateTime());
+        Registry r = LocateRegistry.getRegistry(&quot;localhost&quot;, 1099);
+        Calculator c = (Calculator) r.lookup(&quot;calc&quot;);
+        int a = 20, b = 5;
+        System.out.println(&quot;a = &quot; + a + &quot;, b = &quot; + b);
+        System.out.println(&quot;Add: &quot; + c.add(a, b));
+        System.out.println(&quot;Subtract: &quot; + c.sub(a, b));
+        System.out.println(&quot;Multiply: &quot; + c.mul(a, b));
+        System.out.println(&quot;Divide: &quot; + c.div(a, b));
     }
-}</code></pre></div>
+}</code></pre></div><h3>How to run (Ubuntu)</h3><ol><li>Install Java (once)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>sudo apt update
+sudo apt install -y default-jdk
+java -version</code></pre></div></li><li>Compile<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>javac *.java</code></pre></div></li><li>Terminal 1: start the server<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>java Server</code></pre></div></li><li>Terminal 2: run the client<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>java Client</code></pre></div></li></ol><h3>Output</h3><pre class="out"><code>===== Terminal 1: java Server =====
+Calculator server ready
 
-  <div class="step"><span class="n">STEP 2</span> Compile (once)</div>
-  <p>Open a terminal in the <code class="i">RMI</code> folder:</p>
-  <div class="cmd"><code>javac DateService.java Server.java Client.java</code><button class="copy" type="button">Copy</button></div>
+===== Terminal 2: java Client =====
+a = 20, b = 5
+Add: 25
+Subtract: 15
+Multiply: 100
+Divide: 4</code></pre></details><details class="q"><summary><b>Q2.</b> Cassandra: Student table (insert, select, update, delete)</summary><p class="aim">Create a keyspace and a Student table, then run INSERT, SELECT, UPDATE and DELETE in cqlsh.</p><h3>Code</h3><div class="file"><div class="fh"><span>student.cql</span><button onclick="cp(this)">Copy</button></div><pre><code>-- 1. Create keyspace
+CREATE KEYSPACE IF NOT EXISTS college
+WITH replication = {&#x27;class&#x27;: &#x27;SimpleStrategy&#x27;, &#x27;replication_factor&#x27;: 1};
 
-  <div class="step"><span class="n">STEP 3</span> Run</div>
-  <ol>
-    <li><b>Terminal 1</b>: the server. Start it first, leave it open, and wait for <i>"RMI Server is ready..."</i>.
-      <div class="cmd"><code>java Server</code><button class="copy" type="button">Copy</button></div></li>
-    <li><b>Terminal 2</b>: same folder.
-      <div class="cmd"><code>java Client</code><button class="copy" type="button">Copy</button></div></li>
-    <li>The client prints the server's date and time. Run <code class="i">java Client</code> again to get the updated time.</li>
-    <li>To stop the server, press <kbd>Ctrl</kbd>+<kbd>C</kbd> in Terminal 1.</li>
-  </ol>
-  <p class="legend">You don't need to run <code class="i">rmiregistry</code> separately, because the server starts it with <code class="i">LocateRegistry.createRegistry(1099)</code>.</p>
+USE college;
 
-  <div class="step"><span class="n">OUTPUT</span></div>
-  <div class="terms">
-    <div class="term"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t">Terminal 1: Server</span></div>
-<pre><span class="c">&gt; java Server</span>
-RMI Server is ready...</pre></div>
-    <div class="term"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t">Terminal 2: Client</span></div>
-<pre><span class="c">&gt; java Client</span>
-Date and Time from server: Fri Oct 30 21:45:59 IST 2026</pre></div>
-  </div>
-  <p><b>How it works:</b> The server registers itself in the RMI registry as <code class="i">DateService</code>. The client looks up that name and calls <code class="i">getDateTime()</code>. The method runs on the server, and the date and time come back to the client.</p>
-  <div class="result"><b>Result:</b> A Java RMI Date and Time service was developed and executed successfully.</div>
-</section>
+-- 2. Create Student table
+CREATE TABLE IF NOT EXISTS student (
+    id INT PRIMARY KEY,
+    name TEXT,
+    branch TEXT,
+    marks INT
+);
 
-<!-- ---------------- PROGRAM 5 ---------------- -->
-<section class="block" id="p5">
-  <h2>Program 5: Two-Phase Commit (2PC) Protocol Using Coordinator and Participants</h2>
-  <div class="q ds"><b>Aim:</b> To implement the Two-Phase Commit protocol in Java with one coordinator and two participants using TCP sockets.</div>
+-- 3. INSERT
+INSERT INTO student (id, name, branch, marks) VALUES (1, &#x27;Arjun&#x27;, &#x27;CSE&#x27;, 85);
+INSERT INTO student (id, name, branch, marks) VALUES (2, &#x27;Priya&#x27;, &#x27;ECE&#x27;, 78);
+INSERT INTO student (id, name, branch, marks) VALUES (3, &#x27;Rahul&#x27;, &#x27;IT&#x27;, 92);
+INSERT INTO student (id, name, branch, marks) VALUES (4, &#x27;Sneha&#x27;, &#x27;CSE&#x27;, 88);
 
-  <h4>Theory</h4>
-  <ul>
-    <li><b>2PC</b> is an <b>atomic commitment protocol</b> for distributed transactions: <b>either all participants commit, or all abort</b>.</li>
-    <li><b>Coordinator</b>: controls the transaction and makes the final decision. <b>Participants</b>: vote on whether they are ready.</li>
-    <li><b>Phase 1, Prepare (voting):</b> the coordinator sends <code class="i">PREPARE</code> to every participant, and each one replies <b>YES</b> (ready) or <b>NO</b>.</li>
-    <li><b>Phase 2, Commit / Abort:</b> if <b>all</b> votes are YES, the coordinator sends <code class="i">COMMIT</code> to everyone. If <b>any</b> vote is NO, it sends <code class="i">ABORT</code> to everyone.</li>
-    <li><b>Drawback:</b> it is a <i>blocking</i> protocol. If the coordinator crashes after PREPARE, the participants have to wait.</li>
-  </ul>
+-- 4. SELECT
+SELECT * FROM student;
+SELECT * FROM student WHERE id = 3;
 
-  <div class="step"><span class="n">STEP 1</span> Save the two files in a folder named <code class="i">2PC</code></div>
-  <div class="code"><div class="code-head"><span class="fname">Coordinator.java</span><button class="copy" type="button">Copy</button></div>
-<pre><code>import java.io.*;
+-- 5. UPDATE
+UPDATE student SET marks = 95 WHERE id = 2;
+SELECT * FROM student WHERE id = 2;
+
+-- 6. DELETE
+DELETE FROM student WHERE id = 4;
+SELECT * FROM student;</code></pre></div><h3>How to run (Ubuntu)</h3><ol><li>Start Cassandra and open cqlsh (if cqlsh is already installed in your lab, just type cqlsh)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>sudo apt update
+sudo apt install -y docker.io
+sudo docker run -d --name cassandra -p 9042:9042 cassandra:4.1
+# wait about 1 minute for Cassandra to start, then:
+sudo docker exec -it cassandra cqlsh</code></pre></div></li><li>Paste the commands from student.cql one by one into cqlsh</li><li>Or run the whole file at once<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>sudo docker exec -i cassandra cqlsh &lt; student.cql</code></pre></div></li></ol><h3>Output</h3><pre class="out"><code>cqlsh&gt; CREATE KEYSPACE IF NOT EXISTS college
+WITH replication = {&#x27;class&#x27;: &#x27;SimpleStrategy&#x27;, &#x27;replication_factor&#x27;: 1};
+
+cqlsh&gt; USE college;
+
+cqlsh:college&gt; CREATE TABLE IF NOT EXISTS student (
+    id INT PRIMARY KEY,
+    name TEXT,
+    branch TEXT,
+    marks INT
+);
+
+cqlsh:college&gt; INSERT INTO student (id, name, branch, marks) VALUES (1, &#x27;Arjun&#x27;, &#x27;CSE&#x27;, 85);
+
+cqlsh:college&gt; INSERT INTO student (id, name, branch, marks) VALUES (2, &#x27;Priya&#x27;, &#x27;ECE&#x27;, 78);
+
+cqlsh:college&gt; INSERT INTO student (id, name, branch, marks) VALUES (3, &#x27;Rahul&#x27;, &#x27;IT&#x27;, 92);
+
+cqlsh:college&gt; INSERT INTO student (id, name, branch, marks) VALUES (4, &#x27;Sneha&#x27;, &#x27;CSE&#x27;, 88);
+
+cqlsh:college&gt; SELECT * FROM student;
+ id | branch | marks | name
+----+--------+-------+-------
+  1 |    CSE |    85 | Arjun
+  2 |    ECE |    78 | Priya
+  4 |    CSE |    88 | Sneha
+  3 |     IT |    92 | Rahul
+
+(4 rows)
+
+cqlsh:college&gt; SELECT * FROM student WHERE id = 3;
+ id | branch | marks | name
+----+--------+-------+-------
+  3 |     IT |    92 | Rahul
+
+(1 rows)
+
+cqlsh:college&gt; UPDATE student SET marks = 95 WHERE id = 2;
+
+cqlsh:college&gt; SELECT * FROM student WHERE id = 2;
+ id | branch | marks | name
+----+--------+-------+-------
+  2 |    ECE |    95 | Priya
+
+(1 rows)
+
+cqlsh:college&gt; DELETE FROM student WHERE id = 4;
+
+cqlsh:college&gt; SELECT * FROM student;
+ id | branch | marks | name
+----+--------+-------+-------
+  1 |    CSE |    85 | Arjun
+  2 |    ECE |    95 | Priya
+  3 |     IT |    92 | Rahul
+
+(3 rows)</code></pre></details></section><section id="set02"><h2>Set 2</h2><details class="q"><summary><b>Q1.</b> Multi-client chat server (broadcast)</summary><p class="aim">The server accepts many clients (one thread each). Whatever one client sends is broadcast to every connected client.</p><h3>Code</h3><div class="file"><div class="fh"><span>Server.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.io.*;
 import java.net.*;
+import java.util.*;
 
-public class Coordinator {
+public class Server {
+    static List&lt;PrintWriter&gt; clients = new ArrayList&lt;&gt;();
+
     public static void main(String[] args) throws Exception {
-        int n = 2;   // number of participants
-        ServerSocket server = new ServerSocket(6789);
-        System.out.println("Coordinator waiting for " + n + " participants...");
-
-        Socket[] s = new Socket[n];
-        BufferedReader[] in = new BufferedReader[n];
-        PrintWriter[] out = new PrintWriter[n];
-
-        for (int i = 0; i &lt; n; i++) {
-            s[i] = server.accept();
-            in[i] = new BufferedReader(new InputStreamReader(s[i].getInputStream()));
-            out[i] = new PrintWriter(s[i].getOutputStream(), true);
-            System.out.println("Participant " + (i + 1) + " connected");
+        ServerSocket ss = new ServerSocket(5050);
+        System.out.println(&quot;Chat server started on port 5050&quot;);
+        while (true) {
+            Socket s = ss.accept();
+            System.out.println(&quot;New client connected&quot;);
+            PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+            clients.add(out);
+            new Thread(() -&gt; {
+                try {
+                    BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
+                    String msg;
+                    while ((msg = in.readLine()) != null) {
+                        System.out.println(&quot;Broadcast: &quot; + msg);
+                        for (PrintWriter c : clients) c.println(msg);   // send to everyone
+                    }
+                } catch (Exception e) { }
+                clients.remove(out);
+            }).start();
         }
-
-        // Phase 1: Prepare (voting)
-        System.out.println("\nPhase 1: Sending PREPARE to all participants");
-        for (int i = 0; i &lt; n; i++) {
-            out[i].println("PREPARE");
-        }
-
-        boolean allYes = true;
-        for (int i = 0; i &lt; n; i++) {
-            String vote = in[i].readLine();
-            System.out.println("Participant " + (i + 1) + " voted: " + vote);
-            if (!"YES".equals(vote)) {
-                allYes = false;
-            }
-        }
-
-        // Phase 2: Commit or Abort
-        String decision = allYes ? "COMMIT" : "ABORT";
-        System.out.println("\nPhase 2: Decision = " + decision);
-        for (int i = 0; i &lt; n; i++) {
-            out[i].println(decision);
-            s[i].close();
-        }
-        server.close();
     }
-}</code></pre></div>
-
-  <div class="code"><div class="code-head"><span class="fname">Participant.java</span><button class="copy" type="button">Copy</button></div>
-<pre><code>import java.io.*;
+}</code></pre></div><div class="file"><div class="fh"><span>Client.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.io.*;
 import java.net.*;
-import java.util.Scanner;
+import java.util.*;
 
-public class Participant {
+public class Client {
     public static void main(String[] args) throws Exception {
-        Socket s = new Socket("localhost", 6789);
+        Socket s = new Socket(&quot;localhost&quot;, 5050);
         BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
         PrintWriter out = new PrintWriter(s.getOutputStream(), true);
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("Connected to coordinator");
-        System.out.println("Coordinator says: " + in.readLine());   // PREPARE
+        System.out.print(&quot;Enter your name: &quot;);
+        String name = sc.nextLine();
 
-        System.out.print("Ready to commit? (YES/NO): ");
-        out.println(sc.nextLine().trim().toUpperCase());              // send vote
+        new Thread(() -&gt; {                       // keeps printing messages from server
+            try {
+                String msg;
+                while ((msg = in.readLine()) != null) System.out.println(msg);
+            } catch (Exception e) { }
+        }).start();
 
-        System.out.println("Final decision: " + in.readLine());      // COMMIT or ABORT
+        while (sc.hasNextLine()) out.println(name + &quot;: &quot; + sc.nextLine());
         s.close();
     }
-}</code></pre></div>
+}</code></pre></div><h3>How to run (Ubuntu)</h3><ol><li>Install Java (once)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>sudo apt update
+sudo apt install -y default-jdk
+java -version</code></pre></div></li><li>Compile<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>javac *.java</code></pre></div></li><li>Terminal 1: start the server<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>java Server</code></pre></div></li><li>Terminals 2, 3, 4: start clients, type a name, then type messages<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>java Client</code></pre></div></li></ol><h3>Output</h3><pre class="out"><code>===== Terminal 1: java Server =====
+Chat server started on port 5050
+New client connected
+New client connected
+New client connected
+Broadcast: Alice: Hi everyone!
+Broadcast: Bob: Hello Alice!
+Broadcast: Charlie: Hey Alice and Bob
 
-  <div class="step"><span class="n">STEP 2</span> Compile (once)</div>
-  <p>Open a terminal in the <code class="i">2PC</code> folder:</p>
-  <div class="cmd"><code>javac Coordinator.java Participant.java</code><button class="copy" type="button">Copy</button></div>
+===== Terminal 2: java Client =====
+Enter your name: Alice
+Hi everyone!
+Alice: Hi everyone!
+Bob: Hello Alice!
+Charlie: Hey Alice and Bob
 
-  <div class="step"><span class="n">STEP 3</span> Run (3 terminals, all in the 2PC folder)</div>
-  <ol>
-    <li><b>Terminal 1</b>: the coordinator. Start it first.
-      <div class="cmd"><code>java Coordinator</code><button class="copy" type="button">Copy</button></div></li>
-    <li><b>Terminal 2</b>: it waits until the second participant joins. That is normal.
-      <div class="cmd"><code>java Participant</code><button class="copy" type="button">Copy</button></div></li>
-    <li><b>Terminal 3</b>:
-      <div class="cmd"><code>java Participant</code><button class="copy" type="button">Copy</button></div></li>
-    <li>Both participants now ask <i>"Ready to commit? (YES/NO)"</i>. Type <b>YES</b> or <b>NO</b> in each one and press <kbd>Enter</kbd>.</li>
-    <li><b>YES</b> in both gives <b>COMMIT</b>. <b>NO</b> in either gives <b>ABORT</b>. Run all three again to try the other case.</li>
-  </ol>
-  <p class="legend">To use 3 participants, change <code class="i">int n = 2;</code> to <code class="i">int n = 3;</code>, compile again, and open one more terminal running <code class="i">java Participant</code>.</p>
+===== Terminal 3: java Client =====
+Enter your name: Bob
+Alice: Hi everyone!
+Hello Alice!
+Bob: Hello Alice!
+Charlie: Hey Alice and Bob
 
-  <div class="step"><span class="n">OUTPUT</span></div>
-  <p class="legend"><b>Yellow text</b> = what was typed on the keyboard.</p>
-  <h4>Case 1: both participants vote YES, so the decision is COMMIT</h4>
-  <div class="terms tpc">
-    <div class="term coord"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t">Terminal 1: Coordinator</span></div>
-<pre><span class="c">&gt; java Coordinator</span>
-Coordinator waiting for 2 participants...
-Participant 1 connected
-Participant 2 connected
+===== Terminal 4: java Client =====
+Enter your name: Charlie
+Alice: Hi everyone!
+Bob: Hello Alice!
+Hey Alice and Bob
+Charlie: Hey Alice and Bob
 
-Phase 1: Sending PREPARE to all participants
-Participant 1 voted: YES
-Participant 2 voted: YES
+(Every message typed in one client appears in ALL clients = broadcast.)</code></pre></details><details class="q"><summary><b>Q2.</b> MapReduce word count over many text files</summary><p class="aim">Mapper emits (word, 1) for every word; reducer adds the 1s for each word. Input files are in input/.</p><h3>Code</h3><div class="file"><div class="fh"><span>mapper.py</span><button onclick="cp(this)">Copy</button></div><pre><code>import sys
 
-Phase 2: Decision = COMMIT</pre></div>
-    <div class="term"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t">Terminal 2: Participant 1</span></div>
-<pre><span class="c">&gt; java Participant</span>
-Connected to coordinator
-Coordinator says: PREPARE
-Ready to commit? (YES/NO): <span class="u">YES</span>
-Final decision: COMMIT</pre></div>
-    <div class="term"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t">Terminal 3: Participant 2</span></div>
-<pre><span class="c">&gt; java Participant</span>
-Connected to coordinator
-Coordinator says: PREPARE
-Ready to commit? (YES/NO): <span class="u">YES</span>
-Final decision: COMMIT</pre></div>
-  </div>
+for line in sys.stdin:
+    for word in line.lower().split():
+        print(word, 1, sep=&quot;\t&quot;)</code></pre></div><div class="file"><div class="fh"><span>reducer.py</span><button onclick="cp(this)">Copy</button></div><pre><code>import sys
 
-  <h4>Case 2: one participant votes NO, so the decision is ABORT</h4>
-  <div class="terms tpc">
-    <div class="term coord"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t">Terminal 1: Coordinator</span></div>
-<pre><span class="c">&gt; java Coordinator</span>
-Coordinator waiting for 2 participants...
-Participant 1 connected
-Participant 2 connected
+counts = {}
+for line in sys.stdin:
+    word, count = line.split(&quot;\t&quot;)
+    counts[word] = counts.get(word, 0) + int(count)
 
-Phase 1: Sending PREPARE to all participants
-Participant 1 voted: YES
-Participant 2 voted: NO
+for word in sorted(counts):
+    print(word, counts[word], sep=&quot;\t&quot;)</code></pre></div><div class="file"><div class="fh"><span>WordCount.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.io.IOException;
+import java.util.StringTokenizer;
 
-Phase 2: Decision = ABORT</pre></div>
-    <div class="term"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t">Terminal 2: Participant 1</span></div>
-<pre><span class="c">&gt; java Participant</span>
-Connected to coordinator
-Coordinator says: PREPARE
-Ready to commit? (YES/NO): <span class="u">YES</span>
-Final decision: ABORT</pre></div>
-    <div class="term"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t">Terminal 3: Participant 2</span></div>
-<pre><span class="c">&gt; java Participant</span>
-Connected to coordinator
-Coordinator says: PREPARE
-Ready to commit? (YES/NO): <span class="u">NO</span>
-Final decision: ABORT</pre></div>
-  </div>
-  <div class="result"><b>Result:</b> The Two-Phase Commit protocol with a coordinator and participants was implemented and executed successfully.</div>
-</section>
+import org.apache.hadoop.conf.Configuration;
+import org.apache.hadoop.fs.Path;
+import org.apache.hadoop.io.IntWritable;
+import org.apache.hadoop.io.Text;
+import org.apache.hadoop.mapreduce.Job;
+import org.apache.hadoop.mapreduce.Mapper;
+import org.apache.hadoop.mapreduce.Reducer;
+import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
+import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
 
-<!-- ---------------- DS TROUBLESHOOTING ---------------- -->
-<section class="block" id="ds-fix">
-  <h2>If something goes wrong (DS Lab)</h2>
-  <div class="table-wrap"><table>
-    <tr><th>Error / problem</th><th>Fix</th></tr>
-    <tr><td><code>'javac' is not recognized</code></td><td>The JDK is not installed or not on PATH. Install the JDK and open a new terminal.</td></tr>
-    <tr><td><code>error: file not found: ChatServer.java</code></td><td>The terminal is not in the right folder, or the file was saved as <code>.java.txt</code>. Save again with <b>All Files</b>.</td></tr>
-    <tr><td><code>class X is public, should be declared in a file named X.java</code></td><td>The file name doesn't match the class name. Rename it exactly, including capital letters.</td></tr>
-    <tr><td><code>Connection refused</code></td><td>Start the server or coordinator first, then the client or participants.</td></tr>
-    <tr><td><code>Address already in use</code> / <code>Port already in use: 1099</code></td><td>An old server is still running. Close that terminal or press <kbd>Ctrl</kbd>+<kbd>C</kbd> in it, then try again.</td></tr>
-    <tr><td>Participant waits and nothing happens</td><td>Normal. The coordinator waits until <b>both</b> participants have joined.</td></tr>
-  </table></div>
-</section>
+// Hadoop MapReduce word count over every file in the input folder
+public class WordCount {
 
-</main>
-</div>
+    // Map: (offset, line) -&gt; (word, 1)
+    public static class TokenizerMapper extends Mapper&lt;Object, Text, Text, IntWritable&gt; {
+        private final static IntWritable one = new IntWritable(1);
+        private final Text word = new Text();
 
-<footer>Lab Programs · MAD Lab (Set 0, Set 2) and DS Lab (Programs 2, 3, 5)</footer>
-
-<script>
-  // Copy buttons: copy the code next to the button
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+        public void map(Object key, Text value, Context context) throws IOException, InterruptedException {
+            StringTokenizer itr = new StringTokenizer(value.toString().toLowerCase());
+            while (itr.hasMoreTokens()) {
+                word.set(itr.nextToken());
+                context.write(word, one);
+            }
+        }
     }
-    return legacyCopy(text);
-  }
-  function legacyCopy(text) {
-    return new Promise(function (resolve, reject) {
-      var ta = document.createElement('textarea');
-      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy') ? resolve() : reject(); } catch (e) { reject(e); }
-      document.body.removeChild(ta);
-    });
-  }
-  document.querySelectorAll('.copy').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var box = btn.closest('.code, .cmd');
-      var code = box.querySelector('code');
-      copyText(code.textContent).then(function () {
-        btn.textContent = 'Copied!'; btn.classList.add('done');
-        setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1500);
-      }, function () {
-        btn.textContent = 'Select & copy';
-        var range = document.createRange(); range.selectNodeContents(code);
-        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
-      });
-    });
-  });
 
-  // Highlight the current section in the side and top navigation
-  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a, .tabs a'));
-  var targets = {};
-  links.forEach(function (a) { var id = a.getAttribute('href').slice(1); (targets[id] = targets[id] || []).push(a); });
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      links.forEach(function (a) { a.classList.remove('active'); });
-      var id = e.target.id;
-      var tabId = { 'set0-exp': 'set0', 'set2-exp': 'set2', 'mad-run': 'set2', 'ds-fix': 'p5' }[id] || id;
-      (targets[id] || []).forEach(function (a) { a.classList.add('active'); });
-      (targets[tabId] || []).forEach(function (a) { a.classList.add('active'); });
-    });
-  }, { rootMargin: '-30% 0px -60% 0px' });
-  Object.keys(targets).forEach(function (id) { var el = document.getElementById(id); if (el) observer.observe(el); });
+    // Reduce: (word, [1,1,1...]) -&gt; (word, total)
+    public static class IntSumReducer extends Reducer&lt;Text, IntWritable, Text, IntWritable&gt; {
+        private final IntWritable result = new IntWritable();
 
-  // Theme toggle (remembers choice when storage is available)
-  var root = document.documentElement;
-  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
-  document.getElementById('themeToggle').addEventListener('click', function () {
-    var dark = root.getAttribute('data-theme') === 'dark' ||
-      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    var next = dark ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-  });
-</script>
-</body>
-</html>
+        public void reduce(Text key, Iterable&lt;IntWritable&gt; values, Context context) throws IOException, InterruptedException {
+            int sum = 0;
+            for (IntWritable val : values) {
+                sum += val.get();
+            }
+            result.set(sum);
+            context.write(key, result);
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        Configuration conf = new Configuration();
+        Job job = Job.getInstance(conf, &quot;word count&quot;);
+        job.setJarByClass(WordCount.class);
+        job.setMapperClass(TokenizerMapper.class);
+        job.setCombinerClass(IntSumReducer.class);
+        job.setReducerClass(IntSumReducer.class);
+        job.setOutputKeyClass(Text.class);
+        job.setOutputValueClass(IntWritable.class);
+        FileInputFormat.addInputPath(job, new Path(args[0]));
+        FileOutputFormat.setOutputPath(job, new Path(args[1]));
+        System.exit(job.waitForCompletion(true) ? 0 : 1);
+    }
+}</code></pre></div><h3>How to run (Ubuntu)</h3><ol><li>Method 1 (simple, works on any Ubuntu, no Hadoop needed)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>cat input/*.txt | python3 mapper.py | sort | python3 reducer.py</code></pre></div></li><li>Method 2 (if Hadoop is installed): compile the Java version<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>javac -cp $(hadoop classpath) WordCount.java
+jar cf wc.jar WordCount*.class</code></pre></div></li><li>Copy input to HDFS and run<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>hdfs dfs -mkdir -p /wc_input
+hdfs dfs -put input/* /wc_input
+hadoop jar wc.jar WordCount /wc_input /wc_output
+hdfs dfs -cat /wc_output/part-r-00000</code></pre></div></li><li>(Hadoop in local mode, no HDFS) works too<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>hadoop jar wc.jar WordCount input output
+cat output/part-r-00000</code></pre></div></li></ol><h3>Output</h3><pre class="out"><code>===== Method 1 (simple, no Hadoop needed): cat input/*.txt | python3 mapper.py | sort | python3 reducer.py =====
+a	3
+and	1
+cloud	2
+computing	1
+counts	1
+distributed	3
+framework	1
+hadoop	3
+in	1
+is	2
+mapreduce	3
+model	1
+on	1
+programming	1
+runs	1
+systems	1
+the	1
+uses	1
+way	1
+words	1
+
+===== Method 2 (Hadoop Java): hadoop jar wc.jar WordCount input output ; cat output/part-r-00000 =====
+... INFO mapreduce.Job: Job job_local1042094821_0001 completed successfully
+(same counts as Method 1)</code></pre></details></section><section id="set03"><h2>Set 3</h2><details class="q"><summary><b>Q1.</b> FTP server and client: upload a file</summary><p class="aim">The client sends the file name and the file&#x27;s lines to the server. The server saves it as received_&lt;name&gt; and replies with a confirmation.</p><h3>Code</h3><div class="file"><div class="fh"><span>Server.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.io.*;
+import java.net.*;
+
+public class Server {
+    public static void main(String[] args) throws Exception {
+        ServerSocket ss = new ServerSocket(2121);
+        System.out.println(&quot;FTP server started on port 2121&quot;);
+        Socket s = ss.accept();
+        System.out.println(&quot;Client connected&quot;);
+
+        BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
+        PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+
+        String fileName = in.readLine();                       // first line = file name
+        PrintWriter file = new PrintWriter(&quot;received_&quot; + fileName);
+        String line;
+        while (!(line = in.readLine()).equals(&quot;EOF&quot;)) {        // file content till &quot;EOF&quot;
+            file.println(line);
+        }
+        file.close();
+
+        System.out.println(&quot;File saved as received_&quot; + fileName);
+        out.println(&quot;Server: &quot; + fileName + &quot; received successfully&quot;);
+        s.close();
+        ss.close();
+    }
+}</code></pre></div><div class="file"><div class="fh"><span>Client.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.io.*;
+import java.net.*;
+
+public class Client {
+    public static void main(String[] args) throws Exception {
+        String fileName = &quot;sample.txt&quot;;
+        Socket s = new Socket(&quot;localhost&quot;, 2121);
+        BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
+        PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+        BufferedReader file = new BufferedReader(new FileReader(fileName));
+
+        out.println(fileName);                    // send file name
+        String line;
+        while ((line = file.readLine()) != null) {
+            out.println(line);                    // send file content
+        }
+        out.println(&quot;EOF&quot;);
+        file.close();
+
+        System.out.println(&quot;Uploaded &quot; + fileName);
+        System.out.println(in.readLine());        // confirmation from server
+        s.close();
+    }
+}</code></pre></div><div class="file"><div class="fh"><span>sample.txt</span><button onclick="cp(this)">Copy</button></div><pre><code>Hello from the FTP client.
+This file is uploaded to the FTP server.</code></pre></div><h3>How to run (Ubuntu)</h3><ol><li>Install Java (once)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>sudo apt update
+sudo apt install -y default-jdk
+java -version</code></pre></div></li><li>Compile<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>javac *.java</code></pre></div></li><li>Terminal 1: start the server<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>java Server</code></pre></div></li><li>Terminal 2: run the client (uploads sample.txt)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>java Client</code></pre></div></li><li>Check the uploaded file<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>cat received_sample.txt</code></pre></div></li></ol><h3>Output</h3><pre class="out"><code>===== Terminal 1: java Server =====
+FTP server started on port 2121
+Client connected
+File saved as received_sample.txt
+
+===== Terminal 2: java Client =====
+Uploaded sample.txt
+Server: sample.txt received successfully
+
+===== cat received_sample.txt =====
+Hello from the FTP client.
+This file is uploaded to the FTP server.</code></pre></details><details class="q"><summary><b>Q2.</b> Cloud MySQL: Employee table (insert 5 rows, SELECT)</summary><p class="aim">Create a MySQL database on the cloud (AWS RDS), connect to it from Ubuntu, create the Employee table, insert 5 records and SELECT them.</p><h3>Code</h3><div class="file"><div class="fh"><span>employee.sql</span><button onclick="cp(this)">Copy</button></div><pre><code>CREATE DATABASE IF NOT EXISTS company;
+USE company;
+
+-- 1. Create Employee table
+CREATE TABLE Employee (
+    emp_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    department VARCHAR(30),
+    salary DECIMAL(10,2)
+);
+
+-- 2. Insert 5 records
+INSERT INTO Employee VALUES
+(1, &#x27;Arjun&#x27;,  &#x27;HR&#x27;,      45000.00),
+(2, &#x27;Priya&#x27;,  &#x27;IT&#x27;,      65000.00),
+(3, &#x27;Rahul&#x27;,  &#x27;Finance&#x27;, 55000.00),
+(4, &#x27;Sneha&#x27;,  &#x27;IT&#x27;,      70000.00),
+(5, &#x27;Kiran&#x27;,  &#x27;Sales&#x27;,   40000.00);
+
+-- 3. Retrieve with SELECT
+SELECT * FROM Employee;</code></pre></div><h3>How to run (Ubuntu)</h3><ol><li>Create the cloud database (AWS console)<ul><li>RDS → Create database → Standard create → MySQL → Templates: Free tier</li><li>DB instance identifier: labdb, Master username: admin, set a password</li><li>Connectivity → Public access: Yes</li><li>Create. Wait until Status = Available, then copy the Endpoint</li><li>Open its VPC security group → Edit inbound rules → Add rule: MYSQL/Aurora (3306), Source: My IP (or 0.0.0.0/0 for the lab)</li></ul></li><li>Install the MySQL client on Ubuntu<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>sudo apt update
+sudo apt install -y mysql-client</code></pre></div></li><li>Connect (replace ENDPOINT with your RDS endpoint) and paste employee.sql<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>mysql -h ENDPOINT -P 3306 -u admin -p</code></pre></div></li><li>Or run the whole file at once<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>mysql -h ENDPOINT -P 3306 -u admin -p -t &lt; employee.sql</code></pre></div></li></ol><h3>Output</h3><pre class="out"><code>mysql&gt; CREATE DATABASE IF NOT EXISTS company;
+Query OK
+
+mysql&gt; USE company;
+
+mysql&gt; CREATE TABLE Employee (
+    emp_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    department VARCHAR(30),
+    salary DECIMAL(10,2)
+);
+Query OK
+
+mysql&gt; INSERT INTO Employee VALUES
+(1, &#x27;Arjun&#x27;,  &#x27;HR&#x27;,      45000.00),
+(2, &#x27;Priya&#x27;,  &#x27;IT&#x27;,      65000.00),
+(3, &#x27;Rahul&#x27;,  &#x27;Finance&#x27;, 55000.00),
+(4, &#x27;Sneha&#x27;,  &#x27;IT&#x27;,      70000.00),
+(5, &#x27;Kiran&#x27;,  &#x27;Sales&#x27;,   40000.00);
+Query OK
+
+mysql&gt; SELECT * FROM Employee;
++--------+-------+------------+----------+
+| emp_id | name  | department | salary   |
++--------+-------+------------+----------+
+|      1 | Arjun | HR         | 45000.00 |
+|      2 | Priya | IT         | 65000.00 |
+|      3 | Rahul | Finance    | 55000.00 |
+|      4 | Sneha | IT         | 70000.00 |
+|      5 | Kiran | Sales      | 40000.00 |
++--------+-------+------------+----------+</code></pre></details></section><section id="set04"><h2>Set 4</h2><details class="q"><summary><b>Q1.</b> Two Phase Commit: all participants vote COMMIT</summary><p class="aim">Phase 1: the coordinator sends PREPARE and every participant votes. Phase 2: all voted COMMIT, so the coordinator sends GLOBAL_COMMIT.</p><h3>Code</h3><div class="file"><div class="fh"><span>Coordinator.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.io.*;
+import java.net.*;
+
+public class Coordinator {
+    public static void main(String[] args) throws Exception {
+        int[] ports = {7001, 7002, 7003};
+        Socket[] s = new Socket[3];
+        BufferedReader[] in = new BufferedReader[3];
+        PrintWriter[] out = new PrintWriter[3];
+        boolean allCommit = true;
+
+        System.out.println(&quot;--- Phase 1: PREPARE ---&quot;);
+        for (int i = 0; i &lt; 3; i++) {
+            s[i] = new Socket(&quot;localhost&quot;, ports[i]);
+            in[i] = new BufferedReader(new InputStreamReader(s[i].getInputStream()));
+            out[i] = new PrintWriter(s[i].getOutputStream(), true);
+            out[i].println(&quot;PREPARE&quot;);
+            String vote = in[i].readLine();
+            System.out.println(&quot;Participant &quot; + (i + 1) + &quot; voted &quot; + vote);
+            if (!vote.equals(&quot;COMMIT&quot;)) allCommit = false;
+        }
+
+        String decision = allCommit ? &quot;GLOBAL_COMMIT&quot; : &quot;GLOBAL_ABORT&quot;;
+        System.out.println(&quot;--- Phase 2: &quot; + decision + &quot; ---&quot;);
+        for (int i = 0; i &lt; 3; i++) {
+            out[i].println(decision);
+            System.out.println(&quot;Sent &quot; + decision + &quot; to Participant &quot; + (i + 1));
+            s[i].close();
+        }
+        System.out.println(&quot;Transaction &quot; + (allCommit ? &quot;COMMITTED&quot; : &quot;ABORTED&quot;));
+    }
+}</code></pre></div><div class="file"><div class="fh"><span>Participant.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.io.*;
+import java.net.*;
+
+// Run: java Participant &lt;port&gt; &lt;COMMIT or ABORT&gt;
+public class Participant {
+    public static void main(String[] args) throws Exception {
+        int port = Integer.parseInt(args[0]);
+        String vote = args[1];
+        ServerSocket ss = new ServerSocket(port);
+        System.out.println(&quot;Participant on port &quot; + port + &quot; waiting...&quot;);
+        Socket s = ss.accept();
+        BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
+        PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+
+        System.out.println(&quot;Received: &quot; + in.readLine());     // PREPARE
+        out.println(vote);
+        System.out.println(&quot;Voted: &quot; + vote);
+
+        System.out.println(&quot;Received: &quot; + in.readLine());     // GLOBAL_COMMIT / GLOBAL_ABORT
+        s.close();
+        ss.close();
+    }
+}</code></pre></div><h3>How to run (Ubuntu)</h3><ol><li>Install Java (once)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>sudo apt update
+sudo apt install -y default-jdk
+java -version</code></pre></div></li><li>Compile<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>javac *.java</code></pre></div></li><li>Terminals 1, 2, 3: start three participants (all vote COMMIT)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>java Participant 7001 COMMIT
+java Participant 7002 COMMIT
+java Participant 7003 COMMIT</code></pre></div></li><li>Terminal 4: start the coordinator<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>java Coordinator</code></pre></div></li></ol><h3>Output</h3><pre class="out"><code>===== Terminal 1: java Participant 7001 COMMIT =====
+Participant on port 7001 waiting...
+Received: PREPARE
+Voted: COMMIT
+Received: GLOBAL_COMMIT
+
+===== Terminal 2: java Participant 7002 COMMIT =====
+Participant on port 7002 waiting...
+Received: PREPARE
+Voted: COMMIT
+Received: GLOBAL_COMMIT
+
+===== Terminal 3: java Participant 7003 COMMIT =====
+Participant on port 7003 waiting...
+Received: PREPARE
+Voted: COMMIT
+Received: GLOBAL_COMMIT
+
+===== Terminal 4: java Coordinator =====
+--- Phase 1: PREPARE ---
+Participant 1 voted COMMIT
+Participant 2 voted COMMIT
+Participant 3 voted COMMIT
+--- Phase 2: GLOBAL_COMMIT ---
+Sent GLOBAL_COMMIT to Participant 1
+Sent GLOBAL_COMMIT to Participant 2
+Sent GLOBAL_COMMIT to Participant 3
+Transaction COMMITTED</code></pre></details><details class="q"><summary><b>Q2.</b> Deploy an HTML page served by Node.js on the cloud</summary><p class="aim">server.js serves index.html. Test it locally, then run the same files on an AWS EC2 Ubuntu instance and open its public URL.</p><h3>Code</h3><div class="file"><div class="fh"><span>server.js</span><button onclick="cp(this)">Copy</button></div><pre><code>const http = require(&quot;http&quot;);
+const fs = require(&quot;fs&quot;);
+
+const PORT = process.env.PORT || 3000;
+
+http.createServer((req, res) =&gt; {
+  res.writeHead(200, { &quot;Content-Type&quot;: &quot;text/html&quot; });
+  res.end(fs.readFileSync(&quot;index.html&quot;));
+}).listen(PORT, () =&gt; console.log(&quot;Server running on port &quot; + PORT));</code></pre></div><div class="file"><div class="fh"><span>index.html</span><button onclick="cp(this)">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;DSCC Lab&lt;/title&gt;&lt;/head&gt;
+&lt;body style=&quot;text-align:center; font-family:Arial&quot;&gt;
+  &lt;h1&gt;Hello from the Cloud!&lt;/h1&gt;
+  &lt;p&gt;This page is served by Node.js and deployed on the cloud.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><div class="file"><div class="fh"><span>package.json</span><button onclick="cp(this)">Copy</button></div><pre><code>{
+  &quot;name&quot;: &quot;dscc-cloud-page&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;main&quot;: &quot;server.js&quot;,
+  &quot;scripts&quot;: {
+    &quot;start&quot;: &quot;node server.js&quot;
+  }
+}</code></pre></div><h3>How to run (Ubuntu)</h3><ol><li>Test locally on Ubuntu<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>sudo apt update
+sudo apt install -y nodejs npm
+node -v
+node server.js
+# open http://localhost:3000</code></pre></div></li><li>Create the cloud VM (AWS console)<ul><li>EC2 → Launch instance → Name: nodeapp, AMI: Ubuntu, type: t2.micro / t3.micro</li><li>Key pair: create one and download the .pem file</li><li>Network settings → Allow SSH, and Add security group rule: Custom TCP, port 3000, Source 0.0.0.0/0</li><li>Launch, then copy the instance&#x27;s Public IPv4 address</li></ul></li><li>Connect to the instance<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>chmod 400 mykey.pem
+ssh -i mykey.pem ubuntu@PUBLIC-IP</code></pre></div></li><li>On the instance: install Node and create the two files (paste server.js and index.html with nano)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>sudo apt update
+sudo apt install -y nodejs npm
+mkdir myapp &amp;&amp; cd myapp
+nano server.js
+nano index.html</code></pre></div></li><li>Run it (nohup keeps it running after you close SSH)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>nohup node server.js &amp;</code></pre></div></li><li>Open in the browser<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>http://PUBLIC-IP:3000</code></pre></div></li></ol><h3>Output</h3><pre class="out"><code>===== node server.js =====
+Server running on port 3000
+
+===== Open http://localhost:3000 (or http://PUBLIC-IP:3000 after deploying) =====
+Browser shows:
+    Hello from the Cloud!
+    This page is served by Node.js and deployed on the cloud.
+
+===== curl http://localhost:3000 =====
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;DSCC Lab&lt;/title&gt;&lt;/head&gt;
+&lt;body style=&quot;text-align:center; font-family:Arial&quot;&gt;
+  &lt;h1&gt;Hello from the Cloud!&lt;/h1&gt;
+  &lt;p&gt;This page is served by Node.js and deployed on the cloud.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details></section><section id="set05"><h2>Set 5</h2><details class="q"><summary><b>Q1.</b> DNS server and client (UDP)</summary><p class="aim">The server keeps a table of 5 domain names → IP addresses. The client sends a domain name over UDP and the server replies with the IP (or &#x27;Domain not found&#x27;).</p><h3>Code</h3><div class="file"><div class="fh"><span>Server.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.net.*;
+import java.util.*;
+
+public class Server {
+    public static void main(String[] args) throws Exception {
+        HashMap&lt;String, String&gt; dns = new HashMap&lt;&gt;();
+        dns.put(&quot;www.google.com&quot;, &quot;142.250.183.36&quot;);
+        dns.put(&quot;www.yahoo.com&quot;, &quot;98.137.11.163&quot;);
+        dns.put(&quot;www.facebook.com&quot;, &quot;157.240.16.35&quot;);
+        dns.put(&quot;www.amazon.com&quot;, &quot;54.239.28.85&quot;);
+        dns.put(&quot;www.wikipedia.org&quot;, &quot;103.102.166.224&quot;);
+
+        DatagramSocket ds = new DatagramSocket(9876);
+        System.out.println(&quot;DNS server started on port 9876&quot;);
+        while (true) {
+            byte[] buf = new byte[1024];
+            DatagramPacket req = new DatagramPacket(buf, buf.length);
+            ds.receive(req);
+            String domain = new String(req.getData(), 0, req.getLength());
+            String ip = dns.getOrDefault(domain, &quot;Domain not found&quot;);
+            System.out.println(domain + &quot; -&gt; &quot; + ip);
+            byte[] reply = ip.getBytes();
+            ds.send(new DatagramPacket(reply, reply.length, req.getAddress(), req.getPort()));
+        }
+    }
+}</code></pre></div><div class="file"><div class="fh"><span>Client.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.net.*;
+import java.util.*;
+
+public class Client {
+    public static void main(String[] args) throws Exception {
+        DatagramSocket ds = new DatagramSocket();
+        Scanner sc = new Scanner(System.in);
+        while (true) {
+            System.out.print(&quot;Enter domain (or exit): &quot;);
+            String domain = sc.nextLine();
+            if (domain.equals(&quot;exit&quot;)) break;
+
+            byte[] data = domain.getBytes();
+            ds.send(new DatagramPacket(data, data.length, InetAddress.getByName(&quot;localhost&quot;), 9876));
+
+            byte[] buf = new byte[1024];
+            DatagramPacket reply = new DatagramPacket(buf, buf.length);
+            ds.receive(reply);
+            System.out.println(&quot;IP Address: &quot; + new String(reply.getData(), 0, reply.getLength()));
+        }
+        ds.close();
+    }
+}</code></pre></div><h3>How to run (Ubuntu)</h3><ol><li>Install Java (once)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>sudo apt update
+sudo apt install -y default-jdk
+java -version</code></pre></div></li><li>Compile<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>javac *.java</code></pre></div></li><li>Terminal 1: start the DNS server<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>java Server</code></pre></div></li><li>Terminal 2: run the client and type domain names<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>java Client</code></pre></div></li></ol><h3>Output</h3><pre class="out"><code>===== Terminal 1: java Server =====
+DNS server started on port 9876
+www.google.com -&gt; 142.250.183.36
+www.yahoo.com -&gt; 98.137.11.163
+www.facebook.com -&gt; 157.240.16.35
+www.amazon.com -&gt; 54.239.28.85
+www.wikipedia.org -&gt; 103.102.166.224
+www.abc.com -&gt; Domain not found
+
+===== Terminal 2: java Client =====
+Enter domain (or exit): www.google.com
+IP Address: 142.250.183.36
+Enter domain (or exit): www.yahoo.com
+IP Address: 98.137.11.163
+Enter domain (or exit): www.facebook.com
+IP Address: 157.240.16.35
+Enter domain (or exit): www.amazon.com
+IP Address: 54.239.28.85
+Enter domain (or exit): www.wikipedia.org
+IP Address: 103.102.166.224
+Enter domain (or exit): www.abc.com
+IP Address: Domain not found
+Enter domain (or exit): exit</code></pre></details><details class="q"><summary><b>Q2.</b> Google Bigtable: table with column families, insert and read</summary><p class="aim">Create a Bigtable instance, a table with two column families (personal, professional), insert 3 rows and read them back with the cbt tool.</p><h3>Code</h3><div class="file"><div class="fh"><span>bigtable.sh</span><button onclick="cp(this)">Copy</button></div><pre><code># Replace YOUR_PROJECT_ID with your Google Cloud project id (run these in Cloud Shell)
+
+# Step 1: Set project and enable the Bigtable APIs
+gcloud config set project YOUR_PROJECT_ID
+gcloud services enable bigtable.googleapis.com bigtableadmin.googleapis.com
+
+# Step 2: Create a Bigtable instance (1 node, development-size)
+gcloud bigtable instances create dscc-instance \
+  --display-name=&quot;DSCC Instance&quot; \
+  --cluster-config=id=dscc-cluster,zone=asia-south1-a,nodes=1
+
+# Step 3: Configure cbt (Cloud Bigtable CLI) so we don&#x27;t repeat -project / -instance
+gcloud components install cbt        # already installed in Cloud Shell
+echo &quot;project = YOUR_PROJECT_ID&quot; &gt; ~/.cbtrc
+echo &quot;instance = dscc-instance&quot; &gt;&gt; ~/.cbtrc
+
+# Step 4: Create a table with two column families
+cbt createtable employee
+cbt createfamily employee personal
+cbt createfamily employee professional
+cbt ls employee
+
+# Step 5: Insert rows
+cbt set employee emp1 personal:name=Arjun personal:city=Hyderabad professional:role=Developer professional:salary=60000
+cbt set employee emp2 personal:name=Priya personal:city=Chennai professional:role=Tester    professional:salary=45000
+cbt set employee emp3 personal:name=Rahul personal:city=Bengaluru professional:role=Manager   professional:salary=90000
+
+# Step 6: Read rows back
+cbt read employee
+cbt lookup employee emp2
+cbt read employee columns=personal:name
+
+# Step 7 (cleanup, avoids charges)
+cbt deletetable employee
+gcloud bigtable instances delete dscc-instance</code></pre></div><h3>How to run (Ubuntu)</h3><ol><li>Open Google Cloud Console → click Activate Cloud Shell (top right). Run the commands in bigtable.sh one by one, replacing YOUR_PROJECT_ID.</li><li>Main commands<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>cbt createtable employee
+cbt createfamily employee personal
+cbt createfamily employee professional
+cbt set employee emp1 personal:name=Arjun personal:city=Hyderabad professional:role=Developer professional:salary=60000
+cbt read employee</code></pre></div></li><li>Delete the instance at the end so it does not cost money<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>gcloud bigtable instances delete dscc-instance</code></pre></div></li></ol><h3>Output</h3><pre class="out"><code>(Steps 1-3 create the instance; &#x27;gcloud bigtable instances create&#x27; prints: Created instance [dscc-instance].)
+(createtable / createfamily / set print nothing when they succeed.)
+
+$ cbt createtable employee
+
+$ cbt createfamily employee personal
+
+$ cbt createfamily employee professional
+
+$ cbt ls employee
+Family Name	GC Policy	Value Type
+-----------	---------	----------
+personal			{}
+professional			{}
+
+$ cbt set employee emp1 personal:name=Arjun personal:city=Hyderabad professional:role=Developer professional:salary=60000
+
+$ cbt set employee emp2 personal:name=Priya personal:city=Chennai professional:role=Tester professional:salary=45000
+
+$ cbt set employee emp3 personal:name=Rahul personal:city=Bengaluru professional:role=Manager professional:salary=90000
+
+$ cbt read employee
+----------------------------------------
+&quot;emp1&quot;
+  &quot;personal:city&quot;                          @ 2026/12/06-12:12:45.446000
+    &quot;Hyderabad&quot;
+  &quot;personal:name&quot;                          @ 2026/12/06-12:12:45.446000
+    &quot;Arjun&quot;
+  &quot;professional:role&quot;                      @ 2026/12/06-12:12:45.446000
+    &quot;Developer&quot;
+  &quot;professional:salary&quot;                    @ 2026/12/06-12:12:45.446000
+    &quot;60000&quot;
+
+----------------------------------------
+&quot;emp2&quot;
+  &quot;personal:city&quot;                          @ 2026/12/06-12:12:45.664000
+    &quot;Chennai&quot;
+  &quot;personal:name&quot;                          @ 2026/12/06-12:12:45.664000
+    &quot;Priya&quot;
+  &quot;professional:role&quot;                      @ 2026/12/06-12:12:45.664000
+    &quot;Tester&quot;
+  &quot;professional:salary&quot;                    @ 2026/12/06-12:12:45.664000
+    &quot;45000&quot;
+
+----------------------------------------
+&quot;emp3&quot;
+  &quot;personal:city&quot;                          @ 2026/12/06-12:12:45.890000
+    &quot;Bengaluru&quot;
+  &quot;personal:name&quot;                          @ 2026/12/06-12:12:45.890000
+    &quot;Rahul&quot;
+  &quot;professional:role&quot;                      @ 2026/12/06-12:12:45.890000
+    &quot;Manager&quot;
+  &quot;professional:salary&quot;                    @ 2026/12/06-12:12:45.890000
+    &quot;90000&quot;
+
+
+$ cbt lookup employee emp2
+----------------------------------------
+&quot;emp2&quot;
+  &quot;personal:city&quot;                          @ 2026/12/06-12:12:45.664000
+    &quot;Chennai&quot;
+  &quot;personal:name&quot;                          @ 2026/12/06-12:12:45.664000
+    &quot;Priya&quot;
+  &quot;professional:role&quot;                      @ 2026/12/06-12:12:45.664000
+    &quot;Tester&quot;
+  &quot;professional:salary&quot;                    @ 2026/12/06-12:12:45.664000
+    &quot;45000&quot;</code></pre></details></section><section id="set06"><h2>Set 6</h2><details class="q"><summary><b>Q1.</b> Create a virtual machine and show OS, CPU and memory</summary><p class="aim">Create a VM with Multipass (on Ubuntu), open a shell in it, and run sysinfo.sh to show its OS, CPU, memory and disk.</p><h3>Code</h3><div class="file"><div class="fh"><span>sysinfo.sh</span><button onclick="cp(this)">Copy</button></div><pre><code>#!/bin/bash
+# Run this INSIDE the virtual machine to show its system details
+
+echo &quot;===== Hostname =====&quot;
+hostname
+
+echo &quot;===== Operating System =====&quot;
+cat /etc/os-release | grep PRETTY_NAME
+uname -r
+
+echo &quot;===== CPU =====&quot;
+lscpu | grep -E &quot;Model name|^CPU\(s\)|Architecture&quot;
+
+echo &quot;===== Memory =====&quot;
+free -h
+
+echo &quot;===== Disk =====&quot;
+df -h /
+
+echo &quot;===== IP Address =====&quot;
+hostname -I</code></pre></div><h3>How to run (Ubuntu)</h3><ol><li>Install Multipass on the Ubuntu host<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>sudo snap install multipass</code></pre></div></li><li>Create the VM (2 CPUs, 2 GB RAM, 10 GB disk)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>multipass launch --name labvm --cpus 2 --memory 2G --disk 10G
+multipass list</code></pre></div></li><li>Copy the script into the VM and connect (console)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>multipass transfer sysinfo.sh labvm:
+multipass shell labvm</code></pre></div></li><li>Inside the VM<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>bash sysinfo.sh</code></pre></div></li><li>Or the same details one by one<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>cat /etc/os-release
+uname -a
+lscpu
+free -h
+df -h</code></pre></div></li><li>Exit and clean up<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>exit
+multipass delete labvm
+multipass purge</code></pre></div></li><li>Using VirtualBox instead (GUI)<ul><li>sudo apt install -y virtualbox, open VirtualBox → New</li><li>Name: labvm, ISO: Ubuntu Server .iso, RAM 2048 MB, 2 CPUs, disk 10 GB → Finish → Start</li><li>Install Ubuntu in the console window, log in, then run the commands above</li></ul></li></ol><h3>Output</h3><pre class="out"><code>===== On the Ubuntu host =====
+$ multipass launch --name labvm --cpus 2 --memory 2G --disk 10G
+Launched: labvm
+
+$ multipass list
+Name                    State             IPv4             Image
+labvm                   Running           10.95.12.34      Ubuntu 24.04 LTS
+
+$ multipass shell labvm
+Welcome to Ubuntu 24.04.1 LTS (GNU/Linux 6.8.0-49-generic x86_64)
+ubuntu@labvm:~$
+
+===== Inside the VM: bash sysinfo.sh =====
+===== Hostname =====
+labvm
+===== Operating System =====
+PRETTY_NAME=&quot;Ubuntu 24.04.1 LTS&quot;
+6.8.0-49-generic
+===== CPU =====
+Architecture:                         x86_64
+CPU(s):                               2
+Model name:                           Intel(R) Core(TM) i5-10500 CPU @ 3.10GHz
+===== Memory =====
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi       212Mi       1.4Gi       1.0Mi       366Mi       1.7Gi
+Swap:             0B          0B          0B
+===== Disk =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       9.6G  1.9G  7.7G  20% /
+===== IP Address =====
+10.95.12.34
+
+(Sample output: CPU model, IP and memory numbers depend on your lab machine.
+ CPU(s) = 2 and Mem total ~2G match the --cpus 2 --memory 2G we gave the VM.)</code></pre></details><details class="q"><summary><b>Q2.</b> MapReduce: count only words starting with a given letter</summary><p class="aim">Same as word count, but the mapper only emits words that start with the given letter. input/large.txt has 5000 lines.</p><h3>Code</h3><div class="file"><div class="fh"><span>mapper.py</span><button onclick="cp(this)">Copy</button></div><pre><code>import sys
+
+letter = sys.argv[1] if len(sys.argv) &gt; 1 else &quot;d&quot;   # letter to count
+
+for line in sys.stdin:
+    for word in line.lower().split():
+        if word.startswith(letter):
+            print(word, 1, sep=&quot;\t&quot;)</code></pre></div><div class="file"><div class="fh"><span>reducer.py</span><button onclick="cp(this)">Copy</button></div><pre><code>import sys
+
+counts = {}
+for line in sys.stdin:
+    word, count = line.split(&quot;\t&quot;)
+    counts[word] = counts.get(word, 0) + int(count)
+
+for word in sorted(counts):
+    print(word, counts[word], sep=&quot;\t&quot;)</code></pre></div><div class="file"><div class="fh"><span>LetterWordCount.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.io.IOException;
+import java.util.StringTokenizer;
+
+import org.apache.hadoop.conf.Configuration;
+import org.apache.hadoop.fs.Path;
+import org.apache.hadoop.io.IntWritable;
+import org.apache.hadoop.io.Text;
+import org.apache.hadoop.mapreduce.Job;
+import org.apache.hadoop.mapreduce.Mapper;
+import org.apache.hadoop.mapreduce.Reducer;
+import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
+import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
+
+// Hadoop MapReduce: count only the words that start with a given letter
+// Usage: hadoop jar lwc.jar LetterWordCount &lt;input&gt; &lt;output&gt; &lt;letter&gt;
+public class LetterWordCount {
+
+    public static class LetterMapper extends Mapper&lt;Object, Text, Text, IntWritable&gt; {
+        private final static IntWritable one = new IntWritable(1);
+        private final Text word = new Text();
+        private String letter;
+
+        protected void setup(Context context) {
+            letter = context.getConfiguration().get(&quot;start.letter&quot;, &quot;d&quot;).toLowerCase();
+        }
+
+        public void map(Object key, Text value, Context context) throws IOException, InterruptedException {
+            StringTokenizer itr = new StringTokenizer(value.toString().toLowerCase());
+            while (itr.hasMoreTokens()) {
+                String w = itr.nextToken();
+                if (w.startsWith(letter)) {          // keep only words with the given first letter
+                    word.set(w);
+                    context.write(word, one);
+                }
+            }
+        }
+    }
+
+    public static class IntSumReducer extends Reducer&lt;Text, IntWritable, Text, IntWritable&gt; {
+        private final IntWritable result = new IntWritable();
+
+        public void reduce(Text key, Iterable&lt;IntWritable&gt; values, Context context) throws IOException, InterruptedException {
+            int sum = 0;
+            for (IntWritable val : values) {
+                sum += val.get();
+            }
+            result.set(sum);
+            context.write(key, result);
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        Configuration conf = new Configuration();
+        conf.set(&quot;start.letter&quot;, args.length &gt; 2 ? args[2] : &quot;d&quot;);
+        Job job = Job.getInstance(conf, &quot;letter word count&quot;);
+        job.setJarByClass(LetterWordCount.class);
+        job.setMapperClass(LetterMapper.class);
+        job.setCombinerClass(IntSumReducer.class);
+        job.setReducerClass(IntSumReducer.class);
+        job.setOutputKeyClass(Text.class);
+        job.setOutputValueClass(IntWritable.class);
+        FileInputFormat.addInputPath(job, new Path(args[0]));
+        FileOutputFormat.setOutputPath(job, new Path(args[1]));
+        System.exit(job.waitForCompletion(true) ? 0 : 1);
+    }
+}</code></pre></div><h3>How to run (Ubuntu)</h3><ol><li>Method 1 (simple, no Hadoop needed): letter d<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>cat input/large.txt | python3 mapper.py d | sort | python3 reducer.py</code></pre></div></li><li>Any other letter, e.g. c<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>cat input/large.txt | python3 mapper.py c | sort | python3 reducer.py</code></pre></div></li><li>Method 2 (if Hadoop is installed)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>javac -cp $(hadoop classpath) LetterWordCount.java
+jar cf lwc.jar LetterWordCount*.class
+hdfs dfs -mkdir -p /lc_input
+hdfs dfs -put input/large.txt /lc_input
+hadoop jar lwc.jar LetterWordCount /lc_input /lc_output d
+hdfs dfs -cat /lc_output/part-r-00000</code></pre></div></li></ol><h3>Output</h3><pre class="out"><code>===== Method 1 (simple, no Hadoop needed): cat input/large.txt | python3 mapper.py d | sort | python3 reducer.py =====
+data	1568
+database	1564
+deploy	1524
+design	1499
+disk	1488
+distributed	1527
+docker	1500
+domain	1562
+driver	1512
+
+===== Same with letter c: python3 mapper.py c =====
+client	1555
+cloud	1479
+cluster	1496
+compute	1480
+cpu	1551
+
+===== Method 2 (Hadoop Java): hadoop jar lwc.jar LetterWordCount input output d ; cat output/part-r-00000 =====
+... INFO mapreduce.Job: Job job_local329399015_0001 completed successfully
+(same counts as Method 1 for letter d)</code></pre></details></section><section id="set07"><h2>Set 7</h2><details class="q"><summary><b>Q1.</b> RMI String service (reverse, palindrome, uppercase)</summary><p class="aim">A remote StringService on the server offers reverse, isPalindrome and upper. The client calls them remotely.</p><h3>Code</h3><div class="file"><div class="fh"><span>StringService.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.rmi.*;
+
+public interface StringService extends Remote {
+    String reverse(String s) throws RemoteException;
+    boolean isPalindrome(String s) throws RemoteException;
+    String upper(String s) throws RemoteException;
+}</code></pre></div><div class="file"><div class="fh"><span>Server.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.rmi.*;
+import java.rmi.registry.*;
+import java.rmi.server.*;
+
+public class Server extends UnicastRemoteObject implements StringService {
+    Server() throws RemoteException { }
+
+    public String reverse(String s) { return new StringBuilder(s).reverse().toString(); }
+    public boolean isPalindrome(String s) { return s.equalsIgnoreCase(reverse(s)); }
+    public String upper(String s) { return s.toUpperCase(); }
+
+    public static void main(String[] args) throws Exception {
+        Registry r = LocateRegistry.createRegistry(1099);
+        r.rebind(&quot;str&quot;, new Server());
+        System.out.println(&quot;String server ready&quot;);
+    }
+}</code></pre></div><div class="file"><div class="fh"><span>Client.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.rmi.registry.*;
+
+public class Client {
+    public static void main(String[] args) throws Exception {
+        Registry r = LocateRegistry.getRegistry(&quot;localhost&quot;, 1099);
+        StringService s = (StringService) r.lookup(&quot;str&quot;);
+        String[] words = {&quot;madam&quot;, &quot;hello&quot;};
+        for (String w : words) {
+            System.out.println(&quot;Word: &quot; + w);
+            System.out.println(&quot;Reverse: &quot; + s.reverse(w));
+            System.out.println(&quot;Palindrome: &quot; + s.isPalindrome(w));
+            System.out.println(&quot;Uppercase: &quot; + s.upper(w));
+            System.out.println();
+        }
+    }
+}</code></pre></div><h3>How to run (Ubuntu)</h3><ol><li>Install Java (once)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>sudo apt update
+sudo apt install -y default-jdk
+java -version</code></pre></div></li><li>Compile<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>javac *.java</code></pre></div></li><li>Terminal 1: start the server<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>java Server</code></pre></div></li><li>Terminal 2: run the client<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>java Client</code></pre></div></li></ol><h3>Output</h3><pre class="out"><code>===== Terminal 1: java Server =====
+String server ready
+
+===== Terminal 2: java Client =====
+Word: madam
+Reverse: madam
+Palindrome: true
+Uppercase: MADAM
+
+Word: hello
+Reverse: olleh
+Palindrome: false
+Uppercase: HELLO</code></pre></details><details class="q"><summary><b>Q2.</b> Cloud MySQL: Product table (insert, update, delete)</summary><p class="aim">Connect to a cloud MySQL database (AWS RDS), create a Product table and show the table after INSERT, UPDATE and DELETE.</p><h3>Code</h3><div class="file"><div class="fh"><span>product.sql</span><button onclick="cp(this)">Copy</button></div><pre><code>CREATE DATABASE IF NOT EXISTS store;
+USE store;
+
+-- 1. Create Product table
+CREATE TABLE Product (
+    product_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    category VARCHAR(30),
+    price DECIMAL(10,2),
+    quantity INT
+);
+
+-- 2. INSERT
+INSERT INTO Product VALUES
+(1, &#x27;Laptop&#x27;,   &#x27;Electronics&#x27;, 55000.00, 10),
+(2, &#x27;Mouse&#x27;,    &#x27;Electronics&#x27;,   500.00, 50),
+(3, &#x27;Notebook&#x27;, &#x27;Stationery&#x27;,     60.00, 200),
+(4, &#x27;Pen&#x27;,      &#x27;Stationery&#x27;,     20.00, 500);
+SELECT * FROM Product;
+
+-- 3. UPDATE
+UPDATE Product SET price = 52000.00, quantity = 8 WHERE product_id = 1;
+SELECT * FROM Product;
+
+-- 4. DELETE
+DELETE FROM Product WHERE product_id = 4;
+SELECT * FROM Product;</code></pre></div><h3>How to run (Ubuntu)</h3><ol><li>Create the cloud database (AWS console)<ul><li>RDS → Create database → Standard create → MySQL → Templates: Free tier</li><li>DB instance identifier: labdb, Master username: admin, set a password</li><li>Connectivity → Public access: Yes</li><li>Create. Wait until Status = Available, then copy the Endpoint</li><li>Open its VPC security group → Edit inbound rules → Add rule: MYSQL/Aurora (3306), Source: My IP (or 0.0.0.0/0 for the lab)</li></ul></li><li>Install the MySQL client on Ubuntu<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>sudo apt update
+sudo apt install -y mysql-client</code></pre></div></li><li>Connect (replace ENDPOINT) and paste product.sql<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>mysql -h ENDPOINT -P 3306 -u admin -p</code></pre></div></li><li>Or run the whole file at once<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>mysql -h ENDPOINT -P 3306 -u admin -p -t &lt; product.sql</code></pre></div></li></ol><h3>Output</h3><pre class="out"><code>mysql&gt; CREATE DATABASE IF NOT EXISTS store;
+Query OK
+
+mysql&gt; USE store;
+
+mysql&gt; CREATE TABLE Product (
+    product_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    category VARCHAR(30),
+    price DECIMAL(10,2),
+    quantity INT
+);
+Query OK
+
+mysql&gt; INSERT INTO Product VALUES
+(1, &#x27;Laptop&#x27;,   &#x27;Electronics&#x27;, 55000.00, 10),
+(2, &#x27;Mouse&#x27;,    &#x27;Electronics&#x27;,   500.00, 50),
+(3, &#x27;Notebook&#x27;, &#x27;Stationery&#x27;,     60.00, 200),
+(4, &#x27;Pen&#x27;,      &#x27;Stationery&#x27;,     20.00, 500);
+Query OK
+
+mysql&gt; SELECT * FROM Product;
++------------+----------+-------------+----------+----------+
+| product_id | name     | category    | price    | quantity |
++------------+----------+-------------+----------+----------+
+|          1 | Laptop   | Electronics | 55000.00 |       10 |
+|          2 | Mouse    | Electronics |   500.00 |       50 |
+|          3 | Notebook | Stationery  |    60.00 |      200 |
+|          4 | Pen      | Stationery  |    20.00 |      500 |
++------------+----------+-------------+----------+----------+
+
+mysql&gt; UPDATE Product SET price = 52000.00, quantity = 8 WHERE product_id = 1;
+Query OK
+
+mysql&gt; SELECT * FROM Product;
++------------+----------+-------------+----------+----------+
+| product_id | name     | category    | price    | quantity |
++------------+----------+-------------+----------+----------+
+|          1 | Laptop   | Electronics | 52000.00 |        8 |
+|          2 | Mouse    | Electronics |   500.00 |       50 |
+|          3 | Notebook | Stationery  |    60.00 |      200 |
+|          4 | Pen      | Stationery  |    20.00 |      500 |
++------------+----------+-------------+----------+----------+
+
+mysql&gt; DELETE FROM Product WHERE product_id = 4;
+Query OK
+
+mysql&gt; SELECT * FROM Product;
++------------+----------+-------------+----------+----------+
+| product_id | name     | category    | price    | quantity |
++------------+----------+-------------+----------+----------+
+|          1 | Laptop   | Electronics | 52000.00 |        8 |
+|          2 | Mouse    | Electronics |   500.00 |       50 |
+|          3 | Notebook | Stationery  |    60.00 |      200 |
++------------+----------+-------------+----------+----------+</code></pre></details></section><section id="set08"><h2>Set 8</h2><details class="q"><summary><b>Q1.</b> One-to-one chat (server + two clients)</summary><p class="aim">The server waits for exactly two clients and forwards each client&#x27;s messages to the other one.</p><h3>Code</h3><div class="file"><div class="fh"><span>Server.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.io.*;
+import java.net.*;
+
+public class Server {
+    public static void main(String[] args) throws Exception {
+        ServerSocket ss = new ServerSocket(6000);
+        System.out.println(&quot;Server started. Waiting for 2 clients...&quot;);
+        Socket c1 = ss.accept();
+        System.out.println(&quot;Client 1 connected&quot;);
+        Socket c2 = ss.accept();
+        System.out.println(&quot;Client 2 connected&quot;);
+        relay(c1, c2);
+        relay(c2, c1);
+    }
+
+    // forward every message from one client to the other
+    static void relay(Socket from, Socket to) {
+        new Thread(() -&gt; {
+            try {
+                BufferedReader in = new BufferedReader(new InputStreamReader(from.getInputStream()));
+                PrintWriter out = new PrintWriter(to.getOutputStream(), true);
+                String msg;
+                while ((msg = in.readLine()) != null) {
+                    System.out.println(msg);
+                    out.println(msg);
+                }
+            } catch (Exception e) { }
+        }).start();
+    }
+}</code></pre></div><div class="file"><div class="fh"><span>Client.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.io.*;
+import java.net.*;
+import java.util.*;
+
+public class Client {
+    public static void main(String[] args) throws Exception {
+        Socket s = new Socket(&quot;localhost&quot;, 6000);
+        BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
+        PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print(&quot;Enter your name: &quot;);
+        String name = sc.nextLine();
+
+        new Thread(() -&gt; {                       // keeps printing messages from server
+            try {
+                String msg;
+                while ((msg = in.readLine()) != null) System.out.println(msg);
+            } catch (Exception e) { }
+        }).start();
+
+        while (sc.hasNextLine()) out.println(name + &quot;: &quot; + sc.nextLine());
+        s.close();
+    }
+}</code></pre></div><h3>How to run (Ubuntu)</h3><ol><li>Install Java (once)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>sudo apt update
+sudo apt install -y default-jdk
+java -version</code></pre></div></li><li>Compile<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>javac *.java</code></pre></div></li><li>Terminal 1: start the server<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>java Server</code></pre></div></li><li>Terminals 2 and 3: start the two clients, type a name, then chat<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>java Client</code></pre></div></li></ol><h3>Output</h3><pre class="out"><code>===== Terminal 1: java Server =====
+Server started. Waiting for 2 clients...
+Client 1 connected
+Client 2 connected
+Ravi: Hi Sita, how are you?
+Sita: I am fine Ravi
+Ravi: Great, see you in the lab
+
+===== Terminal 2: java Client =====
+Enter your name: Ravi
+Hi Sita, how are you?
+Sita: I am fine Ravi
+Great, see you in the lab
+
+===== Terminal 3: java Client =====
+Enter your name: Sita
+Ravi: Hi Sita, how are you?
+I am fine Ravi
+Ravi: Great, see you in the lab
+
+(Messages typed by one client go only to the other client.)</code></pre></details><details class="q"><summary><b>Q2.</b> Cassandra: Library table, retrieve books by author</summary><p class="aim">Create a Library table, insert books, add an index on author and query books by author.</p><h3>Code</h3><div class="file"><div class="fh"><span>library.cql</span><button onclick="cp(this)">Copy</button></div><pre><code>-- 1. Create keyspace
+CREATE KEYSPACE IF NOT EXISTS librarydb
+WITH replication = {&#x27;class&#x27;: &#x27;SimpleStrategy&#x27;, &#x27;replication_factor&#x27;: 1};
+
+USE librarydb;
+
+-- 2. Create Library table
+CREATE TABLE IF NOT EXISTS library (
+    book_id INT PRIMARY KEY,
+    title TEXT,
+    author TEXT,
+    price DECIMAL
+);
+
+-- 3. Index on author so we can search by author
+CREATE INDEX IF NOT EXISTS author_idx ON library (author);
+
+-- 4. INSERT records
+INSERT INTO library (book_id, title, author, price) VALUES (101, &#x27;Distributed Systems&#x27;, &#x27;Tanenbaum&#x27;, 650.00);
+INSERT INTO library (book_id, title, author, price) VALUES (102, &#x27;Computer Networks&#x27;, &#x27;Tanenbaum&#x27;, 720.50);
+INSERT INTO library (book_id, title, author, price) VALUES (103, &#x27;Cloud Computing&#x27;, &#x27;Rajkumar Buyya&#x27;, 540.00);
+INSERT INTO library (book_id, title, author, price) VALUES (104, &#x27;Operating Systems&#x27;, &#x27;Galvin&#x27;, 800.00);
+INSERT INTO library (book_id, title, author, price) VALUES (105, &#x27;Mastering Cloud Computing&#x27;, &#x27;Rajkumar Buyya&#x27;, 610.00);
+
+-- 5. Retrieve all books
+SELECT * FROM library;
+
+-- 6. Retrieve books by author
+SELECT * FROM library WHERE author = &#x27;Tanenbaum&#x27;;
+SELECT * FROM library WHERE author = &#x27;Rajkumar Buyya&#x27;;</code></pre></div><h3>How to run (Ubuntu)</h3><ol><li>Start Cassandra and open cqlsh (if cqlsh is already installed in your lab, just type cqlsh)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>sudo apt update
+sudo apt install -y docker.io
+sudo docker run -d --name cassandra -p 9042:9042 cassandra:4.1
+# wait about 1 minute for Cassandra to start, then:
+sudo docker exec -it cassandra cqlsh</code></pre></div></li><li>Paste the commands from library.cql one by one into cqlsh</li><li>Or run the whole file at once<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>sudo docker exec -i cassandra cqlsh &lt; library.cql</code></pre></div></li></ol><h3>Output</h3><pre class="out"><code>cqlsh&gt; CREATE KEYSPACE IF NOT EXISTS librarydb
+WITH replication = {&#x27;class&#x27;: &#x27;SimpleStrategy&#x27;, &#x27;replication_factor&#x27;: 1};
+
+cqlsh&gt; USE librarydb;
+
+cqlsh:librarydb&gt; CREATE TABLE IF NOT EXISTS library (
+    book_id INT PRIMARY KEY,
+    title TEXT,
+    author TEXT,
+    price DECIMAL
+);
+
+cqlsh:librarydb&gt; CREATE INDEX IF NOT EXISTS author_idx ON library (author);
+
+cqlsh:librarydb&gt; INSERT INTO library (book_id, title, author, price) VALUES (101, &#x27;Distributed Systems&#x27;, &#x27;Tanenbaum&#x27;, 650.00);
+
+cqlsh:librarydb&gt; INSERT INTO library (book_id, title, author, price) VALUES (102, &#x27;Computer Networks&#x27;, &#x27;Tanenbaum&#x27;, 720.50);
+
+cqlsh:librarydb&gt; INSERT INTO library (book_id, title, author, price) VALUES (103, &#x27;Cloud Computing&#x27;, &#x27;Rajkumar Buyya&#x27;, 540.00);
+
+cqlsh:librarydb&gt; INSERT INTO library (book_id, title, author, price) VALUES (104, &#x27;Operating Systems&#x27;, &#x27;Galvin&#x27;, 800.00);
+
+cqlsh:librarydb&gt; INSERT INTO library (book_id, title, author, price) VALUES (105, &#x27;Mastering Cloud Computing&#x27;, &#x27;Rajkumar Buyya&#x27;, 610.00);
+
+cqlsh:librarydb&gt; SELECT * FROM library;
+ book_id | author         | price  | title
+---------+----------------+--------+---------------------------
+     105 | Rajkumar Buyya | 610.00 | Mastering Cloud Computing
+     104 |         Galvin | 800.00 |         Operating Systems
+     102 |      Tanenbaum | 720.50 |         Computer Networks
+     101 |      Tanenbaum | 650.00 |       Distributed Systems
+     103 | Rajkumar Buyya | 540.00 |           Cloud Computing
+
+(5 rows)
+
+cqlsh:librarydb&gt; SELECT * FROM library WHERE author = &#x27;Tanenbaum&#x27;;
+ book_id | author    | price  | title
+---------+-----------+--------+---------------------
+     102 | Tanenbaum | 720.50 |   Computer Networks
+     101 | Tanenbaum | 650.00 | Distributed Systems
+
+(2 rows)
+
+cqlsh:librarydb&gt; SELECT * FROM library WHERE author = &#x27;Rajkumar Buyya&#x27;;
+ book_id | author         | price  | title
+---------+----------------+--------+---------------------------
+     105 | Rajkumar Buyya | 610.00 | Mastering Cloud Computing
+     103 | Rajkumar Buyya | 540.00 |           Cloud Computing
+
+(2 rows)</code></pre></details></section><section id="set09"><h2>Set 9</h2><details class="q"><summary><b>Q1.</b> FTP client and server: download a file (with file-not-found)</summary><p class="aim">The client asks for a file name. If the file exists on the server it is sent and saved as downloaded_&lt;name&gt;; otherwise the server replies NOT_FOUND and the client prints an error.</p><h3>Code</h3><div class="file"><div class="fh"><span>Server.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.io.*;
+import java.net.*;
+
+public class Server {
+    public static void main(String[] args) throws Exception {
+        ServerSocket ss = new ServerSocket(2121);
+        System.out.println(&quot;FTP server started on port 2121&quot;);
+        while (true) {
+            Socket s = ss.accept();
+            BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
+            PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+
+            String fileName = in.readLine();
+            System.out.println(&quot;Client requested: &quot; + fileName);
+            File f = new File(fileName);
+
+            if (!f.exists()) {
+                out.println(&quot;NOT_FOUND&quot;);
+                System.out.println(&quot;File not found&quot;);
+            } else {
+                out.println(&quot;FOUND&quot;);
+                BufferedReader file = new BufferedReader(new FileReader(f));
+                String line;
+                while ((line = file.readLine()) != null) out.println(line);
+                file.close();
+                System.out.println(&quot;File sent&quot;);
+            }
+            s.close();
+        }
+    }
+}</code></pre></div><div class="file"><div class="fh"><span>Client.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.io.*;
+import java.net.*;
+import java.util.*;
+
+public class Client {
+    public static void main(String[] args) throws Exception {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(&quot;Enter file name to download: &quot;);
+        String fileName = sc.nextLine();
+
+        Socket s = new Socket(&quot;localhost&quot;, 2121);
+        BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
+        PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+        out.println(fileName);
+
+        if (in.readLine().equals(&quot;NOT_FOUND&quot;)) {
+            System.out.println(&quot;Error: File not found on server&quot;);
+        } else {
+            PrintWriter file = new PrintWriter(&quot;downloaded_&quot; + fileName);
+            String line;
+            while ((line = in.readLine()) != null) file.println(line);
+            file.close();
+            System.out.println(&quot;File downloaded as downloaded_&quot; + fileName);
+        }
+        s.close();
+    }
+}</code></pre></div><div class="file"><div class="fh"><span>notes.txt</span><button onclick="cp(this)">Copy</button></div><pre><code>This is notes.txt stored on the FTP server.
+It was downloaded by the FTP client.</code></pre></div><h3>How to run (Ubuntu)</h3><ol><li>Install Java (once)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>sudo apt update
+sudo apt install -y default-jdk
+java -version</code></pre></div></li><li>Compile<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>javac *.java</code></pre></div></li><li>Terminal 1: start the server (in the folder that has notes.txt)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>java Server</code></pre></div></li><li>Terminal 2: run the client and type notes.txt (exists)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>java Client</code></pre></div></li><li>Run the client again and type a missing file, e.g. report.pdf<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>java Client</code></pre></div></li></ol><h3>Output</h3><pre class="out"><code>===== Terminal 1: java Server =====
+FTP server started on port 2121
+Client requested: notes.txt
+File sent
+Client requested: report.pdf
+File not found
+
+===== Terminal 2: java Client   (file exists) =====
+Enter file name to download: notes.txt
+File downloaded as downloaded_notes.txt
+
+===== cat downloaded_notes.txt =====
+This is notes.txt stored on the FTP server.
+It was downloaded by the FTP client.
+
+===== Terminal 2: java Client   (file does NOT exist) =====
+Enter file name to download: report.pdf
+Error: File not found on server</code></pre></details><details class="q"><summary><b>Q2.</b> Google Bigtable: student records, update a cell, delete a row</summary><p class="aim">Store 3 student rows, update one cell (marks of s2), delete row s3, then display the table.</p><h3>Code</h3><div class="file"><div class="fh"><span>bigtable.sh</span><button onclick="cp(this)">Copy</button></div><pre><code># Replace YOUR_PROJECT_ID with your Google Cloud project id (run these in Cloud Shell)
+
+# Step 1: Set project and enable the Bigtable APIs
+gcloud config set project YOUR_PROJECT_ID
+gcloud services enable bigtable.googleapis.com bigtableadmin.googleapis.com
+
+# Step 2: Create a Bigtable instance
+gcloud bigtable instances create dscc-instance \
+  --display-name=&quot;DSCC Instance&quot; \
+  --cluster-config=id=dscc-cluster,zone=asia-south1-a,nodes=1
+
+# Step 3: Configure cbt
+gcloud components install cbt        # already installed in Cloud Shell
+echo &quot;project = YOUR_PROJECT_ID&quot; &gt; ~/.cbtrc
+echo &quot;instance = dscc-instance&quot; &gt;&gt; ~/.cbtrc
+
+# Step 4: Create the student table with a column family
+cbt createtable student
+cbt createfamily student info
+
+# Step 5: Store student records
+cbt set student s1 info:name=Arjun info:branch=CSE info:marks=85
+cbt set student s2 info:name=Priya info:branch=ECE info:marks=78
+cbt set student s3 info:name=Rahul info:branch=IT info:marks=92
+cbt read student
+
+# Step 6: Update a cell value (writing the same cell again = update; read shows latest version)
+cbt set student s2 info:marks=95
+cbt lookup student s2 cells-per-column=1
+
+# Step 7: Delete a row
+cbt deleterow student s3
+
+# Step 8: Display the table
+cbt read student cells-per-column=1
+
+# Step 9 (cleanup, avoids charges)
+cbt deletetable student
+gcloud bigtable instances delete dscc-instance</code></pre></div><h3>How to run (Ubuntu)</h3><ol><li>Open Google Cloud Console → Activate Cloud Shell. Run the commands in bigtable.sh one by one, replacing YOUR_PROJECT_ID.</li><li>Main commands<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>cbt createtable student
+cbt createfamily student info
+cbt set student s1 info:name=Arjun info:branch=CSE info:marks=85
+cbt set student s2 info:marks=95          # update a cell
+cbt deleterow student s3                  # delete a row
+cbt read student cells-per-column=1       # display</code></pre></div></li><li>Delete the instance at the end<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>gcloud bigtable instances delete dscc-instance</code></pre></div></li></ol><h3>Output</h3><pre class="out"><code>(Steps 1-3 create the instance; &#x27;gcloud bigtable instances create&#x27; prints: Created instance [dscc-instance].)
+(createtable / createfamily / set / deleterow print nothing when they succeed.)
+
+$ cbt createtable student
+
+$ cbt createfamily student info
+
+$ cbt set student s1 info:name=Arjun info:branch=CSE info:marks=85
+
+$ cbt set student s2 info:name=Priya info:branch=ECE info:marks=78
+
+$ cbt set student s3 info:name=Rahul info:branch=IT info:marks=92
+
+$ cbt read student
+----------------------------------------
+&quot;s1&quot;
+  &quot;info:branch&quot;                            @ 2026/12/06-12:12:46.997000
+    &quot;CSE&quot;
+  &quot;info:marks&quot;                             @ 2026/12/06-12:12:46.997000
+    &quot;85&quot;
+  &quot;info:name&quot;                              @ 2026/12/06-12:12:46.997000
+    &quot;Arjun&quot;
+
+----------------------------------------
+&quot;s2&quot;
+  &quot;info:branch&quot;                            @ 2026/12/06-12:12:47.201000
+    &quot;ECE&quot;
+  &quot;info:marks&quot;                             @ 2026/12/06-12:12:47.201000
+    &quot;78&quot;
+  &quot;info:name&quot;                              @ 2026/12/06-12:12:47.201000
+    &quot;Priya&quot;
+
+----------------------------------------
+&quot;s3&quot;
+  &quot;info:branch&quot;                            @ 2026/12/06-12:12:47.421000
+    &quot;IT&quot;
+  &quot;info:marks&quot;                             @ 2026/12/06-12:12:47.421000
+    &quot;92&quot;
+  &quot;info:name&quot;                              @ 2026/12/06-12:12:47.421000
+    &quot;Rahul&quot;
+
+
+$ cbt set student s2 info:marks=95
+
+$ cbt lookup student s2 cells-per-column=1
+----------------------------------------
+&quot;s2&quot;
+  &quot;info:branch&quot;                            @ 2026/12/06-12:12:47.201000
+    &quot;ECE&quot;
+  &quot;info:marks&quot;                             @ 2026/12/06-12:12:47.839000
+    &quot;95&quot;
+  &quot;info:name&quot;                              @ 2026/12/06-12:12:47.201000
+    &quot;Priya&quot;
+
+
+$ cbt deleterow student s3
+
+$ cbt read student cells-per-column=1
+----------------------------------------
+&quot;s1&quot;
+  &quot;info:branch&quot;                            @ 2026/12/06-12:12:46.997000
+    &quot;CSE&quot;
+  &quot;info:marks&quot;                             @ 2026/12/06-12:12:46.997000
+    &quot;85&quot;
+  &quot;info:name&quot;                              @ 2026/12/06-12:12:46.997000
+    &quot;Arjun&quot;
+
+----------------------------------------
+&quot;s2&quot;
+  &quot;info:branch&quot;                            @ 2026/12/06-12:12:47.201000
+    &quot;ECE&quot;
+  &quot;info:marks&quot;                             @ 2026/12/06-12:12:47.839000
+    &quot;95&quot;
+  &quot;info:name&quot;                              @ 2026/12/06-12:12:47.201000
+    &quot;Priya&quot;</code></pre></details></section><section id="set10"><h2>Set 10</h2><details class="q"><summary><b>Q1.</b> Two Phase Commit: one participant votes ABORT</summary><p class="aim">Participant 2 votes ABORT, so in Phase 2 the coordinator sends GLOBAL_ABORT to everyone and the transaction is aborted.</p><h3>Code</h3><div class="file"><div class="fh"><span>Coordinator.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.io.*;
+import java.net.*;
+
+public class Coordinator {
+    public static void main(String[] args) throws Exception {
+        int[] ports = {7001, 7002, 7003};
+        Socket[] s = new Socket[3];
+        BufferedReader[] in = new BufferedReader[3];
+        PrintWriter[] out = new PrintWriter[3];
+        boolean allCommit = true;
+
+        System.out.println(&quot;--- Phase 1: PREPARE ---&quot;);
+        for (int i = 0; i &lt; 3; i++) {
+            s[i] = new Socket(&quot;localhost&quot;, ports[i]);
+            in[i] = new BufferedReader(new InputStreamReader(s[i].getInputStream()));
+            out[i] = new PrintWriter(s[i].getOutputStream(), true);
+            out[i].println(&quot;PREPARE&quot;);
+            String vote = in[i].readLine();
+            System.out.println(&quot;Participant &quot; + (i + 1) + &quot; voted &quot; + vote);
+            if (!vote.equals(&quot;COMMIT&quot;)) allCommit = false;
+        }
+
+        String decision = allCommit ? &quot;GLOBAL_COMMIT&quot; : &quot;GLOBAL_ABORT&quot;;
+        System.out.println(&quot;--- Phase 2: &quot; + decision + &quot; ---&quot;);
+        for (int i = 0; i &lt; 3; i++) {
+            out[i].println(decision);
+            System.out.println(&quot;Sent &quot; + decision + &quot; to Participant &quot; + (i + 1));
+            s[i].close();
+        }
+        System.out.println(&quot;Transaction &quot; + (allCommit ? &quot;COMMITTED&quot; : &quot;ABORTED&quot;));
+    }
+}</code></pre></div><div class="file"><div class="fh"><span>Participant.java</span><button onclick="cp(this)">Copy</button></div><pre><code>import java.io.*;
+import java.net.*;
+
+// Run: java Participant &lt;port&gt; &lt;COMMIT or ABORT&gt;
+public class Participant {
+    public static void main(String[] args) throws Exception {
+        int port = Integer.parseInt(args[0]);
+        String vote = args[1];
+        ServerSocket ss = new ServerSocket(port);
+        System.out.println(&quot;Participant on port &quot; + port + &quot; waiting...&quot;);
+        Socket s = ss.accept();
+        BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
+        PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+
+        System.out.println(&quot;Received: &quot; + in.readLine());     // PREPARE
+        out.println(vote);
+        System.out.println(&quot;Voted: &quot; + vote);
+
+        System.out.println(&quot;Received: &quot; + in.readLine());     // GLOBAL_COMMIT / GLOBAL_ABORT
+        s.close();
+        ss.close();
+    }
+}</code></pre></div><h3>How to run (Ubuntu)</h3><ol><li>Install Java (once)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>sudo apt update
+sudo apt install -y default-jdk
+java -version</code></pre></div></li><li>Compile<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>javac *.java</code></pre></div></li><li>Terminals 1, 2, 3: start the participants (participant 2 votes ABORT)<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>java Participant 7001 COMMIT
+java Participant 7002 ABORT
+java Participant 7003 COMMIT</code></pre></div></li><li>Terminal 4: start the coordinator<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>java Coordinator</code></pre></div></li></ol><h3>Output</h3><pre class="out"><code>===== Terminal 1: java Participant 7001 COMMIT =====
+Participant on port 7001 waiting...
+Received: PREPARE
+Voted: COMMIT
+Received: GLOBAL_ABORT
+
+===== Terminal 2: java Participant 7002 ABORT =====
+Participant on port 7002 waiting...
+Received: PREPARE
+Voted: ABORT
+Received: GLOBAL_ABORT
+
+===== Terminal 3: java Participant 7003 COMMIT =====
+Participant on port 7003 waiting...
+Received: PREPARE
+Voted: COMMIT
+Received: GLOBAL_ABORT
+
+===== Terminal 4: java Coordinator =====
+--- Phase 1: PREPARE ---
+Participant 1 voted COMMIT
+Participant 2 voted ABORT
+Participant 3 voted COMMIT
+--- Phase 2: GLOBAL_ABORT ---
+Sent GLOBAL_ABORT to Participant 1
+Sent GLOBAL_ABORT to Participant 2
+Sent GLOBAL_ABORT to Participant 3
+Transaction ABORTED</code></pre></details><details class="q"><summary><b>Q2.</b> Node.js app with two routes (/ and /about) deployed on the cloud</summary><p class="aim">app.js answers / with a Home page and /about with an About page. Test locally, then run it on an AWS EC2 Ubuntu instance.</p><h3>Code</h3><div class="file"><div class="fh"><span>app.js</span><button onclick="cp(this)">Copy</button></div><pre><code>const http = require(&quot;http&quot;);
+
+const PORT = process.env.PORT || 3000;
+
+http.createServer((req, res) =&gt; {
+  res.writeHead(200, { &quot;Content-Type&quot;: &quot;text/html&quot; });
+  if (req.url === &quot;/&quot;) {
+    res.end(&quot;&lt;h1&gt;Home Page&lt;/h1&gt;&lt;a href=&#x27;/about&#x27;&gt;About&lt;/a&gt;&quot;);
+  } else if (req.url === &quot;/about&quot;) {
+    res.end(&quot;&lt;h1&gt;About Page&lt;/h1&gt;&lt;p&gt;Node.js app with two routes.&lt;/p&gt;&lt;a href=&#x27;/&#x27;&gt;Home&lt;/a&gt;&quot;);
+  } else {
+    res.end(&quot;&lt;h1&gt;404 Page Not Found&lt;/h1&gt;&quot;);
+  }
+}).listen(PORT, () =&gt; console.log(&quot;Server running on port &quot; + PORT));</code></pre></div><div class="file"><div class="fh"><span>package.json</span><button onclick="cp(this)">Copy</button></div><pre><code>{
+  &quot;name&quot;: &quot;dscc-two-routes&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;main&quot;: &quot;app.js&quot;,
+  &quot;scripts&quot;: {
+    &quot;start&quot;: &quot;node app.js&quot;
+  }
+}</code></pre></div><h3>How to run (Ubuntu)</h3><ol><li>Test locally on Ubuntu<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>sudo apt update
+sudo apt install -y nodejs npm
+node -v
+node app.js
+# open http://localhost:3000 and http://localhost:3000/about</code></pre></div></li><li>Create the cloud VM (AWS console)<ul><li>EC2 → Launch instance → Name: nodeapp, AMI: Ubuntu, type: t2.micro / t3.micro</li><li>Key pair: create one and download the .pem file</li><li>Network settings → Allow SSH, and Add security group rule: Custom TCP, port 3000, Source 0.0.0.0/0</li><li>Launch, then copy the instance&#x27;s Public IPv4 address</li></ul></li><li>Connect, install Node, paste app.js and run<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>ssh -i mykey.pem ubuntu@PUBLIC-IP
+sudo apt update
+sudo apt install -y nodejs npm
+nano app.js
+nohup node app.js &amp;</code></pre></div></li><li>Open in the browser<div class="file"><div class="fh"><span>terminal</span><button onclick="cp(this)">Copy</button></div><pre><code>http://PUBLIC-IP:3000
+http://PUBLIC-IP:3000/about</code></pre></div></li></ol><h3>Output</h3><pre class="out"><code>===== node app.js =====
+Server running on port 3000
+
+===== curl http://localhost:3000/ =====
+&lt;h1&gt;Home Page&lt;/h1&gt;&lt;a href=&#x27;/about&#x27;&gt;About&lt;/a&gt;
+
+===== curl http://localhost:3000/about =====
+&lt;h1&gt;About Page&lt;/h1&gt;&lt;p&gt;Node.js app with two routes.&lt;/p&gt;&lt;a href=&#x27;/&#x27;&gt;Home&lt;/a&gt;
+
+===== curl http://localhost:3000/xyz =====
+&lt;h1&gt;404 Page Not Found&lt;/h1&gt;</code></pre></details></section></main>
+<script>
+function cp(b){navigator.clipboard.writeText(b.parentElement.nextElementSibling.innerText);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)}
+</script></body></html>

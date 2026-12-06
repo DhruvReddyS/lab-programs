@@ -1,0 +1,2 @@
+Hadoop uses MapReduce
+MapReduce counts words in a distributed way
