@@ -1,38 +1,27 @@
-import java.io.IOException;
-import org.apache.hadoop.conf.Configuration;
-import org.apache.hadoop.fs.Path;
-import org.apache.hadoop.io.*;
-import org.apache.hadoop.mapreduce.*;
-import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
-import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
+import java.io.*;
+import java.nio.file.*;
+import java.util.*;
 
 public class WordCount {
-
-    public static class Map extends Mapper<Object, Text, Text, IntWritable> {
-        public void map(Object key, Text value, Context context) throws IOException, InterruptedException {
-            for (String word : value.toString().toLowerCase().split("\\s+")) {
-                if (!word.isEmpty()) context.write(new Text(word), new IntWritable(1));
+    public static void main(String[] args) throws Exception {
+        List<String> mapped = new ArrayList<>();
+        for (File f : new File("input").listFiles()) {
+            for (String line : Files.readAllLines(f.toPath())) {
+                for (String word : line.toLowerCase().split("\\s+")) {
+                    if (!word.isEmpty()) mapped.add(word);
+                }
             }
         }
-    }
+        System.out.println("Map phase: " + mapped.size() + " (word, 1) pairs");
 
-    public static class Reduce extends Reducer<Text, IntWritable, Text, IntWritable> {
-        public void reduce(Text key, Iterable<IntWritable> values, Context context) throws IOException, InterruptedException {
-            int sum = 0;
-            for (IntWritable v : values) sum += v.get();
-            context.write(key, new IntWritable(sum));
+        TreeMap<String, Integer> counts = new TreeMap<>();
+        for (String word : mapped) {
+            counts.put(word, counts.getOrDefault(word, 0) + 1);
         }
-    }
+        System.out.println("Reduce phase: " + counts.size() + " unique words\n");
 
-    public static void main(String[] args) throws Exception {
-        Job job = Job.getInstance(new Configuration(), "word count");
-        job.setJarByClass(WordCount.class);
-        job.setMapperClass(Map.class);
-        job.setReducerClass(Reduce.class);
-        job.setOutputKeyClass(Text.class);
-        job.setOutputValueClass(IntWritable.class);
-        FileInputFormat.addInputPath(job, new Path(args[0]));
-        FileOutputFormat.setOutputPath(job, new Path(args[1]));
-        System.exit(job.waitForCompletion(true) ? 0 : 1);
+        for (String word : counts.keySet()) {
+            System.out.println(word + "\t" + counts.get(word));
+        }
     }
 }

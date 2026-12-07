@@ -6,13 +6,12 @@ import org.apache.hadoop.mapreduce.*;
 import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
 import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
 
-public class LetterWordCount {
+public class HadoopWordCount {
 
     public static class Map extends Mapper<Object, Text, Text, IntWritable> {
         public void map(Object key, Text value, Context context) throws IOException, InterruptedException {
-            String letter = context.getConfiguration().get("letter");
             for (String word : value.toString().toLowerCase().split("\\s+")) {
-                if (word.startsWith(letter)) context.write(new Text(word), new IntWritable(1));
+                if (!word.isEmpty()) context.write(new Text(word), new IntWritable(1));
             }
         }
     }
@@ -26,10 +25,8 @@ public class LetterWordCount {
     }
 
     public static void main(String[] args) throws Exception {
-        Configuration conf = new Configuration();
-        conf.set("letter", args[2]);
-        Job job = Job.getInstance(conf, "letter word count");
-        job.setJarByClass(LetterWordCount.class);
+        Job job = Job.getInstance(new Configuration(), "word count");
+        job.setJarByClass(HadoopWordCount.class);
         job.setMapperClass(Map.class);
         job.setReducerClass(Reduce.class);
         job.setOutputKeyClass(Text.class);

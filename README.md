@@ -2,12 +2,12 @@
 
 Short, simple code + step-by-step Ubuntu instructions + real outputs for all 10 sets.
 
-**Website (easiest to use):** https://dhruvreddys.github.io/lab-programs/
+**Website:** https://dhruvreddys.github.io/lab-programs/
 
 ## One-time setup on Ubuntu
 ```bash
 sudo apt update
-sudo apt install -y default-jdk nodejs npm python3
+sudo apt install -y default-jdk nodejs npm
 ```
 
 ## Get all the files

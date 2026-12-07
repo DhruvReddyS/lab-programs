@@ -1,4 +1,7 @@
-===== Method 1 (simple, no Hadoop needed): cat input/*.txt | python3 mapper.py | sort | python3 reducer.py =====
+===== java WordCount =====
+Map phase: 30 (word, 1) pairs
+Reduce phase: 20 unique words
+
 a	3
 and	1
 cloud	2
@@ -20,6 +23,6 @@ uses	1
 way	1
 words	1
 
-===== Method 2 (Hadoop Java): hadoop jar wc.jar WordCount input output ; cat output/part-r-00000 =====
-... INFO mapreduce.Job: Job job_local1042094821_0001 completed successfully
-(same counts as Method 1)
+===== Method 2: hadoop jar wc.jar HadoopWordCount input output ; cat output/part-r-00000 =====
+INFO mapreduce.Job: Job ... completed successfully
+(same word counts as above)
