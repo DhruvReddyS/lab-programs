@@ -7,6 +7,7 @@
 Download: [cnn_mnist.ipynb](cnn_mnist.ipynb)
 
 ```python
+import matplotlib.pyplot as plt
 from tensorflow import keras
 
 (x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
@@ -26,14 +27,27 @@ model = keras.Sequential([
 model.compile(optimizer="adam", loss="sparse_categorical_crossentropy", metrics=["accuracy"])
 model.summary()
 
-model.fit(x_train, y_train, epochs=3, batch_size=64, validation_split=0.1, verbose=2)
+history = model.fit(x_train, y_train, epochs=3, batch_size=64, validation_split=0.1, verbose=2)
 
 loss, acc = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", loss)
 print("Test accuracy:", acc)
 
 pred = model.predict(x_test[:10], verbose=0).argmax(axis=1)
 print("Predicted:", pred)
 print("Actual:   ", y_test[:10])
+
+plt.subplot(1, 2, 1)
+plt.plot(history.history["accuracy"], label="Train")
+plt.plot(history.history["val_accuracy"], label="Validation")
+plt.title("Accuracy")
+plt.legend()
+plt.subplot(1, 2, 2)
+plt.plot(history.history["loss"], label="Train")
+plt.plot(history.history["val_loss"], label="Validation")
+plt.title("Loss")
+plt.legend()
+plt.show()
 ```
 
 ## Output
@@ -60,15 +74,18 @@ Model: "sequential"
  Trainable params: 121,930 (476.29 KB)
  Non-trainable params: 0 (0.00 B)
 Epoch 1/3
-844/844 - 5s - 6ms/step - accuracy: 0.9442 - loss: 0.1873 - val_accuracy: 0.9848 - val_loss: 0.0547
+844/844 - 5s - 5ms/step - accuracy: 0.9417 - loss: 0.1931 - val_accuracy: 0.9828 - val_loss: 0.0601
 Epoch 2/3
-844/844 - 4s - 5ms/step - accuracy: 0.9821 - loss: 0.0570 - val_accuracy: 0.9880 - val_loss: 0.0440
+844/844 - 4s - 5ms/step - accuracy: 0.9821 - loss: 0.0578 - val_accuracy: 0.9878 - val_loss: 0.0440
 Epoch 3/3
-844/844 - 4s - 5ms/step - accuracy: 0.9882 - loss: 0.0395 - val_accuracy: 0.9865 - val_loss: 0.0462
-Test accuracy: 0.9878000020980835
+844/844 - 5s - 6ms/step - accuracy: 0.9876 - loss: 0.0394 - val_accuracy: 0.9882 - val_loss: 0.0420
+Test loss: 0.03419622778892517
+Test accuracy: 0.9887999892234802
 Predicted: [7 2 1 0 4 1 4 9 5 9]
 Actual:    [7 2 1 0 4 1 4 9 5 9]
 ```
+
+![Output graph](output.png)
 
 ## Troubleshooting
 - **ModuleNotFoundError: No module named 'tensorflow'**: Run %pip install tensorflow in a cell, then Kernel, Restart Kernel, and run the code cell again.

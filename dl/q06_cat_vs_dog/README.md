@@ -8,6 +8,7 @@ Download: [cat_vs_dog.ipynb](cat_vs_dog.ipynb)
 
 ```python
 import numpy as np
+import matplotlib.pyplot as plt
 from tensorflow import keras
 
 (x_train, y_train), (x_test, y_test) = keras.datasets.cifar10.load_data()
@@ -33,15 +34,28 @@ model = keras.Sequential([
 model.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accuracy"])
 model.summary()
 
-model.fit(x_train, y_train, epochs=10, batch_size=64, validation_split=0.1, verbose=2)
+history = model.fit(x_train, y_train, epochs=10, batch_size=64, validation_split=0.1, verbose=2)
 
 loss, acc = model.evaluate(x_test, y_test, verbose=0)
+print("Test loss:", loss)
 print("Test accuracy:", acc)
 
 names = np.array(["cat", "dog"])
 pred = (model.predict(x_test[:10], verbose=0).flatten() > 0.5).astype(int)
 print("Predicted:", names[pred])
 print("Actual:   ", names[y_test[:10]])
+
+plt.subplot(1, 2, 1)
+plt.plot(history.history["accuracy"], label="Train")
+plt.plot(history.history["val_accuracy"], label="Validation")
+plt.title("Accuracy")
+plt.legend()
+plt.subplot(1, 2, 2)
+plt.plot(history.history["loss"], label="Train")
+plt.plot(history.history["val_loss"], label="Validation")
+plt.title("Loss")
+plt.legend()
+plt.show()
 ```
 
 ## Output
@@ -69,29 +83,32 @@ Model: "sequential"
  Trainable params: 166,977 (652.25 KB)
  Non-trainable params: 0 (0.00 B)
 Epoch 1/10
-141/141 - 1s - 10ms/step - accuracy: 0.5724 - loss: 0.6749 - val_accuracy: 0.6120 - val_loss: 0.6605
+141/141 - 1s - 10ms/step - accuracy: 0.5969 - loss: 0.6640 - val_accuracy: 0.6550 - val_loss: 0.6254
 Epoch 2/10
-141/141 - 1s - 8ms/step - accuracy: 0.6502 - loss: 0.6204 - val_accuracy: 0.6820 - val_loss: 0.6127
+141/141 - 1s - 7ms/step - accuracy: 0.6679 - loss: 0.6057 - val_accuracy: 0.7000 - val_loss: 0.5853
 Epoch 3/10
-141/141 - 1s - 8ms/step - accuracy: 0.6923 - loss: 0.5777 - val_accuracy: 0.7140 - val_loss: 0.5727
+141/141 - 1s - 7ms/step - accuracy: 0.7034 - loss: 0.5661 - val_accuracy: 0.7140 - val_loss: 0.5701
 Epoch 4/10
-141/141 - 1s - 7ms/step - accuracy: 0.7169 - loss: 0.5459 - val_accuracy: 0.7290 - val_loss: 0.5567
+141/141 - 1s - 7ms/step - accuracy: 0.7262 - loss: 0.5400 - val_accuracy: 0.7030 - val_loss: 0.5640
 Epoch 5/10
-141/141 - 1s - 7ms/step - accuracy: 0.7396 - loss: 0.5191 - val_accuracy: 0.7140 - val_loss: 0.5562
+141/141 - 1s - 7ms/step - accuracy: 0.7429 - loss: 0.5131 - val_accuracy: 0.7150 - val_loss: 0.5519
 Epoch 6/10
-141/141 - 1s - 7ms/step - accuracy: 0.7606 - loss: 0.4937 - val_accuracy: 0.7200 - val_loss: 0.5472
+141/141 - 1s - 7ms/step - accuracy: 0.7616 - loss: 0.4866 - val_accuracy: 0.7290 - val_loss: 0.5359
 Epoch 7/10
-141/141 - 1s - 8ms/step - accuracy: 0.7778 - loss: 0.4701 - val_accuracy: 0.7370 - val_loss: 0.5326
+141/141 - 1s - 7ms/step - accuracy: 0.7768 - loss: 0.4617 - val_accuracy: 0.7380 - val_loss: 0.5309
 Epoch 8/10
-141/141 - 1s - 8ms/step - accuracy: 0.7913 - loss: 0.4487 - val_accuracy: 0.7310 - val_loss: 0.5343
+141/141 - 1s - 7ms/step - accuracy: 0.7950 - loss: 0.4368 - val_accuracy: 0.7370 - val_loss: 0.5317
 Epoch 9/10
-141/141 - 1s - 8ms/step - accuracy: 0.8053 - loss: 0.4262 - val_accuracy: 0.7390 - val_loss: 0.5335
+141/141 - 1s - 7ms/step - accuracy: 0.8062 - loss: 0.4152 - val_accuracy: 0.7410 - val_loss: 0.5344
 Epoch 10/10
-141/141 - 1s - 7ms/step - accuracy: 0.8171 - loss: 0.4038 - val_accuracy: 0.7490 - val_loss: 0.5293
-Test accuracy: 0.734000027179718
-Predicted: ['cat' 'cat' 'dog' 'dog' 'cat' 'dog' 'dog' 'dog' 'dog' 'dog']
+141/141 - 1s - 8ms/step - accuracy: 0.8227 - loss: 0.3931 - val_accuracy: 0.7270 - val_loss: 0.5528
+Test loss: 0.5508654117584229
+Test accuracy: 0.734499990940094
+Predicted: ['cat' 'cat' 'dog' 'dog' 'cat' 'dog' 'dog' 'dog' 'cat' 'dog']
 Actual:    ['cat' 'cat' 'dog' 'dog' 'dog' 'dog' 'dog' 'dog' 'dog' 'cat']
 ```
+
+![Output graph](output.png)
 
 ## Troubleshooting
 - **ModuleNotFoundError: No module named 'tensorflow'**: Run %pip install tensorflow in a cell, then Kernel, Restart Kernel, and run the code cell again.

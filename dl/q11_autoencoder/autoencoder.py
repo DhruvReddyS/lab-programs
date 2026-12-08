@@ -13,6 +13,7 @@ autoencoder = keras.Model(inputs, decoded)
 encoder = keras.Model(inputs, encoded)
 autoencoder.compile(optimizer="adam", loss="binary_crossentropy")
 autoencoder.summary()
+encoder.summary()
 
 autoencoder.fit(x_train, x_train, epochs=5, batch_size=256, validation_split=0.1, verbose=2)
 

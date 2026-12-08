@@ -20,11 +20,12 @@ Model: "sequential"
  Trainable params: 121,930 (476.29 KB)
  Non-trainable params: 0 (0.00 B)
 Epoch 1/3
-844/844 - 5s - 6ms/step - accuracy: 0.9442 - loss: 0.1873 - val_accuracy: 0.9848 - val_loss: 0.0547
+844/844 - 5s - 5ms/step - accuracy: 0.9417 - loss: 0.1931 - val_accuracy: 0.9828 - val_loss: 0.0601
 Epoch 2/3
-844/844 - 4s - 5ms/step - accuracy: 0.9821 - loss: 0.0570 - val_accuracy: 0.9880 - val_loss: 0.0440
+844/844 - 4s - 5ms/step - accuracy: 0.9821 - loss: 0.0578 - val_accuracy: 0.9878 - val_loss: 0.0440
 Epoch 3/3
-844/844 - 4s - 5ms/step - accuracy: 0.9882 - loss: 0.0395 - val_accuracy: 0.9865 - val_loss: 0.0462
-Test accuracy: 0.9878000020980835
+844/844 - 5s - 6ms/step - accuracy: 0.9876 - loss: 0.0394 - val_accuracy: 0.9882 - val_loss: 0.0420
+Test loss: 0.03419622778892517
+Test accuracy: 0.9887999892234802
 Predicted: [7 2 1 0 4 1 4 9 5 9]
 Actual:    [7 2 1 0 4 1 4 9 5 9]
