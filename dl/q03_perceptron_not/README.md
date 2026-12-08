@@ -18,7 +18,7 @@ lr = 1
 for epoch in range(10):
     errors = 0
     for i in range(len(X)):
-        out = 1 if X[i] * w + b >= 0 else 0
+        out = 1 if np.dot(X[i], w) + b >= 0 else 0  # np.dot(X[i], w) = X[i]*w (only one input)
         error = y[i] - out
         w = w + lr * error * X[i]
         b = b + lr * error
@@ -29,7 +29,7 @@ for epoch in range(10):
 
 print("NOT gate:")
 for x in X:
-    out = 1 if x * w + b >= 0 else 0
+    out = 1 if np.dot(x, w) + b >= 0 else 0
     print("NOT", x, "=", out)
 ```
 
