@@ -1,18 +1,14 @@
-lr=0.1, batch_size=64, epochs=3 -> test accuracy=0.1028
-lr=0.01, batch_size=64, epochs=3 -> test accuracy=0.9489
-lr=0.001, batch_size=64, epochs=3 -> test accuracy=0.9390
-lr=0.001, batch_size=16, epochs=3 -> test accuracy=0.9480
-lr=0.001, batch_size=256, epochs=3 -> test accuracy=0.9140
-lr=0.001, batch_size=64, epochs=1 -> test accuracy=0.9030
-lr=0.001, batch_size=64, epochs=5 -> test accuracy=0.9521
+Changing learning rate:
+Learning rate=0.1    Batch size=64   Epochs=3  ->  Accuracy=0.1028
+Learning rate=0.01   Batch size=64   Epochs=3  ->  Accuracy=0.9431
+Learning rate=0.001  Batch size=64   Epochs=3  ->  Accuracy=0.9421
 
-Learning rate | Batch size | Epochs | Accuracy
-0.1           | 64         | 3      | 0.1028
-0.01          | 64         | 3      | 0.9489
-0.001         | 64         | 3      | 0.9390
-0.001         | 16         | 3      | 0.9480
-0.001         | 256        | 3      | 0.9140
-0.001         | 64         | 1      | 0.9030
-0.001         | 64         | 5      | 0.9521
+Changing batch size:
+Learning rate=0.001  Batch size=16   Epochs=3  ->  Accuracy=0.9488
+Learning rate=0.001  Batch size=64   Epochs=3  ->  Accuracy=0.9425
+Learning rate=0.001  Batch size=256  Epochs=3  ->  Accuracy=0.9148
 
-Best: lr=0.001, batch_size=64, epochs=5, accuracy=0.9521
+Changing epochs:
+Learning rate=0.001  Batch size=64   Epochs=1  ->  Accuracy=0.9073
+Learning rate=0.001  Batch size=64   Epochs=3  ->  Accuracy=0.9426
+Learning rate=0.001  Batch size=64   Epochs=5  ->  Accuracy=0.9488

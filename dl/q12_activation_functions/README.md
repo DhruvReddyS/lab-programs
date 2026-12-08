@@ -47,14 +47,6 @@ plt.tight_layout()
 plt.show()
 ```
 
-## How to run (Anaconda, Jupyter Notebook)
-
-1. Open Jupyter Notebook (Anaconda Navigator, Launch) and click New, Python 3
-
-2. Copy the code, paste it into a cell and press Shift+Enter
-
-   - The graph appears right below the cell.
-
 ## Output
 ```text
 Input   : [-3 -2 -1  0  1  2  3]

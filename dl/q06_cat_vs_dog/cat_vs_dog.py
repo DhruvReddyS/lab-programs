@@ -4,10 +4,11 @@ from tensorflow import keras
 (x_train, y_train), (x_test, y_test) = keras.datasets.cifar10.load_data()
 y_train, y_test = y_train.flatten(), y_test.flatten()
 
-train = (y_train == 3) | (y_train == 5)
-test = (y_test == 3) | (y_test == 5)
-x_train, y_train = x_train[train].astype("float32") / 255, (y_train[train] == 5).astype(int)
-x_test, y_test = x_test[test].astype("float32") / 255, (y_test[test] == 5).astype(int)
+cat, dog = 3, 5
+train = (y_train == cat) | (y_train == dog)
+test = (y_test == cat) | (y_test == dog)
+x_train, y_train = x_train[train] / 255, (y_train[train] == dog).astype(int)
+x_test, y_test = x_test[test] / 255, (y_test[test] == dog).astype(int)
 print("Training images:", len(x_train), "| Test images:", len(x_test))
 
 model = keras.Sequential([

@@ -42,16 +42,6 @@ plt.suptitle("Top: original    Bottom: reconstructed")
 plt.show()
 ```
 
-## How to run (Anaconda, Jupyter Notebook)
-
-1. Open Jupyter Notebook (Anaconda Navigator, Launch) and click New, Python 3
-
-2. Copy the code, paste it into a cell and press Shift+Enter
-
-   - The first run downloads the dataset, so the PC needs internet once.
-   - The graph appears right below the cell.
-   - Training prints one line per epoch; wait until the last lines appear.
-
 ## Output
 ```text
 Model: "functional"

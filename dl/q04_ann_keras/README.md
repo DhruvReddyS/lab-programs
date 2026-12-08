@@ -10,8 +10,8 @@ Download: [ann.ipynb](ann.ipynb)
 from tensorflow import keras
 
 (x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
-x_train = x_train.reshape(-1, 784).astype("float32") / 255
-x_test = x_test.reshape(-1, 784).astype("float32") / 255
+x_train = x_train.reshape(-1, 784) / 255
+x_test = x_test.reshape(-1, 784) / 255
 
 model = keras.Sequential([
     keras.Input(shape=(784,)),
@@ -32,15 +32,6 @@ print("Predicted:", pred)
 print("Actual:   ", y_test[:10])
 ```
 
-## How to run (Anaconda, Jupyter Notebook)
-
-1. Open Jupyter Notebook (Anaconda Navigator, Launch) and click New, Python 3
-
-2. Copy the code, paste it into a cell and press Shift+Enter
-
-   - The first run downloads the dataset, so the PC needs internet once.
-   - Training prints one line per epoch; wait until the last lines appear.
-
 ## Output
 ```text
 Model: "sequential"
@@ -57,17 +48,17 @@ Model: "sequential"
  Trainable params: 109,386 (427.29 KB)
  Non-trainable params: 0 (0.00 B)
 Epoch 1/5
-1688/1688 - 2s - 1ms/step - accuracy: 0.9240 - loss: 0.2545 - val_accuracy: 0.9677 - val_loss: 0.1125
+1688/1688 - 2s - 1ms/step - accuracy: 0.9265 - loss: 0.2509 - val_accuracy: 0.9640 - val_loss: 0.1203
 Epoch 2/5
-1688/1688 - 2s - 915us/step - accuracy: 0.9670 - loss: 0.1081 - val_accuracy: 0.9723 - val_loss: 0.0920
+1688/1688 - 2s - 1ms/step - accuracy: 0.9685 - loss: 0.1066 - val_accuracy: 0.9737 - val_loss: 0.0935
 Epoch 3/5
-1688/1688 - 2s - 1ms/step - accuracy: 0.9772 - loss: 0.0747 - val_accuracy: 0.9730 - val_loss: 0.0912
+1688/1688 - 2s - 968us/step - accuracy: 0.9784 - loss: 0.0734 - val_accuracy: 0.9763 - val_loss: 0.0843
 Epoch 4/5
-1688/1688 - 2s - 947us/step - accuracy: 0.9836 - loss: 0.0535 - val_accuracy: 0.9715 - val_loss: 0.0995
+1688/1688 - 2s - 957us/step - accuracy: 0.9839 - loss: 0.0525 - val_accuracy: 0.9737 - val_loss: 0.0964
 Epoch 5/5
-1688/1688 - 2s - 955us/step - accuracy: 0.9869 - loss: 0.0416 - val_accuracy: 0.9740 - val_loss: 0.0958
+1688/1688 - 2s - 949us/step - accuracy: 0.9867 - loss: 0.0405 - val_accuracy: 0.9723 - val_loss: 0.1112
 
-Test accuracy: 0.9718
+Test accuracy: 0.9694
 Predicted: [7 2 1 0 4 1 4 9 5 9]
 Actual:    [7 2 1 0 4 1 4 9 5 9]
 ```

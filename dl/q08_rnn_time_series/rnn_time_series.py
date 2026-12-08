@@ -5,12 +5,8 @@ from tensorflow import keras
 data = np.sin(np.arange(0, 100, 0.1))
 window = 10
 
-X, y = [], []
-for i in range(len(data) - window):
-    X.append(data[i:i + window])
-    y.append(data[i + window])
-X = np.array(X).reshape(-1, window, 1)
-y = np.array(y)
+X = np.array([data[i:i + window] for i in range(len(data) - window)]).reshape(-1, window, 1)
+y = data[window:]
 
 split = int(len(X) * 0.8)
 x_train, x_test = X[:split], X[split:]

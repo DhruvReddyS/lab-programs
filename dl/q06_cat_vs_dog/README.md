@@ -13,10 +13,11 @@ from tensorflow import keras
 (x_train, y_train), (x_test, y_test) = keras.datasets.cifar10.load_data()
 y_train, y_test = y_train.flatten(), y_test.flatten()
 
-train = (y_train == 3) | (y_train == 5)
-test = (y_test == 3) | (y_test == 5)
-x_train, y_train = x_train[train].astype("float32") / 255, (y_train[train] == 5).astype(int)
-x_test, y_test = x_test[test].astype("float32") / 255, (y_test[test] == 5).astype(int)
+cat, dog = 3, 5
+train = (y_train == cat) | (y_train == dog)
+test = (y_test == cat) | (y_test == dog)
+x_train, y_train = x_train[train] / 255, (y_train[train] == dog).astype(int)
+x_test, y_test = x_test[test] / 255, (y_test[test] == dog).astype(int)
 print("Training images:", len(x_train), "| Test images:", len(x_test))
 
 model = keras.Sequential([
@@ -43,18 +44,8 @@ print("Predicted:", names[pred])
 print("Actual:   ", names[y_test[:10]])
 ```
 
-## How to run (Anaconda, Jupyter Notebook)
-
-1. Open Jupyter Notebook (Anaconda Navigator, Launch) and click New, Python 3
-
-2. Copy the code, paste it into a cell and press Shift+Enter
-
-   - The first run downloads the dataset, so the PC needs internet once.
-   - Training prints one line per epoch; wait until the last lines appear.
-
 ## Output
 ```text
-
 Training images: 10000 | Test images: 2000
 Model: "sequential"
 ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
@@ -78,28 +69,28 @@ Model: "sequential"
  Trainable params: 166,977 (652.25 KB)
  Non-trainable params: 0 (0.00 B)
 Epoch 1/10
-141/141 - 1s - 10ms/step - accuracy: 0.5889 - loss: 0.6655 - val_accuracy: 0.6250 - val_loss: 0.6463
+141/141 - 1s - 10ms/step - accuracy: 0.5662 - loss: 0.6795 - val_accuracy: 0.6040 - val_loss: 0.6608
 Epoch 2/10
-141/141 - 1s - 7ms/step - accuracy: 0.6618 - loss: 0.6121 - val_accuracy: 0.6630 - val_loss: 0.6084
+141/141 - 1s - 8ms/step - accuracy: 0.6504 - loss: 0.6239 - val_accuracy: 0.6760 - val_loss: 0.6061
 Epoch 3/10
-141/141 - 1s - 7ms/step - accuracy: 0.6924 - loss: 0.5747 - val_accuracy: 0.6920 - val_loss: 0.5812
+141/141 - 1s - 7ms/step - accuracy: 0.6920 - loss: 0.5794 - val_accuracy: 0.6860 - val_loss: 0.5899
 Epoch 4/10
-141/141 - 1s - 8ms/step - accuracy: 0.7181 - loss: 0.5482 - val_accuracy: 0.7050 - val_loss: 0.5700
+141/141 - 1s - 7ms/step - accuracy: 0.7134 - loss: 0.5540 - val_accuracy: 0.6930 - val_loss: 0.5748
 Epoch 5/10
-141/141 - 1s - 9ms/step - accuracy: 0.7358 - loss: 0.5277 - val_accuracy: 0.7360 - val_loss: 0.5557
+141/141 - 1s - 8ms/step - accuracy: 0.7282 - loss: 0.5324 - val_accuracy: 0.7100 - val_loss: 0.5650
 Epoch 6/10
-141/141 - 1s - 10ms/step - accuracy: 0.7526 - loss: 0.5073 - val_accuracy: 0.7350 - val_loss: 0.5430
+141/141 - 1s - 7ms/step - accuracy: 0.7408 - loss: 0.5104 - val_accuracy: 0.7120 - val_loss: 0.5571
 Epoch 7/10
-141/141 - 1s - 7ms/step - accuracy: 0.7668 - loss: 0.4844 - val_accuracy: 0.7270 - val_loss: 0.5411
+141/141 - 1s - 7ms/step - accuracy: 0.7577 - loss: 0.4898 - val_accuracy: 0.7120 - val_loss: 0.5636
 Epoch 8/10
-141/141 - 1s - 8ms/step - accuracy: 0.7818 - loss: 0.4584 - val_accuracy: 0.7210 - val_loss: 0.5496
+141/141 - 1s - 9ms/step - accuracy: 0.7759 - loss: 0.4637 - val_accuracy: 0.7320 - val_loss: 0.5385
 Epoch 9/10
-141/141 - 1s - 8ms/step - accuracy: 0.7984 - loss: 0.4322 - val_accuracy: 0.7320 - val_loss: 0.5419
+141/141 - 1s - 7ms/step - accuracy: 0.7950 - loss: 0.4360 - val_accuracy: 0.7400 - val_loss: 0.5435
 Epoch 10/10
-141/141 - 1s - 7ms/step - accuracy: 0.8139 - loss: 0.4080 - val_accuracy: 0.7300 - val_loss: 0.5472
+141/141 - 1s - 7ms/step - accuracy: 0.8122 - loss: 0.4101 - val_accuracy: 0.7450 - val_loss: 0.5395
 
-Test accuracy: 0.7335
-Predicted: ['cat' 'cat' 'dog' 'dog' 'dog' 'dog' 'dog' 'dog' 'dog' 'dog']
+Test accuracy: 0.7420
+Predicted: ['cat' 'cat' 'dog' 'dog' 'dog' 'dog' 'dog' 'dog' 'cat' 'cat']
 Actual:    ['cat' 'cat' 'dog' 'dog' 'dog' 'dog' 'dog' 'dog' 'dog' 'cat']
 ```
 

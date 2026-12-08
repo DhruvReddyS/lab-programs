@@ -33,12 +33,6 @@ for xi in X:
     print(f"{xi[0]} OR {xi[1]} = {output}")
 ```
 
-## How to run (Anaconda, Jupyter Notebook)
-
-1. Open Jupyter Notebook (Anaconda Navigator, Launch) and click New, Python 3
-
-2. Copy the code, paste it into a cell and press Shift+Enter
-
 ## Output
 ```text
 Epoch 1: weights = [0.  0.1], bias = 0.00, errors = 2

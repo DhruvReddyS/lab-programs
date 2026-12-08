@@ -14,12 +14,8 @@ from tensorflow import keras
 data = np.sin(np.arange(0, 100, 0.1))
 window = 10
 
-X, y = [], []
-for i in range(len(data) - window):
-    X.append(data[i:i + window])
-    y.append(data[i + window])
-X = np.array(X).reshape(-1, window, 1)
-y = np.array(y)
+X = np.array([data[i:i + window] for i in range(len(data) - window)]).reshape(-1, window, 1)
+y = data[window:]
 
 split = int(len(X) * 0.8)
 x_train, x_test = X[:split], X[split:]
@@ -48,16 +44,6 @@ plt.legend()
 plt.show()
 ```
 
-## How to run (Anaconda, Jupyter Notebook)
-
-1. Open Jupyter Notebook (Anaconda Navigator, Launch) and click New, Python 3
-
-2. Copy the code, paste it into a cell and press Shift+Enter
-
-   - The first run downloads the dataset, so the PC needs internet once.
-   - The graph appears right below the cell.
-   - Training prints one line per epoch; wait until the last lines appear.
-
 ## Output
 ```text
 Model: "sequential"
@@ -72,38 +58,38 @@ Model: "sequential"
  Trainable params: 1,121 (4.38 KB)
  Non-trainable params: 0 (0.00 B)
 Epoch 1/10
-25/25 - 0s - 13ms/step - loss: 0.0881
+25/25 - 0s - 13ms/step - loss: 0.0227
 Epoch 2/10
-25/25 - 0s - 1ms/step - loss: 0.0069
+25/25 - 0s - 1ms/step - loss: 0.0046
 Epoch 3/10
-25/25 - 0s - 1ms/step - loss: 0.0031
+25/25 - 0s - 1ms/step - loss: 0.0022
 Epoch 4/10
-25/25 - 0s - 1ms/step - loss: 0.0019
+25/25 - 0s - 995us/step - loss: 0.0016
 Epoch 5/10
-25/25 - 0s - 996us/step - loss: 0.0014
+25/25 - 0s - 881us/step - loss: 0.0011
 Epoch 6/10
-25/25 - 0s - 988us/step - loss: 9.7719e-04
+25/25 - 0s - 875us/step - loss: 8.6176e-04
 Epoch 7/10
-25/25 - 0s - 1ms/step - loss: 6.7963e-04
+25/25 - 0s - 868us/step - loss: 6.5822e-04
 Epoch 8/10
-25/25 - 0s - 963us/step - loss: 4.4630e-04
+25/25 - 0s - 844us/step - loss: 4.7619e-04
 Epoch 9/10
-25/25 - 0s - 1ms/step - loss: 2.8800e-04
+25/25 - 0s - 847us/step - loss: 3.1837e-04
 Epoch 10/10
-25/25 - 0s - 973us/step - loss: 2.0647e-04
+25/25 - 0s - 820us/step - loss: 2.1302e-04
 
-Test MSE: 0.000174
+Test MSE: 0.000169
 Actual    Predicted
- -0.9960   -0.9737
- -0.9821   -0.9651
- -0.9584   -0.9487
- -0.9251   -0.9235
- -0.8826   -0.8889
- -0.8313   -0.8443
- -0.7716   -0.7894
- -0.7043   -0.7244
- -0.6299   -0.6497
- -0.5492   -0.5662
+ -0.9960   -0.9715
+ -0.9821   -0.9590
+ -0.9584   -0.9387
+ -0.9251   -0.9105
+ -0.8826   -0.8742
+ -0.8313   -0.8297
+ -0.7716   -0.7768
+ -0.7043   -0.7154
+ -0.6299   -0.6459
+ -0.5492   -0.5683
 ```
 
 ![Output graph](output.png)

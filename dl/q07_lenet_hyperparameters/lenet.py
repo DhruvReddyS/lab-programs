@@ -1,13 +1,13 @@
 from tensorflow import keras
 
 (x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
-x_train = x_train[:10000].reshape(-1, 28, 28, 1).astype("float32") / 255
+x_train = x_train[:10000].reshape(-1, 28, 28, 1) / 255
 y_train = y_train[:10000]
-x_test = x_test.reshape(-1, 28, 28, 1).astype("float32") / 255
+x_test = x_test.reshape(-1, 28, 28, 1) / 255
 
 
-def lenet():
-    return keras.Sequential([
+def lenet(lr, batch_size, epochs):
+    model = keras.Sequential([
         keras.Input(shape=(28, 28, 1)),
         keras.layers.Conv2D(6, (5, 5), activation="tanh", padding="same"),
         keras.layers.AveragePooling2D((2, 2)),
@@ -18,31 +18,22 @@ def lenet():
         keras.layers.Dense(84, activation="tanh"),
         keras.layers.Dense(10, activation="softmax"),
     ])
-
-
-experiments = [
-    (0.1, 64, 3),
-    (0.01, 64, 3),
-    (0.001, 64, 3),
-    (0.001, 16, 3),
-    (0.001, 256, 3),
-    (0.001, 64, 1),
-    (0.001, 64, 5),
-]
-
-results = []
-for lr, batch_size, epochs in experiments:
-    model = lenet()
     model.compile(optimizer=keras.optimizers.Adam(learning_rate=lr),
                   loss="sparse_categorical_crossentropy", metrics=["accuracy"])
     model.fit(x_train, y_train, epochs=epochs, batch_size=batch_size, verbose=0)
     loss, acc = model.evaluate(x_test, y_test, verbose=0)
-    print(f"lr={lr}, batch_size={batch_size}, epochs={epochs} -> test accuracy={acc:.4f}")
-    results.append((lr, batch_size, epochs, acc))
+    print(f"Learning rate={lr:<6} Batch size={batch_size:<4} Epochs={epochs}  ->  Accuracy={acc:.4f}")
+    return acc
 
-print("\nLearning rate | Batch size | Epochs | Accuracy")
-for lr, batch_size, epochs, acc in results:
-    print(f"{lr:<13} | {batch_size:<10} | {epochs:<6} | {acc:.4f}")
 
-best = max(results, key=lambda r: r[3])
-print(f"\nBest: lr={best[0]}, batch_size={best[1]}, epochs={best[2]}, accuracy={best[3]:.4f}")
+print("Changing learning rate:")
+for lr in [0.1, 0.01, 0.001]:
+    lenet(lr, 64, 3)
+
+print("\nChanging batch size:")
+for batch_size in [16, 64, 256]:
+    lenet(0.001, batch_size, 3)
+
+print("\nChanging epochs:")
+for epochs in [1, 3, 5]:
+    lenet(0.001, 64, epochs)

@@ -10,8 +10,8 @@ Download: [cnn_mnist.ipynb](cnn_mnist.ipynb)
 from tensorflow import keras
 
 (x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
-x_train = x_train.reshape(-1, 28, 28, 1).astype("float32") / 255
-x_test = x_test.reshape(-1, 28, 28, 1).astype("float32") / 255
+x_train = x_train.reshape(-1, 28, 28, 1) / 255
+x_test = x_test.reshape(-1, 28, 28, 1) / 255
 
 model = keras.Sequential([
     keras.Input(shape=(28, 28, 1)),
@@ -35,15 +35,6 @@ pred = model.predict(x_test[:10], verbose=0).argmax(axis=1)
 print("Predicted:", pred)
 print("Actual:   ", y_test[:10])
 ```
-
-## How to run (Anaconda, Jupyter Notebook)
-
-1. Open Jupyter Notebook (Anaconda Navigator, Launch) and click New, Python 3
-
-2. Copy the code, paste it into a cell and press Shift+Enter
-
-   - The first run downloads the dataset, so the PC needs internet once.
-   - Training prints one line per epoch; wait until the last lines appear.
 
 ## Output
 ```text
@@ -69,13 +60,13 @@ Model: "sequential"
  Trainable params: 121,930 (476.29 KB)
  Non-trainable params: 0 (0.00 B)
 Epoch 1/3
-844/844 - 5s - 5ms/step - accuracy: 0.9444 - loss: 0.1866 - val_accuracy: 0.9823 - val_loss: 0.0615
+844/844 - 5s - 5ms/step - accuracy: 0.9427 - loss: 0.1897 - val_accuracy: 0.9832 - val_loss: 0.0638
 Epoch 2/3
-844/844 - 4s - 5ms/step - accuracy: 0.9829 - loss: 0.0566 - val_accuracy: 0.9852 - val_loss: 0.0512
+844/844 - 5s - 6ms/step - accuracy: 0.9821 - loss: 0.0581 - val_accuracy: 0.9877 - val_loss: 0.0482
 Epoch 3/3
-844/844 - 4s - 5ms/step - accuracy: 0.9883 - loss: 0.0382 - val_accuracy: 0.9843 - val_loss: 0.0548
+844/844 - 4s - 5ms/step - accuracy: 0.9880 - loss: 0.0401 - val_accuracy: 0.9873 - val_loss: 0.0458
 
-Test accuracy: 0.9865
+Test accuracy: 0.9885
 Predicted: [7 2 1 0 4 1 4 9 5 9]
 Actual:    [7 2 1 0 4 1 4 9 5 9]
 ```
