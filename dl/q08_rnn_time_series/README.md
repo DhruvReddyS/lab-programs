@@ -4,7 +4,8 @@
 
 ## Code
 
-### rnn_time_series.py  (notebook: [rnn_time_series.ipynb](rnn_time_series.ipynb))
+Download: [rnn_time_series.ipynb](rnn_time_series.ipynb)
+
 ```python
 import numpy as np
 import matplotlib.pyplot as plt
@@ -49,17 +50,9 @@ plt.show()
 
 ## How to run (Anaconda, Jupyter Notebook)
 
-1. Open Anaconda Navigator and click Launch under Jupyter Notebook. It opens in the browser. (Or type jupyter notebook in Anaconda Prompt.)
+1. Open Jupyter Notebook (Anaconda Navigator, Launch) and click New, Python 3
 
-2. Click New, then Python 3 (ipykernel) to create a new notebook
-
-3. One time only: in the first cell run this to install TensorFlow (Shift+Enter). When it finishes, click Kernel, then Restart Kernel. Skip this if import tensorflow already works.
-
-```python
-%pip install tensorflow
-```
-
-4. Paste the full code into a new cell and press Shift+Enter to run it. Or download rnn_time_series.ipynb above and open it from the Jupyter file list.
+2. Copy the code, paste it into a cell and press Shift+Enter
 
    - The first run downloads the dataset, so the PC needs internet once.
    - The graph appears right below the cell.

@@ -4,7 +4,8 @@
 
 ## Code
 
-### lstm_imdb.py  (notebook: [lstm_imdb.ipynb](lstm_imdb.ipynb))
+Download: [lstm_imdb.ipynb](lstm_imdb.ipynb)
+
 ```python
 from tensorflow import keras
 
@@ -33,17 +34,9 @@ for p, label in zip(pred, y_test[:10]):
 
 ## How to run (Anaconda, Jupyter Notebook)
 
-1. Open Anaconda Navigator and click Launch under Jupyter Notebook. It opens in the browser. (Or type jupyter notebook in Anaconda Prompt.)
+1. Open Jupyter Notebook (Anaconda Navigator, Launch) and click New, Python 3
 
-2. Click New, then Python 3 (ipykernel) to create a new notebook
-
-3. One time only: in the first cell run this to install TensorFlow (Shift+Enter). When it finishes, click Kernel, then Restart Kernel. Skip this if import tensorflow already works.
-
-```python
-%pip install tensorflow
-```
-
-4. Paste the full code into a new cell and press Shift+Enter to run it. Or download lstm_imdb.ipynb above and open it from the Jupyter file list.
+2. Copy the code, paste it into a cell and press Shift+Enter
 
    - The first run downloads the dataset, so the PC needs internet once.
    - Training prints one line per epoch; wait until the last lines appear.

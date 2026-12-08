@@ -4,7 +4,8 @@
 
 ## Code
 
-### perceptron_not.py  (notebook: [perceptron_not.ipynb](perceptron_not.ipynb))
+Download: [perceptron_not.ipynb](perceptron_not.ipynb)
+
 ```python
 import numpy as np
 
@@ -34,11 +35,9 @@ for xi in X:
 
 ## How to run (Anaconda, Jupyter Notebook)
 
-1. Open Anaconda Navigator and click Launch under Jupyter Notebook. It opens in the browser. (Or type jupyter notebook in Anaconda Prompt.)
+1. Open Jupyter Notebook (Anaconda Navigator, Launch) and click New, Python 3
 
-2. Click New, then Python 3 (ipykernel) to create a new notebook
-
-3. Paste the full code into a new cell and press Shift+Enter to run it. Or download perceptron_not.ipynb above and open it from the Jupyter file list.
+2. Copy the code, paste it into a cell and press Shift+Enter
 
 ## Output
 ```text
