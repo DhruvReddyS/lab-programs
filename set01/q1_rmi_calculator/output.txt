@@ -1,9 +1,0 @@
-===== Terminal 1: java Server =====
-Calculator server ready
-
-===== Terminal 2: java Client =====
-a = 20, b = 5
-Add: 25
-Subtract: 15
-Multiply: 100
-Divide: 4

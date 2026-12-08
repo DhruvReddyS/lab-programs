@@ -1,0 +1,7 @@
+Epoch 1: weight = [-0.1], bias = -0.10, errors = 1
+Epoch 2: weight = [-0.1], bias = 0.00, errors = 1
+Epoch 3: weight = [-0.1], bias = 0.00, errors = 0
+
+NOT gate results:
+NOT 0 = 1
+NOT 1 = 0

@@ -1,2 +1,0 @@
-Cloud computing and distributed systems
-Hadoop runs on the cloud

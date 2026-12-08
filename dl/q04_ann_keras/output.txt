@@ -1,0 +1,27 @@
+Model: "sequential"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ dense (Dense)                   │ (None, 128)            │       100,480 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_1 (Dense)                 │ (None, 64)             │         8,256 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_2 (Dense)                 │ (None, 10)             │           650 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 109,386 (427.29 KB)
+ Trainable params: 109,386 (427.29 KB)
+ Non-trainable params: 0 (0.00 B)
+Epoch 1/5
+1688/1688 - 2s - 1ms/step - accuracy: 0.9240 - loss: 0.2545 - val_accuracy: 0.9677 - val_loss: 0.1125
+Epoch 2/5
+1688/1688 - 2s - 915us/step - accuracy: 0.9670 - loss: 0.1081 - val_accuracy: 0.9723 - val_loss: 0.0920
+Epoch 3/5
+1688/1688 - 2s - 1ms/step - accuracy: 0.9772 - loss: 0.0747 - val_accuracy: 0.9730 - val_loss: 0.0912
+Epoch 4/5
+1688/1688 - 2s - 947us/step - accuracy: 0.9836 - loss: 0.0535 - val_accuracy: 0.9715 - val_loss: 0.0995
+Epoch 5/5
+1688/1688 - 2s - 955us/step - accuracy: 0.9869 - loss: 0.0416 - val_accuracy: 0.9740 - val_loss: 0.0958
+
+Test accuracy: 0.9718
+Predicted: [7 2 1 0 4 1 4 9 5 9]
+Actual:    [7 2 1 0 4 1 4 9 5 9]

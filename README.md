@@ -1,54 +1,27 @@
-# DSCC Lab External: Distributed Systems & Cloud Computing
+# Deep Learning Lab External
 
-Short, simple code + step-by-step Ubuntu instructions + real outputs for all 10 sets.
+All 12 questions: short, simple Python code, how to run it in Anaconda Jupyter Notebook, and real outputs.
 
 **Website:** https://dhruvreddys.github.io/lab-programs/
 
-## One-time setup on Ubuntu
-```bash
-sudo apt update
-sudo apt install -y default-jdk nodejs npm
-```
+## Run in Jupyter
+1. One-time, in Anaconda Prompt: `pip install tensorflow`
+2. Start Jupyter: `jupyter notebook`
+3. New, Python 3, paste the code into a cell, press **Shift+Enter**. Or open the question's `.ipynb` file.
 
-## Get all the files
-```bash
-git clone https://github.com/DhruvReddyS/lab-programs.git
-cd lab-programs
-```
+## Questions
 
-## How every Java program runs
-Go into the program folder, compile, start the server in one terminal and the client in a second terminal (new tab: Ctrl+Shift+T). Stop a server with **Ctrl+C**.
-```bash
-cd setXX/qY_name
-javac *.java
-java Server
-java Client
-```
-
-## Sets
-
-| Set | Question 1 | Question 2 |
+| No. | Question | Notebook |
 |---|---|---|
-| Set 1 | [RMI Calculator (add, subtract, multiply, divide)](set01/q1_rmi_calculator/) | [Cassandra: Student table (insert, select, update, delete)](set01/q2_cassandra_student/) |
-| Set 2 | [Multi-client chat server (broadcast)](set02/q1_multiclient_chat/) | [MapReduce word count over many text files](set02/q2_mapreduce_wordcount/) |
-| Set 3 | [FTP server and client: upload a file](set03/q1_ftp_upload/) | [Cloud MySQL: Employee table (insert 5 rows, SELECT)](set03/q2_cloud_mysql_employee/) |
-| Set 4 | [Two Phase Commit: all participants vote COMMIT](set04/q1_two_phase_commit/) | [Deploy an HTML page served by Node.js on the cloud](set04/q2_nodejs_cloud_deploy/) |
-| Set 5 | [DNS server and client (UDP)](set05/q1_dns_server/) | [Google Bigtable: table with column families, insert and read](set05/q2_bigtable/) |
-| Set 6 | [Create a virtual machine and show OS, CPU and memory](set06/q1_virtual_machine/) | [MapReduce: count only words starting with a given letter](set06/q2_mapreduce_letter_count/) |
-| Set 7 | [RMI String service (reverse, palindrome, uppercase)](set07/q1_rmi_string_service/) | [Cloud MySQL: Product table (insert, update, delete)](set07/q2_cloud_mysql_product/) |
-| Set 8 | [One-to-one chat (server + two clients)](set08/q1_one_to_one_chat/) | [Cassandra: Library table, retrieve books by author](set08/q2_cassandra_library/) |
-| Set 9 | [FTP client and server: download a file (with file-not-found)](set09/q1_ftp_download/) | [Google Bigtable: student records, update a cell, delete a row](set09/q2_bigtable_students/) |
-| Set 10 | [Two Phase Commit: one participant votes ABORT](set10/q1_two_phase_commit_abort/) | [Node.js app with two routes (/ and /about) deployed on the cloud](set10/q2_nodejs_two_routes/) |
-
-## Ports used
-| Program | Port |
-|---|---|
-| RMI (Sets 1, 7) | 1099 |
-| Multi-client chat (Set 2) | 5050 |
-| One-to-one chat (Set 8) | 6000 |
-| FTP (Sets 3, 9) | 2121 |
-| 2PC participants (Sets 4, 10) | 7001, 7002, 7003 |
-| DNS (Set 5) | 9876 (UDP) |
-| Node.js (Sets 4, 10) | 3000 |
-
-**Address already in use?** An old server is still running: press Ctrl+C in that terminal (or run `pkill java`).
+| 1 | [Perceptron Learning for OR Gate Logic](dl/q01_perceptron_or/) | [perceptron_or.ipynb](dl/q01_perceptron_or/perceptron_or.ipynb) |
+| 2 | [Perceptron Learning for AND Gate Logic](dl/q02_perceptron_and/) | [perceptron_and.ipynb](dl/q02_perceptron_and/perceptron_and.ipynb) |
+| 3 | [Perceptron Learning for NOT Gate Logic](dl/q03_perceptron_not/) | [perceptron_not.ipynb](dl/q03_perceptron_not/perceptron_not.ipynb) |
+| 4 | [Implement ANN (Artificial Neural Network) using Keras](dl/q04_ann_keras/) | [ann.ipynb](dl/q04_ann_keras/ann.ipynb) |
+| 5 | [Implement Image classification Using CNN (MNIST dataset)](dl/q05_cnn_mnist/) | [cnn_mnist.ipynb](dl/q05_cnn_mnist/cnn_mnist.ipynb) |
+| 6 | [Implement Object recognition for (cat vs dog dataset)](dl/q06_cat_vs_dog/) | [cat_vs_dog.ipynb](dl/q06_cat_vs_dog/cat_vs_dog.ipynb) |
+| 7 | [Experiment with different values for hyperparameters like learning rate, batch size and number of epochs (LeNet)](dl/q07_lenet_hyperparameters/) | [lenet.ipynb](dl/q07_lenet_hyperparameters/lenet.ipynb) |
+| 8 | [Time Series Data Prediction using RNN (Recurrent Neural Network)](dl/q08_rnn_time_series/) | [rnn_time_series.ipynb](dl/q08_rnn_time_series/rnn_time_series.ipynb) |
+| 9 | [Text Classification using RNN - IMDB Dataset](dl/q09_rnn_imdb/) | [rnn_imdb.ipynb](dl/q09_rnn_imdb/rnn_imdb.ipynb) |
+| 10 | [Text Classification using LSTM - IMDB Dataset](dl/q10_lstm_imdb/) | [lstm_imdb.ipynb](dl/q10_lstm_imdb/lstm_imdb.ipynb) |
+| 11 | [Autoencoder Algorithm for encoding the real world data](dl/q11_autoencoder/) | [autoencoder.ipynb](dl/q11_autoencoder/autoencoder.ipynb) |
+| 12 | [Program on Activation Function (ReLU, Tanh, Softmax, Sigmoid)](dl/q12_activation_functions/) | [activation.ipynb](dl/q12_activation_functions/activation.ipynb) |
