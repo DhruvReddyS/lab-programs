@@ -9,7 +9,7 @@ lr = 1
 for epoch in range(10):
     errors = 0
     for i in range(len(X)):
-        out = 1 if np.dot(X[i], w) + b >= 0 else 0  # np.dot(X[i], w) = X[i]*w (only one input)
+        out = 1 if np.dot(X[i], w) + b >= 0 else 0
         error = y[i] - out
         w = w + lr * error * X[i]
         b = b + lr * error
