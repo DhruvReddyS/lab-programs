@@ -27,9 +27,9 @@ autoencoder.fit(x_train, x_train, epochs=5, batch_size=256, validation_split=0.1
 
 codes = encoder.predict(x_test[:5], verbose=0)
 images = autoencoder.predict(x_test[:5], verbose=0)
-print("\nOriginal size :", x_test.shape[1], "values per image")
-print("Encoded size  :", codes.shape[1], "values per image")
-print("Encoded first image:", codes[0].round(2))
+print("Original size:", x_test.shape[1])
+print("Encoded size:", codes.shape[1])
+print("Encoded first image:", codes[0])
 
 for i in range(5):
     plt.subplot(2, 5, i + 1)
@@ -58,21 +58,23 @@ Model: "functional"
  Trainable params: 50,992 (199.19 KB)
  Non-trainable params: 0 (0.00 B)
 Epoch 1/5
-211/211 - 1s - 3ms/step - loss: 0.2849 - val_loss: 0.1952
+211/211 - 1s - 3ms/step - loss: 0.2874 - val_loss: 0.1982
 Epoch 2/5
-211/211 - 0s - 2ms/step - loss: 0.1755 - val_loss: 0.1582
+211/211 - 1s - 3ms/step - loss: 0.1782 - val_loss: 0.1612
 Epoch 3/5
-211/211 - 0s - 2ms/step - loss: 0.1483 - val_loss: 0.1383
+211/211 - 1s - 3ms/step - loss: 0.1499 - val_loss: 0.1396
 Epoch 4/5
-211/211 - 0s - 2ms/step - loss: 0.1323 - val_loss: 0.1257
+211/211 - 1s - 3ms/step - loss: 0.1336 - val_loss: 0.1270
 Epoch 5/5
-211/211 - 1s - 3ms/step - loss: 0.1217 - val_loss: 0.1172
-
-Original size : 784 values per image
-Encoded size  : 32 values per image
-Encoded first image: [ 0.87  5.12  3.45  0.    5.7   4.22  3.62  5.74  0.83  5.52  2.63  8.48
-  1.05  5.63  5.83  5.55  3.1   2.3   4.65  0.82  5.77  3.41  1.16  0.
-  2.22  8.72  0.    3.92  6.73 16.44  5.81  3.81]
+211/211 - 1s - 3ms/step - loss: 0.1227 - val_loss: 0.1178
+Original size: 784
+Encoded size: 32
+Encoded first image: [ 1.0748475   7.0591464   6.62459    10.315553    1.5391895   3.4617858
+  1.8155617   3.0285685   2.626862    5.4164476   8.659576    5.9344063
+  4.3892093   0.          0.40816382  8.324782    3.6162798   0.
+ 10.638602    2.1179712   0.          2.333359    7.274459    3.457661
+  3.733046    1.0364305   0.02601086  5.096248    7.6437974  10.026939
+  4.465686    3.6339374 ]
 ```
 
 ![Output graph](output.png)

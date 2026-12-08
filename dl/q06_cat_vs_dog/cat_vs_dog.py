@@ -9,7 +9,7 @@ train = (y_train == cat) | (y_train == dog)
 test = (y_test == cat) | (y_test == dog)
 x_train, y_train = x_train[train] / 255, (y_train[train] == dog).astype(int)
 x_test, y_test = x_test[test] / 255, (y_test[test] == dog).astype(int)
-print("Training images:", len(x_train), "| Test images:", len(x_test))
+print("Training images:", len(x_train), "Test images:", len(x_test))
 
 model = keras.Sequential([
     keras.Input(shape=(32, 32, 3)),
@@ -27,7 +27,7 @@ model.summary()
 model.fit(x_train, y_train, epochs=10, batch_size=64, validation_split=0.1, verbose=2)
 
 loss, acc = model.evaluate(x_test, y_test, verbose=0)
-print(f"\nTest accuracy: {acc:.4f}")
+print("Test accuracy:", acc)
 
 names = np.array(["cat", "dog"])
 pred = (model.predict(x_test[:10], verbose=0).flatten() > 0.5).astype(int)

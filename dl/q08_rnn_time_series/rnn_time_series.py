@@ -23,10 +23,9 @@ model.summary()
 model.fit(x_train, y_train, epochs=10, batch_size=32, verbose=2)
 
 pred = model.predict(x_test, verbose=0).flatten()
-print(f"\nTest MSE: {np.mean((pred - y_test) ** 2):.6f}")
-print("Actual    Predicted")
-for a, p in zip(y_test[:10], pred[:10]):
-    print(f"{a:8.4f}  {p:8.4f}")
+print("Test MSE:", np.mean((pred - y_test) ** 2))
+print("Actual:   ", y_test[:5])
+print("Predicted:", pred[:5])
 
 plt.plot(y_test, label="Actual")
 plt.plot(pred, label="Predicted", linestyle="--")

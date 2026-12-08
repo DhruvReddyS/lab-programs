@@ -18,9 +18,9 @@ autoencoder.fit(x_train, x_train, epochs=5, batch_size=256, validation_split=0.1
 
 codes = encoder.predict(x_test[:5], verbose=0)
 images = autoencoder.predict(x_test[:5], verbose=0)
-print("\nOriginal size :", x_test.shape[1], "values per image")
-print("Encoded size  :", codes.shape[1], "values per image")
-print("Encoded first image:", codes[0].round(2))
+print("Original size:", x_test.shape[1])
+print("Encoded size:", codes.shape[1])
+print("Encoded first image:", codes[0])
 
 for i in range(5):
     plt.subplot(2, 5, i + 1)

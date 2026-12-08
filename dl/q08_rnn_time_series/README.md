@@ -32,10 +32,9 @@ model.summary()
 model.fit(x_train, y_train, epochs=10, batch_size=32, verbose=2)
 
 pred = model.predict(x_test, verbose=0).flatten()
-print(f"\nTest MSE: {np.mean((pred - y_test) ** 2):.6f}")
-print("Actual    Predicted")
-for a, p in zip(y_test[:10], pred[:10]):
-    print(f"{a:8.4f}  {p:8.4f}")
+print("Test MSE:", np.mean((pred - y_test) ** 2))
+print("Actual:   ", y_test[:5])
+print("Predicted:", pred[:5])
 
 plt.plot(y_test, label="Actual")
 plt.plot(pred, label="Predicted", linestyle="--")
@@ -58,38 +57,28 @@ Model: "sequential"
  Trainable params: 1,121 (4.38 KB)
  Non-trainable params: 0 (0.00 B)
 Epoch 1/10
-25/25 - 0s - 13ms/step - loss: 0.0227
+25/25 - 0s - 14ms/step - loss: 0.0784
 Epoch 2/10
-25/25 - 0s - 1ms/step - loss: 0.0046
+25/25 - 0s - 1ms/step - loss: 0.0087
 Epoch 3/10
-25/25 - 0s - 1ms/step - loss: 0.0022
+25/25 - 0s - 1ms/step - loss: 0.0040
 Epoch 4/10
-25/25 - 0s - 995us/step - loss: 0.0016
+25/25 - 0s - 1ms/step - loss: 0.0024
 Epoch 5/10
-25/25 - 0s - 881us/step - loss: 0.0011
+25/25 - 0s - 910us/step - loss: 0.0015
 Epoch 6/10
-25/25 - 0s - 875us/step - loss: 8.6176e-04
+25/25 - 0s - 911us/step - loss: 8.5824e-04
 Epoch 7/10
-25/25 - 0s - 868us/step - loss: 6.5822e-04
+25/25 - 0s - 844us/step - loss: 4.7559e-04
 Epoch 8/10
-25/25 - 0s - 844us/step - loss: 4.7619e-04
+25/25 - 0s - 867us/step - loss: 2.7579e-04
 Epoch 9/10
-25/25 - 0s - 847us/step - loss: 3.1837e-04
+25/25 - 0s - 931us/step - loss: 1.7874e-04
 Epoch 10/10
-25/25 - 0s - 820us/step - loss: 2.1302e-04
-
-Test MSE: 0.000169
-Actual    Predicted
- -0.9960   -0.9715
- -0.9821   -0.9590
- -0.9584   -0.9387
- -0.9251   -0.9105
- -0.8826   -0.8742
- -0.8313   -0.8297
- -0.7716   -0.7768
- -0.7043   -0.7154
- -0.6299   -0.6459
- -0.5492   -0.5683
+25/25 - 0s - 965us/step - loss: 1.3325e-04
+Test MSE: 0.00011766269937201885
+Actual:    [-0.99600761 -0.98211976 -0.95841889 -0.92514181 -0.88262103]
+Predicted: [-0.97609526 -0.96559936 -0.9473743  -0.9208416  -0.8854188 ]
 ```
 
 ![Output graph](output.png)

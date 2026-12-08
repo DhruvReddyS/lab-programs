@@ -25,7 +25,7 @@ model.summary()
 model.fit(x_train, y_train, epochs=5, batch_size=32, validation_split=0.1, verbose=2)
 
 loss, acc = model.evaluate(x_test, y_test, verbose=0)
-print(f"\nTest accuracy: {acc:.4f}")
+print("Test accuracy:", acc)
 
 pred = model.predict(x_test[:10], verbose=0).argmax(axis=1)
 print("Predicted:", pred)
@@ -48,17 +48,16 @@ Model: "sequential"
  Trainable params: 109,386 (427.29 KB)
  Non-trainable params: 0 (0.00 B)
 Epoch 1/5
-1688/1688 - 2s - 1ms/step - accuracy: 0.9265 - loss: 0.2509 - val_accuracy: 0.9640 - val_loss: 0.1203
+1688/1688 - 2s - 1ms/step - accuracy: 0.9229 - loss: 0.2608 - val_accuracy: 0.9695 - val_loss: 0.1100
 Epoch 2/5
-1688/1688 - 2s - 1ms/step - accuracy: 0.9685 - loss: 0.1066 - val_accuracy: 0.9737 - val_loss: 0.0935
+1688/1688 - 2s - 977us/step - accuracy: 0.9664 - loss: 0.1104 - val_accuracy: 0.9725 - val_loss: 0.0920
 Epoch 3/5
-1688/1688 - 2s - 968us/step - accuracy: 0.9784 - loss: 0.0734 - val_accuracy: 0.9763 - val_loss: 0.0843
+1688/1688 - 2s - 1ms/step - accuracy: 0.9772 - loss: 0.0750 - val_accuracy: 0.9738 - val_loss: 0.0891
 Epoch 4/5
-1688/1688 - 2s - 957us/step - accuracy: 0.9839 - loss: 0.0525 - val_accuracy: 0.9737 - val_loss: 0.0964
+1688/1688 - 2s - 927us/step - accuracy: 0.9845 - loss: 0.0525 - val_accuracy: 0.9740 - val_loss: 0.0892
 Epoch 5/5
-1688/1688 - 2s - 949us/step - accuracy: 0.9867 - loss: 0.0405 - val_accuracy: 0.9723 - val_loss: 0.1112
-
-Test accuracy: 0.9694
+1688/1688 - 2s - 1ms/step - accuracy: 0.9872 - loss: 0.0416 - val_accuracy: 0.9762 - val_loss: 0.0851
+Test accuracy: 0.9740999937057495
 Predicted: [7 2 1 0 4 1 4 9 5 9]
 Actual:    [7 2 1 0 4 1 4 9 5 9]
 ```

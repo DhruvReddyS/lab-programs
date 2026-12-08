@@ -25,16 +25,16 @@ model.summary()
 model.fit(x_train, y_train, epochs=3, batch_size=64, validation_split=0.2, verbose=2)
 
 loss, acc = model.evaluate(x_test, y_test, verbose=0)
-print(f"\nTest accuracy: {acc:.4f}")
+print("Test accuracy:", acc)
 
 pred = model.predict(x_test[:10], verbose=0)
-for p, label in zip(pred, y_test[:10]):
-    print("Predicted:", "positive" if p[0] > 0.5 else "negative", "| Actual:", "positive" if label == 1 else "negative")
+print("Predicted:", (pred.flatten() > 0.5).astype(int))
+print("Actual:   ", y_test[:10])
+print("1 = positive review, 0 = negative review")
 ```
 
 ## Output
 ```text
-
 Model: "sequential"
 ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
 ┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
@@ -49,23 +49,15 @@ Model: "sequential"
  Trainable params: 322,113 (1.23 MB)
  Non-trainable params: 0 (0.00 B)
 Epoch 1/3
-313/313 - 4s - 12ms/step - accuracy: 0.6254 - loss: 0.6279 - val_accuracy: 0.7528 - val_loss: 0.5012
+313/313 - 4s - 11ms/step - accuracy: 0.6027 - loss: 0.6529 - val_accuracy: 0.6500 - val_loss: 0.6205
 Epoch 2/3
-313/313 - 3s - 11ms/step - accuracy: 0.8193 - loss: 0.4095 - val_accuracy: 0.7710 - val_loss: 0.4829
+313/313 - 4s - 13ms/step - accuracy: 0.8098 - loss: 0.4231 - val_accuracy: 0.7826 - val_loss: 0.4666
 Epoch 3/3
-313/313 - 3s - 11ms/step - accuracy: 0.8996 - loss: 0.2557 - val_accuracy: 0.8132 - val_loss: 0.4861
-
-Test accuracy: 0.8171
-Predicted: negative | Actual: negative
-Predicted: positive | Actual: positive
-Predicted: positive | Actual: positive
-Predicted: positive | Actual: negative
-Predicted: positive | Actual: positive
-Predicted: positive | Actual: positive
-Predicted: negative | Actual: positive
-Predicted: negative | Actual: negative
-Predicted: positive | Actual: negative
-Predicted: positive | Actual: positive
+313/313 - 4s - 12ms/step - accuracy: 0.9225 - loss: 0.2097 - val_accuracy: 0.7804 - val_loss: 0.5124
+Test accuracy: 0.7735999822616577
+Predicted: [1 1 0 0 1 0 1 0 1 1]
+Actual:    [0 1 1 0 1 1 1 0 0 1]
+1 = positive review, 0 = negative review
 ```
 
 ## Troubleshooting

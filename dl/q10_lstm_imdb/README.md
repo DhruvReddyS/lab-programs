@@ -25,11 +25,12 @@ model.summary()
 model.fit(x_train, y_train, epochs=3, batch_size=64, validation_split=0.2, verbose=2)
 
 loss, acc = model.evaluate(x_test, y_test, verbose=0)
-print(f"\nTest accuracy: {acc:.4f}")
+print("Test accuracy:", acc)
 
 pred = model.predict(x_test[:10], verbose=0)
-for p, label in zip(pred, y_test[:10]):
-    print("Predicted:", "positive" if p[0] > 0.5 else "negative", "| Actual:", "positive" if label == 1 else "negative")
+print("Predicted:", (pred.flatten() > 0.5).astype(int))
+print("Actual:   ", y_test[:10])
+print("1 = positive review, 0 = negative review")
 ```
 
 ## Output
@@ -48,23 +49,15 @@ Model: "sequential"
  Trainable params: 328,353 (1.25 MB)
  Non-trainable params: 0 (0.00 B)
 Epoch 1/3
-313/313 - 7s - 24ms/step - accuracy: 0.7682 - loss: 0.4666 - val_accuracy: 0.8530 - val_loss: 0.3580
+313/313 - 7s - 23ms/step - accuracy: 0.7812 - loss: 0.4505 - val_accuracy: 0.8518 - val_loss: 0.3519
 Epoch 2/3
-313/313 - 7s - 22ms/step - accuracy: 0.8957 - loss: 0.2634 - val_accuracy: 0.8472 - val_loss: 0.3603
+313/313 - 7s - 23ms/step - accuracy: 0.8994 - loss: 0.2588 - val_accuracy: 0.8676 - val_loss: 0.3402
 Epoch 3/3
-313/313 - 7s - 23ms/step - accuracy: 0.9215 - loss: 0.2113 - val_accuracy: 0.8692 - val_loss: 0.3311
-
-Test accuracy: 0.8631
-Predicted: negative | Actual: negative
-Predicted: positive | Actual: positive
-Predicted: positive | Actual: positive
-Predicted: negative | Actual: negative
-Predicted: positive | Actual: positive
-Predicted: positive | Actual: positive
-Predicted: positive | Actual: positive
-Predicted: negative | Actual: negative
-Predicted: positive | Actual: negative
-Predicted: positive | Actual: positive
+313/313 - 7s - 21ms/step - accuracy: 0.9129 - loss: 0.2240 - val_accuracy: 0.8676 - val_loss: 0.3223
+Test accuracy: 0.8623999953269958
+Predicted: [0 1 1 0 1 0 1 0 1 1]
+Actual:    [0 1 1 0 1 1 1 0 0 1]
+1 = positive review, 0 = negative review
 ```
 
 ## Troubleshooting

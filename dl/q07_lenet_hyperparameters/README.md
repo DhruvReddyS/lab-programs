@@ -31,19 +31,18 @@ def lenet(lr, batch_size, epochs):
                   loss="sparse_categorical_crossentropy", metrics=["accuracy"])
     model.fit(x_train, y_train, epochs=epochs, batch_size=batch_size, verbose=0)
     loss, acc = model.evaluate(x_test, y_test, verbose=0)
-    print(f"Learning rate={lr:<6} Batch size={batch_size:<4} Epochs={epochs}  ->  Accuracy={acc:.4f}")
-    return acc
+    print("Learning rate:", lr, "Batch size:", batch_size, "Epochs:", epochs, "Accuracy:", acc)
 
 
 print("Changing learning rate:")
 for lr in [0.1, 0.01, 0.001]:
     lenet(lr, 64, 3)
 
-print("\nChanging batch size:")
+print("Changing batch size:")
 for batch_size in [16, 64, 256]:
     lenet(0.001, batch_size, 3)
 
-print("\nChanging epochs:")
+print("Changing epochs:")
 for epochs in [1, 3, 5]:
     lenet(0.001, 64, epochs)
 ```
@@ -51,19 +50,17 @@ for epochs in [1, 3, 5]:
 ## Output
 ```text
 Changing learning rate:
-Learning rate=0.1    Batch size=64   Epochs=3  ->  Accuracy=0.1028
-Learning rate=0.01   Batch size=64   Epochs=3  ->  Accuracy=0.9431
-Learning rate=0.001  Batch size=64   Epochs=3  ->  Accuracy=0.9421
-
+Learning rate: 0.1 Batch size: 64 Epochs: 3 Accuracy: 0.10279999673366547
+Learning rate: 0.01 Batch size: 64 Epochs: 3 Accuracy: 0.9466999769210815
+Learning rate: 0.001 Batch size: 64 Epochs: 3 Accuracy: 0.9420999884605408
 Changing batch size:
-Learning rate=0.001  Batch size=16   Epochs=3  ->  Accuracy=0.9488
-Learning rate=0.001  Batch size=64   Epochs=3  ->  Accuracy=0.9425
-Learning rate=0.001  Batch size=256  Epochs=3  ->  Accuracy=0.9148
-
+Learning rate: 0.001 Batch size: 16 Epochs: 3 Accuracy: 0.9455000162124634
+Learning rate: 0.001 Batch size: 64 Epochs: 3 Accuracy: 0.9434999823570251
+Learning rate: 0.001 Batch size: 256 Epochs: 3 Accuracy: 0.9083999991416931
 Changing epochs:
-Learning rate=0.001  Batch size=64   Epochs=1  ->  Accuracy=0.9073
-Learning rate=0.001  Batch size=64   Epochs=3  ->  Accuracy=0.9426
-Learning rate=0.001  Batch size=64   Epochs=5  ->  Accuracy=0.9488
+Learning rate: 0.001 Batch size: 64 Epochs: 1 Accuracy: 0.9063000082969666
+Learning rate: 0.001 Batch size: 64 Epochs: 3 Accuracy: 0.9398999810218811
+Learning rate: 0.001 Batch size: 64 Epochs: 5 Accuracy: 0.9502999782562256
 ```
 
 ## Troubleshooting

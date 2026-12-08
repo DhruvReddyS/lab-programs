@@ -16,8 +16,9 @@ model.summary()
 model.fit(x_train, y_train, epochs=3, batch_size=64, validation_split=0.2, verbose=2)
 
 loss, acc = model.evaluate(x_test, y_test, verbose=0)
-print(f"\nTest accuracy: {acc:.4f}")
+print("Test accuracy:", acc)
 
 pred = model.predict(x_test[:10], verbose=0)
-for p, label in zip(pred, y_test[:10]):
-    print("Predicted:", "positive" if p[0] > 0.5 else "negative", "| Actual:", "positive" if label == 1 else "negative")
+print("Predicted:", (pred.flatten() > 0.5).astype(int))
+print("Actual:   ", y_test[:10])
+print("1 = positive review, 0 = negative review")

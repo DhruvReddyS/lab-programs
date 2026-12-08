@@ -16,7 +16,7 @@ model.summary()
 model.fit(x_train, y_train, epochs=5, batch_size=32, validation_split=0.1, verbose=2)
 
 loss, acc = model.evaluate(x_test, y_test, verbose=0)
-print(f"\nTest accuracy: {acc:.4f}")
+print("Test accuracy:", acc)
 
 pred = model.predict(x_test[:10], verbose=0).argmax(axis=1)
 print("Predicted:", pred)

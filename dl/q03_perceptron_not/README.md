@@ -9,37 +9,39 @@ Download: [perceptron_not.ipynb](perceptron_not.ipynb)
 ```python
 import numpy as np
 
-X = np.array([[0], [1]])
+X = np.array([0, 1])
 y = np.array([1, 0])
-w = np.zeros(1)
-b = 0.0
+w = 0
+b = 0
 lr = 0.1
 
-for epoch in range(1, 21):
-    errors = 0
-    for xi, target in zip(X, y):
-        output = 1 if np.dot(xi, w) + b >= 0 else 0
-        error = target - output
-        w += lr * error * xi
-        b += lr * error
-        errors += abs(error)
-    print(f"Epoch {epoch}: weight = {w.round(2)}, bias = {b:.2f}, errors = {errors}")
-    if errors == 0:
-        break
+for epoch in range(10):
+    for i in range(len(X)):
+        out = 1 if X[i] * w + b >= 0 else 0
+        error = y[i] - out
+        w = w + lr * error * X[i]
+        b = b + lr * error
+    print("Epoch", epoch + 1, "weight:", w, "bias:", b)
 
-print("\nNOT gate results:")
-for xi in X:
-    output = 1 if np.dot(xi, w) + b >= 0 else 0
-    print(f"NOT {xi[0]} = {output}")
+print("NOT gate:")
+for x in X:
+    out = 1 if x * w + b >= 0 else 0
+    print("NOT", x, "=", out)
 ```
 
 ## Output
 ```text
-Epoch 1: weight = [-0.1], bias = -0.10, errors = 1
-Epoch 2: weight = [-0.1], bias = 0.00, errors = 1
-Epoch 3: weight = [-0.1], bias = 0.00, errors = 0
-
-NOT gate results:
+Epoch 1 weight: -0.1 bias: -0.1
+Epoch 2 weight: -0.1 bias: 0.0
+Epoch 3 weight: -0.1 bias: 0.0
+Epoch 4 weight: -0.1 bias: 0.0
+Epoch 5 weight: -0.1 bias: 0.0
+Epoch 6 weight: -0.1 bias: 0.0
+Epoch 7 weight: -0.1 bias: 0.0
+Epoch 8 weight: -0.1 bias: 0.0
+Epoch 9 weight: -0.1 bias: 0.0
+Epoch 10 weight: -0.1 bias: 0.0
+NOT gate:
 NOT 0 = 1
 NOT 1 = 0
 ```
