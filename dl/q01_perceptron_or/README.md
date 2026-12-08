@@ -34,21 +34,11 @@ for xi in X:
 
 ## How to run (Anaconda, Jupyter Notebook)
 
-1. One-time setup: open Anaconda Prompt (on Ubuntu, a terminal where conda is active) and install TensorFlow. NumPy and Matplotlib come with Anaconda. Skip this if import tensorflow already works.
+1. Open Anaconda Navigator and click Launch under Jupyter Notebook. It opens in the browser. (Or type jupyter notebook in Anaconda Prompt.)
 
-```bash
-pip install tensorflow
-```
+2. Click New, then Python 3 (ipykernel) to create a new notebook
 
-2. Start Jupyter Notebook; it opens in the browser
-
-```bash
-jupyter notebook
-```
-
-3. Click New, then Python 3 (ipykernel). Paste the full code into the first cell. Or open perceptron_or.ipynb from this repo directly.
-
-4. Run the cell with Shift+Enter
+3. Paste the full code into a new cell and press Shift+Enter to run it. Or download perceptron_or.ipynb above and open it from the Jupyter file list.
 
 ## Output
 ```text
@@ -65,4 +55,4 @@ OR gate results:
 ```
 
 ## Troubleshooting
-- **ModuleNotFoundError: No module named 'numpy'**: Run pip install numpy matplotlib in Anaconda Prompt, then restart the kernel.
+- **ModuleNotFoundError: No module named 'numpy'**: Run %pip install numpy matplotlib in a cell, then Kernel, Restart Kernel.

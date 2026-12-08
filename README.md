@@ -5,9 +5,12 @@ All 12 questions: short, simple Python code, how to run it in Anaconda Jupyter N
 **Website:** https://dhruvreddys.github.io/lab-programs/
 
 ## Run in Jupyter
-1. One-time, in Anaconda Prompt: `pip install tensorflow`
-2. Start Jupyter: `jupyter notebook`
-3. New, Python 3, paste the code into a cell, press **Shift+Enter**. Or open the question's `.ipynb` file.
+1. Open Anaconda Navigator and launch **Jupyter Notebook**.
+2. New, Python 3 (ipykernel).
+3. One time only, run `%pip install tensorflow` in a cell, then Kernel, Restart Kernel.
+4. Paste the code into a cell and press **Shift+Enter**. Or open the question's `.ipynb` file.
+
+**All 12 in one notebook:** [dl/all_questions.ipynb](dl/all_questions.ipynb)
 
 ## Questions
 

@@ -49,21 +49,17 @@ plt.show()
 
 ## How to run (Anaconda, Jupyter Notebook)
 
-1. One-time setup: open Anaconda Prompt (on Ubuntu, a terminal where conda is active) and install TensorFlow. NumPy and Matplotlib come with Anaconda. Skip this if import tensorflow already works.
+1. Open Anaconda Navigator and click Launch under Jupyter Notebook. It opens in the browser. (Or type jupyter notebook in Anaconda Prompt.)
 
-```bash
-pip install tensorflow
+2. Click New, then Python 3 (ipykernel) to create a new notebook
+
+3. One time only: in the first cell run this to install TensorFlow (Shift+Enter). When it finishes, click Kernel, then Restart Kernel. Skip this if import tensorflow already works.
+
+```python
+%pip install tensorflow
 ```
 
-2. Start Jupyter Notebook; it opens in the browser
-
-```bash
-jupyter notebook
-```
-
-3. Click New, then Python 3 (ipykernel). Paste the full code into the first cell. Or open rnn_time_series.ipynb from this repo directly.
-
-4. Run the cell with Shift+Enter
+4. Paste the full code into a new cell and press Shift+Enter to run it. Or download rnn_time_series.ipynb above and open it from the Jupyter file list.
 
    - The first run downloads the dataset, so the PC needs internet once.
    - The graph appears right below the cell.
@@ -120,7 +116,7 @@ Actual    Predicted
 ![Output graph](output.png)
 
 ## Troubleshooting
-- **ModuleNotFoundError: No module named 'tensorflow'**: Run pip install tensorflow in Anaconda Prompt, then in Jupyter click Kernel, Restart and run the cell again. Or run %pip install tensorflow in a cell.
+- **ModuleNotFoundError: No module named 'tensorflow'**: Run %pip install tensorflow in a cell, then Kernel, Restart Kernel, and run the code cell again.
 - **Exception: URL fetch failure / dataset download error**: The first run downloads the dataset and needs internet. Check the connection and run again.
 - **Kernel died / kernel restarting**: The PC ran out of memory. Close other notebooks (Kernel, Shut Down) and run again.
 - **Training is very slow**: Reduce epochs in model.fit (for example epochs=1) to finish faster; accuracy will be a little lower.
