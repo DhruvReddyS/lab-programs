@@ -14,7 +14,7 @@ model = keras.Sequential([
 model.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accuracy"])
 model.summary()
 
-history = model.fit(x_train, y_train, epochs=3, batch_size=64)
+h = model.fit(x_train, y_train, epochs=3, batch_size=64)
 
 loss, acc = model.evaluate(x_test, y_test)
 print("Test loss:", loss)
@@ -25,8 +25,8 @@ print("Predicted:", (pred.flatten() > 0.5).astype(int))
 print("Actual:   ", y_test[:10])
 print("1 = positive review, 0 = negative review")
 
-plt.plot(history.history["accuracy"], label="Accuracy")
-plt.plot(history.history["loss"], label="Loss")
+plt.plot(h.history["accuracy"], label="Accuracy")
+plt.plot(h.history["loss"], label="Loss")
 plt.xlabel("Epoch")
 plt.legend()
 plt.show()

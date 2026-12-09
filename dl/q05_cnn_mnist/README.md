@@ -27,7 +27,7 @@ model = keras.Sequential([
 model.compile(optimizer="adam", loss="sparse_categorical_crossentropy", metrics=["accuracy"])
 model.summary()
 
-history = model.fit(x_train, y_train, epochs=3, batch_size=64)
+h = model.fit(x_train, y_train, epochs=3, batch_size=64)
 
 loss, acc = model.evaluate(x_test, y_test)
 print("Test loss:", loss)
@@ -37,8 +37,8 @@ pred = model.predict(x_test[:10]).argmax(axis=1)
 print("Predicted:", pred)
 print("Actual:   ", y_test[:10])
 
-plt.plot(history.history["accuracy"], label="Accuracy")
-plt.plot(history.history["loss"], label="Loss")
+plt.plot(h.history["accuracy"], label="Accuracy")
+plt.plot(h.history["loss"], label="Loss")
 plt.xlabel("Epoch")
 plt.legend()
 plt.show()
