@@ -23,26 +23,20 @@ model = keras.Sequential([
 model.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accuracy"])
 model.summary()
 
-history = model.fit(x_train, y_train, epochs=3, batch_size=64, validation_split=0.2, verbose=2)
+history = model.fit(x_train, y_train, epochs=3, batch_size=64)
 
-loss, acc = model.evaluate(x_test, y_test, verbose=0)
+loss, acc = model.evaluate(x_test, y_test)
 print("Test loss:", loss)
 print("Test accuracy:", acc)
 
-pred = model.predict(x_test[:10], verbose=0)
+pred = model.predict(x_test[:10])
 print("Predicted:", (pred.flatten() > 0.5).astype(int))
 print("Actual:   ", y_test[:10])
 print("1 = positive review, 0 = negative review")
 
-plt.subplot(1, 2, 1)
-plt.plot(history.history["accuracy"], label="Train")
-plt.plot(history.history["val_accuracy"], label="Validation")
-plt.title("Accuracy")
-plt.legend()
-plt.subplot(1, 2, 2)
-plt.plot(history.history["loss"], label="Train")
-plt.plot(history.history["val_loss"], label="Validation")
-plt.title("Loss")
+plt.plot(history.history["accuracy"], label="Accuracy")
+plt.plot(history.history["loss"], label="Loss")
+plt.xlabel("Epoch")
 plt.legend()
 plt.show()
 ```
@@ -63,13 +57,15 @@ Model: "sequential"
  Trainable params: 328,353 (1.25 MB)
  Non-trainable params: 0 (0.00 B)
 Epoch 1/3
-313/313 - 7s - 23ms/step - accuracy: 0.7718 - loss: 0.4666 - val_accuracy: 0.8662 - val_loss: 0.3312
+391/391 ━━━━━━━━━━━━━━━━━━━━ 8s 21ms/step - accuracy: 0.8049 - loss: 0.4183
 Epoch 2/3
-313/313 - 7s - 21ms/step - accuracy: 0.8974 - loss: 0.2630 - val_accuracy: 0.8572 - val_loss: 0.3695
+391/391 ━━━━━━━━━━━━━━━━━━━━ 8s 20ms/step - accuracy: 0.9071 - loss: 0.2418
 Epoch 3/3
-313/313 - 7s - 21ms/step - accuracy: 0.9226 - loss: 0.2077 - val_accuracy: 0.8606 - val_loss: 0.4041
-Test loss: 0.41354450583457947
-Test accuracy: 0.8544800281524658
+391/391 ━━━━━━━━━━━━━━━━━━━━ 8s 20ms/step - accuracy: 0.9179 - loss: 0.2155
+782/782 ━━━━━━━━━━━━━━━━━━━━ 3s 4ms/step - accuracy: 0.8590 - loss: 0.3644
+Test loss: 0.3643895387649536
+Test accuracy: 0.8590400218963623
+1/1 ━━━━━━━━━━━━━━━━━━━━ 0s 42ms/step
 Predicted: [0 1 1 1 1 1 1 0 1 1]
 Actual:    [0 1 1 0 1 1 1 0 0 1]
 1 = positive review, 0 = negative review

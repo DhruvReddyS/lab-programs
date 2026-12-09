@@ -20,8 +20,8 @@ def lenet(lr, batch_size, epochs):
     ])
     model.compile(optimizer=keras.optimizers.Adam(learning_rate=lr),
                   loss="sparse_categorical_crossentropy", metrics=["accuracy"])
-    model.fit(x_train, y_train, epochs=epochs, batch_size=batch_size, verbose=0)
-    loss, acc = model.evaluate(x_test, y_test, verbose=0)
+    model.fit(x_train, y_train, epochs=epochs, batch_size=batch_size)
+    loss, acc = model.evaluate(x_test, y_test)
     print("Learning rate:", lr, "Batch size:", batch_size, "Epochs:", epochs, "Accuracy:", acc)
 
 

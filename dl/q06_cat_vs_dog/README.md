@@ -7,7 +7,6 @@
 Download: [cat_vs_dog.ipynb](cat_vs_dog.ipynb)
 
 ```python
-import numpy as np
 import matplotlib.pyplot as plt
 from tensorflow import keras
 
@@ -34,26 +33,20 @@ model = keras.Sequential([
 model.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accuracy"])
 model.summary()
 
-history = model.fit(x_train, y_train, epochs=10, batch_size=64, validation_split=0.1, verbose=2)
+history = model.fit(x_train, y_train, epochs=10, batch_size=64)
 
-loss, acc = model.evaluate(x_test, y_test, verbose=0)
+loss, acc = model.evaluate(x_test, y_test)
 print("Test loss:", loss)
 print("Test accuracy:", acc)
 
-names = np.array(["cat", "dog"])
-pred = (model.predict(x_test[:10], verbose=0).flatten() > 0.5).astype(int)
-print("Predicted:", names[pred])
-print("Actual:   ", names[y_test[:10]])
+pred = model.predict(x_test[:10])
+print("Predicted:", (pred.flatten() > 0.5).astype(int))
+print("Actual:   ", y_test[:10])
+print("0 = cat, 1 = dog")
 
-plt.subplot(1, 2, 1)
-plt.plot(history.history["accuracy"], label="Train")
-plt.plot(history.history["val_accuracy"], label="Validation")
-plt.title("Accuracy")
-plt.legend()
-plt.subplot(1, 2, 2)
-plt.plot(history.history["loss"], label="Train")
-plt.plot(history.history["val_loss"], label="Validation")
-plt.title("Loss")
+plt.plot(history.history["accuracy"], label="Accuracy")
+plt.plot(history.history["loss"], label="Loss")
+plt.xlabel("Epoch")
 plt.legend()
 plt.show()
 ```
@@ -83,29 +76,32 @@ Model: "sequential"
  Trainable params: 166,977 (652.25 KB)
  Non-trainable params: 0 (0.00 B)
 Epoch 1/10
-141/141 - 1s - 10ms/step - accuracy: 0.5969 - loss: 0.6640 - val_accuracy: 0.6550 - val_loss: 0.6254
+157/157 ━━━━━━━━━━━━━━━━━━━━ 1s 7ms/step - accuracy: 0.6015 - loss: 0.6580
 Epoch 2/10
-141/141 - 1s - 7ms/step - accuracy: 0.6679 - loss: 0.6057 - val_accuracy: 0.7000 - val_loss: 0.5853
+157/157 ━━━━━━━━━━━━━━━━━━━━ 1s 7ms/step - accuracy: 0.6830 - loss: 0.5939
 Epoch 3/10
-141/141 - 1s - 7ms/step - accuracy: 0.7034 - loss: 0.5661 - val_accuracy: 0.7140 - val_loss: 0.5701
+157/157 ━━━━━━━━━━━━━━━━━━━━ 1s 7ms/step - accuracy: 0.7080 - loss: 0.5585
 Epoch 4/10
-141/141 - 1s - 7ms/step - accuracy: 0.7262 - loss: 0.5400 - val_accuracy: 0.7030 - val_loss: 0.5640
+157/157 ━━━━━━━━━━━━━━━━━━━━ 1s 6ms/step - accuracy: 0.7322 - loss: 0.5330
 Epoch 5/10
-141/141 - 1s - 7ms/step - accuracy: 0.7429 - loss: 0.5131 - val_accuracy: 0.7150 - val_loss: 0.5519
+157/157 ━━━━━━━━━━━━━━━━━━━━ 1s 6ms/step - accuracy: 0.7482 - loss: 0.5075
 Epoch 6/10
-141/141 - 1s - 7ms/step - accuracy: 0.7616 - loss: 0.4866 - val_accuracy: 0.7290 - val_loss: 0.5359
+157/157 ━━━━━━━━━━━━━━━━━━━━ 1s 7ms/step - accuracy: 0.7647 - loss: 0.4831
 Epoch 7/10
-141/141 - 1s - 7ms/step - accuracy: 0.7768 - loss: 0.4617 - val_accuracy: 0.7380 - val_loss: 0.5309
+157/157 ━━━━━━━━━━━━━━━━━━━━ 1s 7ms/step - accuracy: 0.7791 - loss: 0.4589
 Epoch 8/10
-141/141 - 1s - 7ms/step - accuracy: 0.7950 - loss: 0.4368 - val_accuracy: 0.7370 - val_loss: 0.5317
+157/157 ━━━━━━━━━━━━━━━━━━━━ 1s 7ms/step - accuracy: 0.7960 - loss: 0.4339
 Epoch 9/10
-141/141 - 1s - 7ms/step - accuracy: 0.8062 - loss: 0.4152 - val_accuracy: 0.7410 - val_loss: 0.5344
+157/157 ━━━━━━━━━━━━━━━━━━━━ 1s 7ms/step - accuracy: 0.8079 - loss: 0.4089
 Epoch 10/10
-141/141 - 1s - 8ms/step - accuracy: 0.8227 - loss: 0.3931 - val_accuracy: 0.7270 - val_loss: 0.5528
-Test loss: 0.5508654117584229
+157/157 ━━━━━━━━━━━━━━━━━━━━ 1s 6ms/step - accuracy: 0.8245 - loss: 0.3841
+63/63 ━━━━━━━━━━━━━━━━━━━━ 0s 2ms/step - accuracy: 0.7345 - loss: 0.5493
+Test loss: 0.5493431687355042
 Test accuracy: 0.734499990940094
-Predicted: ['cat' 'cat' 'dog' 'dog' 'cat' 'dog' 'dog' 'dog' 'cat' 'dog']
-Actual:    ['cat' 'cat' 'dog' 'dog' 'dog' 'dog' 'dog' 'dog' 'dog' 'cat']
+1/1 ━━━━━━━━━━━━━━━━━━━━ 0s 23ms/step
+Predicted: [0 0 1 1 1 1 1 1 1 0]
+Actual:    [0 0 1 1 1 1 1 1 1 0]
+0 = cat, 1 = dog
 ```
 
 ![Output graph](output.png)

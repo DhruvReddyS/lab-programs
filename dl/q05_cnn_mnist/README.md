@@ -27,25 +27,19 @@ model = keras.Sequential([
 model.compile(optimizer="adam", loss="sparse_categorical_crossentropy", metrics=["accuracy"])
 model.summary()
 
-history = model.fit(x_train, y_train, epochs=3, batch_size=64, validation_split=0.1, verbose=2)
+history = model.fit(x_train, y_train, epochs=3, batch_size=64)
 
-loss, acc = model.evaluate(x_test, y_test, verbose=0)
+loss, acc = model.evaluate(x_test, y_test)
 print("Test loss:", loss)
 print("Test accuracy:", acc)
 
-pred = model.predict(x_test[:10], verbose=0).argmax(axis=1)
+pred = model.predict(x_test[:10]).argmax(axis=1)
 print("Predicted:", pred)
 print("Actual:   ", y_test[:10])
 
-plt.subplot(1, 2, 1)
-plt.plot(history.history["accuracy"], label="Train")
-plt.plot(history.history["val_accuracy"], label="Validation")
-plt.title("Accuracy")
-plt.legend()
-plt.subplot(1, 2, 2)
-plt.plot(history.history["loss"], label="Train")
-plt.plot(history.history["val_loss"], label="Validation")
-plt.title("Loss")
+plt.plot(history.history["accuracy"], label="Accuracy")
+plt.plot(history.history["loss"], label="Loss")
+plt.xlabel("Epoch")
 plt.legend()
 plt.show()
 ```
@@ -74,13 +68,15 @@ Model: "sequential"
  Trainable params: 121,930 (476.29 KB)
  Non-trainable params: 0 (0.00 B)
 Epoch 1/3
-844/844 - 5s - 5ms/step - accuracy: 0.9417 - loss: 0.1931 - val_accuracy: 0.9828 - val_loss: 0.0601
+938/938 ━━━━━━━━━━━━━━━━━━━━ 4s 4ms/step - accuracy: 0.9472 - loss: 0.1744
 Epoch 2/3
-844/844 - 4s - 5ms/step - accuracy: 0.9821 - loss: 0.0578 - val_accuracy: 0.9878 - val_loss: 0.0440
+938/938 ━━━━━━━━━━━━━━━━━━━━ 4s 4ms/step - accuracy: 0.9835 - loss: 0.0546
 Epoch 3/3
-844/844 - 5s - 6ms/step - accuracy: 0.9876 - loss: 0.0394 - val_accuracy: 0.9882 - val_loss: 0.0420
-Test loss: 0.03419622778892517
-Test accuracy: 0.9887999892234802
+938/938 ━━━━━━━━━━━━━━━━━━━━ 4s 4ms/step - accuracy: 0.9886 - loss: 0.0366
+313/313 ━━━━━━━━━━━━━━━━━━━━ 0s 1ms/step - accuracy: 0.9878 - loss: 0.0397
+Test loss: 0.039709486067295074
+Test accuracy: 0.9878000020980835
+1/1 ━━━━━━━━━━━━━━━━━━━━ 0s 17ms/step
 Predicted: [7 2 1 0 4 1 4 9 5 9]
 Actual:    [7 2 1 0 4 1 4 9 5 9]
 ```

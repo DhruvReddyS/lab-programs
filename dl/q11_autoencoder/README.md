@@ -22,24 +22,21 @@ autoencoder = keras.Model(inputs, decoded)
 encoder = keras.Model(inputs, encoded)
 autoencoder.compile(optimizer="adam", loss="binary_crossentropy")
 autoencoder.summary()
-encoder.summary()
 
-autoencoder.fit(x_train, x_train, epochs=5, batch_size=256, validation_split=0.1, verbose=2)
+autoencoder.fit(x_train, x_train, epochs=5, batch_size=256)
 
-codes = encoder.predict(x_test[:5], verbose=0)
-images = autoencoder.predict(x_test[:5], verbose=0)
+codes = encoder.predict(x_test[:1])
+images = autoencoder.predict(x_test[:1])
 print("Original size:", x_test.shape[1])
 print("Encoded size:", codes.shape[1])
-print("Encoded first image:", codes[0])
+print("Encoded image:", codes[0])
 
-for i in range(5):
-    plt.subplot(2, 5, i + 1)
-    plt.imshow(x_test[i].reshape(28, 28), cmap="gray")
-    plt.axis("off")
-    plt.subplot(2, 5, i + 6)
-    plt.imshow(images[i].reshape(28, 28), cmap="gray")
-    plt.axis("off")
-plt.suptitle("Top: original    Bottom: reconstructed")
+plt.subplot(1, 2, 1)
+plt.imshow(x_test[0].reshape(28, 28), cmap="gray")
+plt.title("Original")
+plt.subplot(1, 2, 2)
+plt.imshow(images[0].reshape(28, 28), cmap="gray")
+plt.title("Reconstructed")
 plt.show()
 ```
 
@@ -58,35 +55,26 @@ Model: "functional"
  Total params: 50,992 (199.19 KB)
  Trainable params: 50,992 (199.19 KB)
  Non-trainable params: 0 (0.00 B)
-Model: "functional_1"
-┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
-┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
-┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
-│ input_layer (InputLayer)        │ (None, 784)            │             0 │
-├─────────────────────────────────┼────────────────────────┼───────────────┤
-│ dense (Dense)                   │ (None, 32)             │        25,120 │
-└─────────────────────────────────┴────────────────────────┴───────────────┘
- Total params: 25,120 (98.12 KB)
- Trainable params: 25,120 (98.12 KB)
- Non-trainable params: 0 (0.00 B)
 Epoch 1/5
-211/211 - 1s - 3ms/step - loss: 0.2844 - val_loss: 0.1945
+235/235 ━━━━━━━━━━━━━━━━━━━━ 1s 2ms/step - loss: 0.2744
 Epoch 2/5
-211/211 - 0s - 2ms/step - loss: 0.1761 - val_loss: 0.1595
+235/235 ━━━━━━━━━━━━━━━━━━━━ 1s 2ms/step - loss: 0.1724
 Epoch 3/5
-211/211 - 0s - 2ms/step - loss: 0.1498 - val_loss: 0.1398
+235/235 ━━━━━━━━━━━━━━━━━━━━ 1s 2ms/step - loss: 0.1440
 Epoch 4/5
-211/211 - 1s - 3ms/step - loss: 0.1337 - val_loss: 0.1268
+235/235 ━━━━━━━━━━━━━━━━━━━━ 0s 2ms/step - loss: 0.1281
 Epoch 5/5
-211/211 - 1s - 3ms/step - loss: 0.1227 - val_loss: 0.1179
+235/235 ━━━━━━━━━━━━━━━━━━━━ 1s 2ms/step - loss: 0.1179
+1/1 ━━━━━━━━━━━━━━━━━━━━ 0s 14ms/step
+1/1 ━━━━━━━━━━━━━━━━━━━━ 0s 15ms/step
 Original size: 784
 Encoded size: 32
-Encoded first image: [ 7.528402    2.0372062   4.1434946   9.220621    6.8737054   1.8264987
-  2.7995481   0.          2.434255    4.5538063   0.          2.9246125
-  5.67615     0.5704513   0.          2.6374748   5.9711003   0.38246438
- 11.972855    2.6742768   3.4727526   3.6885314   3.8538342   9.22521
-  1.6001372   0.8503635   2.2649384   7.4439206   5.755661    6.2532372
-  5.7516227   9.1565275 ]
+Encoded image: [ 6.548304    2.811607    4.242943   13.944327    4.9357696   9.255407
+  4.018589    7.7501097   0.          5.3729863   3.8029644   5.5369506
+  3.955792    3.5734324   2.1263103   0.          2.289143    0.93465203
+  3.8778925   0.25462973  4.123227    5.8507137   8.294211    2.3282125
+  0.          5.5520196   5.355154    4.5710163   7.0996494   4.768034
+  7.171553    4.7666197 ]
 ```
 
 ![Output graph](output.png)

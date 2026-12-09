@@ -1,4 +1,3 @@
-import numpy as np
 import matplotlib.pyplot as plt
 from tensorflow import keras
 
@@ -25,25 +24,19 @@ model = keras.Sequential([
 model.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accuracy"])
 model.summary()
 
-history = model.fit(x_train, y_train, epochs=10, batch_size=64, validation_split=0.1, verbose=2)
+history = model.fit(x_train, y_train, epochs=10, batch_size=64)
 
-loss, acc = model.evaluate(x_test, y_test, verbose=0)
+loss, acc = model.evaluate(x_test, y_test)
 print("Test loss:", loss)
 print("Test accuracy:", acc)
 
-names = np.array(["cat", "dog"])
-pred = (model.predict(x_test[:10], verbose=0).flatten() > 0.5).astype(int)
-print("Predicted:", names[pred])
-print("Actual:   ", names[y_test[:10]])
+pred = model.predict(x_test[:10])
+print("Predicted:", (pred.flatten() > 0.5).astype(int))
+print("Actual:   ", y_test[:10])
+print("0 = cat, 1 = dog")
 
-plt.subplot(1, 2, 1)
-plt.plot(history.history["accuracy"], label="Train")
-plt.plot(history.history["val_accuracy"], label="Validation")
-plt.title("Accuracy")
-plt.legend()
-plt.subplot(1, 2, 2)
-plt.plot(history.history["loss"], label="Train")
-plt.plot(history.history["val_loss"], label="Validation")
-plt.title("Loss")
+plt.plot(history.history["accuracy"], label="Accuracy")
+plt.plot(history.history["loss"], label="Loss")
+plt.xlabel("Epoch")
 plt.legend()
 plt.show()
