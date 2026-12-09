@@ -13,8 +13,8 @@ def lenet(lr, batch_size, epochs):
         keras.layers.AveragePooling2D((2, 2)),
         keras.layers.Conv2D(16, (5, 5), activation="tanh"),
         keras.layers.AveragePooling2D((2, 2)),
+        keras.layers.Conv2D(120, (5, 5), activation="tanh"),
         keras.layers.Flatten(),
-        keras.layers.Dense(120, activation="tanh"),
         keras.layers.Dense(84, activation="tanh"),
         keras.layers.Dense(10, activation="softmax"),
     ])
