@@ -3,31 +3,30 @@ import matplotlib.pyplot as plt
 from tensorflow import keras
 
 data = np.sin(np.arange(0, 100, 0.1))
-window = 10
 
-X = np.array([data[i:i + window] for i in range(len(data) - window)]).reshape(-1, window, 1)
-y = data[window:]
-
-split = int(len(X) * 0.8)
-x_train, x_test = X[:split], X[split:]
-y_train, y_test = y[:split], y[split:]
+X = []
+y = []
+for i in range(len(data) - 10):
+    X.append(data[i:i + 10])
+    y.append(data[i + 10])
+X = np.array(X).reshape(-1, 10, 1)
+y = np.array(y)
 
 model = keras.Sequential([
-    keras.Input(shape=(window, 1)),
+    keras.Input(shape=(10, 1)),
     keras.layers.SimpleRNN(32),
-    keras.layers.Dense(1),
+    keras.layers.Dense(1)
 ])
+
 model.compile(optimizer="adam", loss="mse")
-model.summary()
+model.fit(X[:800], y[:800], epochs=10)
 
-model.fit(x_train, y_train, epochs=10, batch_size=32)
+loss = model.evaluate(X[800:], y[800:])
+print("Test loss:", loss)
 
-pred = model.predict(x_test).flatten()
-print("Test MSE:", np.mean((pred - y_test) ** 2))
-print("Actual:   ", y_test[:5])
-print("Predicted:", pred[:5])
+pred = model.predict(X[800:])
 
-plt.plot(y_test, label="Actual")
+plt.plot(y[800:], label="Actual")
 plt.plot(pred, label="Predicted")
 plt.legend()
 plt.show()
