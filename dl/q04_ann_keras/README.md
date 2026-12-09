@@ -33,15 +33,9 @@ pred = model.predict(x_test[:10], verbose=0).argmax(axis=1)
 print("Predicted:", pred)
 print("Actual:   ", y_test[:10])
 
-plt.subplot(1, 2, 1)
-plt.plot(history.history["accuracy"], label="Train")
-plt.plot(history.history["val_accuracy"], label="Validation")
-plt.title("Accuracy")
-plt.legend()
-plt.subplot(1, 2, 2)
-plt.plot(history.history["loss"], label="Train")
-plt.plot(history.history["val_loss"], label="Validation")
-plt.title("Loss")
+plt.plot(history.history["accuracy"], label="Accuracy")
+plt.plot(history.history["loss"], label="Loss")
+plt.xlabel("Epoch")
 plt.legend()
 plt.show()
 ```
@@ -62,18 +56,18 @@ Model: "sequential"
  Trainable params: 109,386 (427.29 KB)
  Non-trainable params: 0 (0.00 B)
 Epoch 1/5
-1688/1688 - 2s - 1ms/step - accuracy: 0.9229 - loss: 0.2585 - val_accuracy: 0.9682 - val_loss: 0.1105
+1688/1688 - 2s - 1ms/step - accuracy: 0.9250 - loss: 0.2531 - val_accuracy: 0.9662 - val_loss: 0.1122
 Epoch 2/5
-1688/1688 - 2s - 996us/step - accuracy: 0.9674 - loss: 0.1078 - val_accuracy: 0.9735 - val_loss: 0.0885
+1688/1688 - 2s - 1ms/step - accuracy: 0.9665 - loss: 0.1096 - val_accuracy: 0.9715 - val_loss: 0.0957
 Epoch 3/5
-1688/1688 - 2s - 1ms/step - accuracy: 0.9787 - loss: 0.0729 - val_accuracy: 0.9752 - val_loss: 0.0891
+1688/1688 - 2s - 1ms/step - accuracy: 0.9775 - loss: 0.0747 - val_accuracy: 0.9725 - val_loss: 0.0994
 Epoch 4/5
-1688/1688 - 2s - 911us/step - accuracy: 0.9842 - loss: 0.0533 - val_accuracy: 0.9755 - val_loss: 0.0885
+1688/1688 - 2s - 995us/step - accuracy: 0.9837 - loss: 0.0533 - val_accuracy: 0.9728 - val_loss: 0.1025
 Epoch 5/5
-1688/1688 - 2s - 916us/step - accuracy: 0.9885 - loss: 0.0383 - val_accuracy: 0.9765 - val_loss: 0.0972
-Test loss: 0.0985371321439743
-Test accuracy: 0.9725000262260437
-Predicted: [7 2 1 0 4 1 4 9 5 9]
+1688/1688 - 2s - 1ms/step - accuracy: 0.9878 - loss: 0.0399 - val_accuracy: 0.9712 - val_loss: 0.1096
+Test loss: 0.11012490093708038
+Test accuracy: 0.9685999751091003
+Predicted: [7 2 1 0 4 1 4 9 4 9]
 Actual:    [7 2 1 0 4 1 4 9 5 9]
 ```
 
