@@ -7,6 +7,8 @@ All 12 questions: short, simple Python code, how to run it in Anaconda Jupyter N
 ## Run in Jupyter
 Open Jupyter Notebook, New, Python 3. Copy the code, paste it into a cell, press **Shift+Enter**. Or download the question's `.ipynb` and open it.
 
+**All 12 programs as PDF:** [dl/all_programs.pdf](dl/all_programs.pdf)
+
 **All 12 in one notebook:** [dl/all_questions.ipynb](dl/all_questions.ipynb)
 
 ## Questions
