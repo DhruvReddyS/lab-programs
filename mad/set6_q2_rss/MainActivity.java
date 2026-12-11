@@ -14,9 +14,11 @@ public class MainActivity extends AppCompatActivity {
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
 
-        ListView list = findViewById(R.id.list);
+        ListView list = new ListView(this);
+        list.setPadding(30, 150, 30, 30);
+        setContentView(list);
+
         ArrayList<String> titles = new ArrayList<>();
 
         new Thread(() -> {

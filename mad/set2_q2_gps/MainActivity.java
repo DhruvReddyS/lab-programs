@@ -4,6 +4,7 @@ import android.Manifest;
 import android.content.pm.PackageManager;
 import android.location.LocationManager;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -12,8 +13,12 @@ public class MainActivity extends AppCompatActivity {
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-        text = findViewById(R.id.text);
+
+        text = new TextView(this);
+        text.setText("Waiting for location...");
+        text.setTextSize(22);
+        text.setGravity(Gravity.CENTER);
+        setContentView(text);
 
         requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, 1);
         getLocation();

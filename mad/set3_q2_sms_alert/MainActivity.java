@@ -9,6 +9,8 @@ import android.content.IntentFilter;
 import android.os.Bundle;
 import android.provider.Telephony;
 import android.telephony.SmsMessage;
+import android.view.Gravity;
+import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
@@ -26,7 +28,12 @@ public class MainActivity extends AppCompatActivity {
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+
+        TextView text = new TextView(this);
+        text.setText("Waiting for SMS...");
+        text.setTextSize(22);
+        text.setGravity(Gravity.CENTER);
+        setContentView(text);
 
         requestPermissions(new String[]{Manifest.permission.RECEIVE_SMS}, 1);
         registerReceiver(receiver, new IntentFilter("android.provider.Telephony.SMS_RECEIVED"));

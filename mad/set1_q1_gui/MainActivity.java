@@ -3,7 +3,9 @@ package com.example.myapp;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -13,14 +15,30 @@ public class MainActivity extends AppCompatActivity {
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
 
-        TextView text = findViewById(R.id.text);
-        Button fontBtn = findViewById(R.id.fontBtn);
-        Button colorBtn = findViewById(R.id.colorBtn);
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setGravity(Gravity.CENTER);
+        layout.setPadding(50, 150, 50, 50);
 
-        int[] colors = {Color.RED, Color.GREEN, Color.BLUE, Color.MAGENTA, Color.BLACK};
+        TextView text = new TextView(this);
+        text.setText("Hello World");
+        text.setTextSize(25);
+        text.setGravity(Gravity.CENTER);
+
+        Button fontBtn = new Button(this);
+        fontBtn.setText("Change Font");
+
+        Button colorBtn = new Button(this);
+        colorBtn.setText("Change Colour");
+
+        layout.addView(text);
+        layout.addView(fontBtn);
+        layout.addView(colorBtn);
+        setContentView(layout);
+
         Typeface[] fonts = {Typeface.DEFAULT, Typeface.SERIF, Typeface.MONOSPACE, Typeface.DEFAULT_BOLD};
+        int[] colors = {Color.RED, Color.GREEN, Color.BLUE, Color.MAGENTA, Color.BLACK};
 
         fontBtn.setOnClickListener(v -> {
             f = (f + 1) % fonts.length;

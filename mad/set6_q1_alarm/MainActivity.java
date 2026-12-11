@@ -7,7 +7,9 @@ import android.content.Context;
 import android.content.Intent;
 import android.media.RingtoneManager;
 import android.os.Bundle;
-import android.widget.TimePicker;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import java.util.Calendar;
@@ -16,14 +18,32 @@ public class MainActivity extends AppCompatActivity {
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
 
-        TimePicker timePicker = findViewById(R.id.timePicker);
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setPadding(50, 150, 50, 50);
 
-        findViewById(R.id.setBtn).setOnClickListener(v -> {
+        EditText hour = new EditText(this);
+        hour.setHint("Hour (0-23)");
+
+        EditText minute = new EditText(this);
+        minute.setHint("Minute (0-59)");
+
+        Button setBtn = new Button(this);
+        setBtn.setText("Set Alarm");
+
+        layout.addView(hour);
+        layout.addView(minute);
+        layout.addView(setBtn);
+        setContentView(layout);
+
+        setBtn.setOnClickListener(v -> {
+            int h = Integer.parseInt(hour.getText().toString());
+            int m = Integer.parseInt(minute.getText().toString());
+
             Calendar cal = Calendar.getInstance();
-            cal.set(Calendar.HOUR_OF_DAY, timePicker.getHour());
-            cal.set(Calendar.MINUTE, timePicker.getMinute());
+            cal.set(Calendar.HOUR_OF_DAY, h);
+            cal.set(Calendar.MINUTE, m);
             cal.set(Calendar.SECOND, 0);
             if (cal.getTimeInMillis() < System.currentTimeMillis()) {
                 cal.add(Calendar.DAY_OF_MONTH, 1);
@@ -34,7 +54,7 @@ public class MainActivity extends AppCompatActivity {
             AlarmManager am = (AlarmManager) getSystemService(ALARM_SERVICE);
             am.setExact(AlarmManager.RTC_WAKEUP, cal.getTimeInMillis(), pi);
 
-            Toast.makeText(this, "Alarm set for " + timePicker.getHour() + ":" + timePicker.getMinute(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Alarm set for " + h + ":" + m, Toast.LENGTH_SHORT).show();
         });
     }
 

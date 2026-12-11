@@ -1,6 +1,6 @@
 # Mobile Application Development Lab External
 
-All 7 sets: short, simple Java programs for Android Studio, step-by-step run instructions, and real emulator screenshots.
+All 7 sets: short, simple Java-only programs (no XML) for Android Studio, step-by-step run instructions, and real emulator screenshots.
 
 **Website:** https://dhruvreddys.github.io/lab-programs/
 
@@ -20,6 +20,6 @@ All 7 sets: short, simple Java programs for Android Studio, step-by-step run ins
 
 ## Every program in Android Studio
 1. New Project → Empty Views Activity → Name **MyApp**, Language **Java**, Minimum SDK **API 24** → Finish.
-2. Replace `activity_main.xml` and `MainActivity.java` with the program's files.
+2. Replace everything in `MainActivity.java` with the program (no XML needed).
 3. Add the program's permission lines to `AndroidManifest.xml` (only where the program lists them).
 4. Start an emulator from Device Manager and click Run ▶.

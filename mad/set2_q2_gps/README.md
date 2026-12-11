@@ -9,43 +9,23 @@
 2. Name: MyApp, Language: Java, Minimum SDK: API 24 → Finish. Wait until Gradle sync at the bottom finishes.
    - With the name MyApp the package is com.example.myapp, the same as the first line of the code below.
 
-3. Open app → res → layout → activity_main.xml. Click Code at the top right, select all (Ctrl+A), delete, and paste activity_main.xml from below.
-
-4. Open app → java → com.example.myapp → MainActivity.java. Select all (Ctrl+A), delete, and paste MainActivity.java from below.
+3. Open app → java → com.example.myapp → MainActivity.java. Select all (Ctrl+A), delete, and paste MainActivity.java from below.
+   - The whole screen is made in Java, so there is no XML to type. Do not touch activity_main.xml.
    - If your project has another name, keep your own first line (package ...) and paste everything after it.
 
-5. Open app → manifests → AndroidManifest.xml and paste this just above the line <application:
+4. Open app → manifests → AndroidManifest.xml and paste this just above the line <application:
 
 ```xml
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 ```
 
-6. Start an emulator: Device Manager on the right → ▶ next to a phone. Then click the green Run ▶ button (Shift+F10).
+5. Start an emulator: Device Manager on the right → ▶ next to a phone. Then click the green Run ▶ button (Shift+F10).
 
-7. Test it:
+6. Test it:
    - Tap While using the app when it asks for location permission.
    - On the emulator, GPS has no real position: click ⋮ (More) on the emulator toolbar → Location, pick a place on the map and click Set Location. The latitude and longitude appear on the screen.
 
 ## Code
-
-### activity_main.xml
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:fitsSystemWindows="true">
-
-    <TextView
-        android:id="@+id/text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Waiting for location..."
-        android:textSize="22sp" />
-</LinearLayout>
-```
 
 ### MainActivity.java
 ```java
@@ -55,6 +35,7 @@ import android.Manifest;
 import android.content.pm.PackageManager;
 import android.location.LocationManager;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -63,8 +44,12 @@ public class MainActivity extends AppCompatActivity {
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-        text = findViewById(R.id.text);
+
+        text = new TextView(this);
+        text.setText("Waiting for location...");
+        text.setTextSize(22);
+        text.setGravity(Gravity.CENTER);
+        setContentView(text);
 
         requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, 1);
         getLocation();
@@ -93,5 +78,5 @@ public class MainActivity extends AppCompatActivity {
 
 ## Troubleshooting
 - **Stays on Waiting for location...**: Send a location from the emulator: ⋮ → Location → Set Location. On a real phone, turn on Location and stand near a window.
-- **Cannot resolve symbol R (red text)**: Wait for Gradle sync to finish, or click File → Sync Project with Gradle Files. Check that the first line package matches your project.
-- **App keeps stopping**: Open Logcat at the bottom of Android Studio and read the red line. Usually a missing line in AndroidManifest.xml or an id in Java that is not in activity_main.xml.
+- **Cannot resolve symbol R (red text)**: Wait for Gradle sync to finish, or click File → Sync Project with Gradle Files. Check that the first line package matches your project. Red text on a class name: click it and press Alt+Enter to import it.
+- **App keeps stopping**: Open Logcat at the bottom of Android Studio and read the red line. Usually a missing permission line in AndroidManifest.xml or an empty number box.

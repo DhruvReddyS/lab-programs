@@ -9,57 +9,25 @@
 2. Name: MyApp, Language: Java, Minimum SDK: API 24 → Finish. Wait until Gradle sync at the bottom finishes.
    - With the name MyApp the package is com.example.myapp, the same as the first line of the code below.
 
-3. Open app → res → layout → activity_main.xml. Click Code at the top right, select all (Ctrl+A), delete, and paste activity_main.xml from below.
-
-4. Open app → java → com.example.myapp → MainActivity.java. Select all (Ctrl+A), delete, and paste MainActivity.java from below.
+3. Open app → java → com.example.myapp → MainActivity.java. Select all (Ctrl+A), delete, and paste MainActivity.java from below.
+   - The whole screen is made in Java, so there is no XML to type. Do not touch activity_main.xml.
    - If your project has another name, keep your own first line (package ...) and paste everything after it.
 
-5. Start an emulator: Device Manager on the right → ▶ next to a phone. Then click the green Run ▶ button (Shift+F10).
+4. Start an emulator: Device Manager on the right → ▶ next to a phone. Then click the green Run ▶ button (Shift+F10).
 
-6. Test it:
+5. Test it:
    - Tap Start Threads: both numbers change together every second, showing two threads running at once.
 
 ## Code
-
-### activity_main.xml
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:fitsSystemWindows="true">
-
-    <TextView
-        android:id="@+id/text1"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Thread 1: 0"
-        android:textSize="24sp" />
-
-    <TextView
-        android:id="@+id/text2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Thread 2: 10"
-        android:textSize="24sp" />
-
-    <Button
-        android:id="@+id/startBtn"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:text="Start Threads" />
-</LinearLayout>
-```
 
 ### MainActivity.java
 ```java
 package com.example.myapp;
 
 import android.os.Bundle;
+import android.view.Gravity;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -67,11 +35,27 @@ public class MainActivity extends AppCompatActivity {
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
 
-        TextView text1 = findViewById(R.id.text1);
-        TextView text2 = findViewById(R.id.text2);
-        Button startBtn = findViewById(R.id.startBtn);
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setGravity(Gravity.CENTER);
+        layout.setPadding(50, 150, 50, 50);
+
+        TextView text1 = new TextView(this);
+        text1.setText("Thread 1: 0");
+        text1.setTextSize(24);
+
+        TextView text2 = new TextView(this);
+        text2.setText("Thread 2: 10");
+        text2.setTextSize(24);
+
+        Button startBtn = new Button(this);
+        startBtn.setText("Start Threads");
+
+        layout.addView(text1);
+        layout.addView(text2);
+        layout.addView(startBtn);
+        setContentView(layout);
 
         startBtn.setOnClickListener(v -> {
             Thread t1 = new Thread(() -> {
@@ -108,5 +92,5 @@ public class MainActivity extends AppCompatActivity {
 <img src="output2.png" width="300">
 
 ## Troubleshooting
-- **Cannot resolve symbol R (red text)**: Wait for Gradle sync to finish, or click File → Sync Project with Gradle Files. Check that the first line package matches your project.
-- **App keeps stopping**: Open Logcat at the bottom of Android Studio and read the red line. Usually a missing line in AndroidManifest.xml or an id in Java that is not in activity_main.xml.
+- **Cannot resolve symbol R (red text)**: Wait for Gradle sync to finish, or click File → Sync Project with Gradle Files. Check that the first line package matches your project. Red text on a class name: click it and press Alt+Enter to import it.
+- **App keeps stopping**: Open Logcat at the bottom of Android Studio and read the red line. Usually a missing permission line in AndroidManifest.xml or an empty number box.
