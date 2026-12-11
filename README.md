@@ -1,29 +1,25 @@
-# Deep Learning Lab External
+# Mobile Application Development Lab External
 
-All 12 questions: short, simple Python code, how to run it in Anaconda Jupyter Notebook, and real outputs.
+All 7 sets: short, simple Java programs for Android Studio, step-by-step run instructions, and real emulator screenshots.
 
 **Website:** https://dhruvreddys.github.io/lab-programs/
 
-## Run in Jupyter
-Open Jupyter Notebook, New, Python 3. Copy the code, paste it into a cell, press **Shift+Enter**. Or download the question's `.ipynb` and open it.
+**All programs as PDF:** [mad/all_programs.pdf](mad/all_programs.pdf)
 
-**All 12 programs as PDF:** [dl/all_programs.pdf](dl/all_programs.pdf)
+## Sets
 
-**All 12 in one notebook:** [dl/all_questions.ipynb](dl/all_questions.ipynb)
-
-## Questions
-
-| No. | Question | Notebook |
+| Set | Question 1 | Question 2 |
 |---|---|---|
-| 1 | [Perceptron Learning for OR Gate Logic](dl/q01_perceptron_or/) | [perceptron_or.ipynb](dl/q01_perceptron_or/perceptron_or.ipynb) |
-| 2 | [Perceptron Learning for AND Gate Logic](dl/q02_perceptron_and/) | [perceptron_and.ipynb](dl/q02_perceptron_and/perceptron_and.ipynb) |
-| 3 | [Perceptron Learning for NOT Gate Logic](dl/q03_perceptron_not/) | [perceptron_not.ipynb](dl/q03_perceptron_not/perceptron_not.ipynb) |
-| 4 | [Implement ANN (Artificial Neural Network) using Keras](dl/q04_ann_keras/) | [ann.ipynb](dl/q04_ann_keras/ann.ipynb) |
-| 5 | [Implement Image classification Using CNN (MNIST dataset)](dl/q05_cnn_mnist/) | [cnn_mnist.ipynb](dl/q05_cnn_mnist/cnn_mnist.ipynb) |
-| 6 | [Implement Object recognition for (cat vs dog dataset)](dl/q06_cat_vs_dog/) | [cat_vs_dog.ipynb](dl/q06_cat_vs_dog/cat_vs_dog.ipynb) |
-| 7 | [Experiment with different values for hyperparameters like learning rate, batch size and number of epochs (LeNet)](dl/q07_lenet_hyperparameters/) | [lenet.ipynb](dl/q07_lenet_hyperparameters/lenet.ipynb) |
-| 8 | [Time Series Data Prediction using RNN (Recurrent Neural Network)](dl/q08_rnn_time_series/) | [rnn_time_series.ipynb](dl/q08_rnn_time_series/rnn_time_series.ipynb) |
-| 9 | [Text Classification using RNN - IMDB Dataset](dl/q09_rnn_imdb/) | [rnn_imdb.ipynb](dl/q09_rnn_imdb/rnn_imdb.ipynb) |
-| 10 | [Text Classification using LSTM - IMDB Dataset](dl/q10_lstm_imdb/) | [lstm_imdb.ipynb](dl/q10_lstm_imdb/lstm_imdb.ipynb) |
-| 11 | [Autoencoder Algorithm for encoding the real world data](dl/q11_autoencoder/) | [autoencoder.ipynb](dl/q11_autoencoder/autoencoder.ipynb) |
-| 12 | [Program on Activation Function (ReLU, Tanh, Softmax, Sigmoid)](dl/q12_activation_functions/) | [activation.ipynb](dl/q12_activation_functions/activation.ipynb) |
+| Set 1 | [Develop an application that uses GUI components, Font and Colours](mad/set1_q1_gui/) | [Implement an application that implements Multithreading](mad/set1_q2_multithreading/) |
+| Set 2 | [Develop an application that uses Layout Managers and Event Listeners](mad/set2_q1_layout_events/) | [Develop an application that uses GPS Location Information](mad/set2_q2_gps/) |
+| Set 3 | [Write an application that draws basic Graphical Primitives on the screen in Android](mad/set3_q1_graphics/) | [Implement an application that creates an alert upon receiving a message in Android](mad/set3_q2_sms_alert/) |
+| Set 4 | [Develop a Native Calculator Application](mad/set4_q1_calculator/) | [Develop an application that makes use of Database](mad/set4_q2_database/) |
+| Set 5 | [Implement an application that writes data to the SD Card](mad/set5_q1_sdcard/) | [Develop an Android application that makes use of Notification Manager](mad/set5_q2_notification/) |
+| Set 6 | [Write a Mobile Application that creates an Alarm Clock](mad/set6_q1_alarm/) | [Develop an application that makes use of RSS Feed](mad/set6_q2_rss/) |
+| Set 7 | [Develop an application that uses GUI components, Font and Colours](mad/set1_q1_gui/) | [Develop an Android application to send an Email](mad/set7_q2_email/) |
+
+## Every program in Android Studio
+1. New Project → Empty Views Activity → Name **MyApp**, Language **Java**, Minimum SDK **API 24** → Finish.
+2. Replace `activity_main.xml` and `MainActivity.java` with the program's files.
+3. Add the program's permission lines to `AndroidManifest.xml` (only where the program lists them).
+4. Start an emulator from Device Manager and click Run ▶.
