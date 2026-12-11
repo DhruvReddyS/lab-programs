@@ -25,53 +25,44 @@
 ```java
 package com.example.myapp;
 
-import android.os.Bundle;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import android.widget.Toast;
+import android.os.*;
+import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setPadding(50, 150, 50, 50);
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL);
+        l.setPadding(50, 150, 50, 50);
 
         EditText name = new EditText(this);
-        name.setHint("Enter your name");
+        name.setHint("Name");
+        Button submit = new Button(this);
+        submit.setText("Submit");
+        Button clear = new Button(this);
+        clear.setText("Clear");
+        TextView t = new TextView(this);
+        t.setTextSize(24);
 
         LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.addView(submit);
+        row.addView(clear);
 
-        Button submitBtn = new Button(this);
-        submitBtn.setText("Submit");
+        l.addView(name);
+        l.addView(row);
+        l.addView(t);
+        setContentView(l);
 
-        Button clearBtn = new Button(this);
-        clearBtn.setText("Clear");
-
-        TextView result = new TextView(this);
-        result.setTextSize(22);
-
-        row.addView(submitBtn);
-        row.addView(clearBtn);
-        layout.addView(name);
-        layout.addView(row);
-        layout.addView(result);
-        setContentView(layout);
-
-        submitBtn.setOnClickListener(v -> {
-            result.setText("Welcome " + name.getText().toString());
+        submit.setOnClickListener(v -> {
+            t.setText("Welcome " + name.getText());
             Toast.makeText(this, "Submit clicked", Toast.LENGTH_SHORT).show();
         });
 
-        clearBtn.setOnClickListener(v -> {
+        clear.setOnClickListener(v -> {
             name.setText("");
-            result.setText("");
+            t.setText("");
             Toast.makeText(this, "Clear clicked", Toast.LENGTH_SHORT).show();
         });
     }

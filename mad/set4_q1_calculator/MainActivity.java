@@ -1,60 +1,46 @@
 package com.example.myapp;
 
-import android.os.Bundle;
-import android.text.InputType;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.os.*;
+import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
-    EditText num1, num2;
-    TextView result;
 
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL);
+        l.setPadding(50, 150, 50, 50);
 
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setPadding(50, 150, 50, 50);
-
-        num1 = new EditText(this);
-        num1.setHint("Enter first number");
-        num1.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
-
-        num2 = new EditText(this);
-        num2.setHint("Enter second number");
-        num2.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        EditText n1 = new EditText(this);
+        n1.setHint("First number");
+        EditText n2 = new EditText(this);
+        n2.setHint("Second number");
+        TextView t = new TextView(this);
+        t.setTextSize(24);
 
         LinearLayout row = new LinearLayout(this);
         String[] ops = {"+", "-", "*", "/"};
         for (String op : ops) {
-            Button b = new Button(this);
-            b.setText(op);
-            b.setOnClickListener(v -> calculate(op));
-            row.addView(b);
+            Button btn = new Button(this);
+            btn.setText(op);
+            row.addView(btn);
+            btn.setOnClickListener(v -> {
+                double x = Double.parseDouble(n1.getText().toString());
+                double y = Double.parseDouble(n2.getText().toString());
+                double ans = 0;
+                if (op.equals("+")) ans = x + y;
+                if (op.equals("-")) ans = x - y;
+                if (op.equals("*")) ans = x * y;
+                if (op.equals("/")) ans = x / y;
+                t.setText("Result: " + ans);
+            });
         }
 
-        result = new TextView(this);
-        result.setText("Result: ");
-        result.setTextSize(24);
-
-        layout.addView(num1);
-        layout.addView(num2);
-        layout.addView(row);
-        layout.addView(result);
-        setContentView(layout);
-    }
-
-    void calculate(String op) {
-        double a = Double.parseDouble(num1.getText().toString());
-        double b = Double.parseDouble(num2.getText().toString());
-        double ans = 0;
-        if (op.equals("+")) ans = a + b;
-        if (op.equals("-")) ans = a - b;
-        if (op.equals("*")) ans = a * b;
-        if (op.equals("/")) ans = a / b;
-        result.setText("Result: " + ans);
+        l.addView(n1);
+        l.addView(n2);
+        l.addView(row);
+        l.addView(t);
+        setContentView(l);
     }
 }

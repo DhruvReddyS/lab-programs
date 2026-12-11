@@ -30,11 +30,9 @@
 ```java
 package com.example.myapp;
 
-import android.os.Bundle;
+import android.os.*;
 import android.util.Xml;
-import android.widget.ArrayAdapter;
-import android.widget.ListView;
-import android.widget.Toast;
+import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 import java.net.URL;
 import java.util.ArrayList;
@@ -42,31 +40,24 @@ import org.xmlpull.v1.XmlPullParser;
 
 public class MainActivity extends AppCompatActivity {
 
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
         ListView list = new ListView(this);
         list.setPadding(30, 150, 30, 30);
         setContentView(list);
 
-        ArrayList<String> titles = new ArrayList<>();
-
         new Thread(() -> {
             try {
-                URL url = new URL("https://feeds.bbci.co.uk/news/rss.xml");
-                XmlPullParser parser = Xml.newPullParser();
-                parser.setInput(url.openStream(), null);
-
-                while (parser.next() != XmlPullParser.END_DOCUMENT) {
-                    if (parser.getEventType() == XmlPullParser.START_TAG && parser.getName().equals("title")) {
-                        titles.add(parser.nextText());
+                ArrayList<String> titles = new ArrayList<>();
+                XmlPullParser x = Xml.newPullParser();
+                x.setInput(new URL("https://feeds.bbci.co.uk/news/rss.xml").openStream(), null);
+                while (x.next() != XmlPullParser.END_DOCUMENT) {
+                    if ("title".equals(x.getName()) && x.getEventType() == XmlPullParser.START_TAG) {
+                        titles.add(x.nextText());
                     }
                 }
-
                 runOnUiThread(() -> list.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, titles)));
-            } catch (Exception e) {
-                runOnUiThread(() -> Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show());
-            }
+            } catch (Exception e) { }
         }).start();
     }
 }
@@ -79,6 +70,6 @@ public class MainActivity extends AppCompatActivity {
 <img src="output1.png" width="300">
 
 ## Troubleshooting
-- **Error: Unable to resolve host**: No internet on the emulator or PC. Check the connection, or add the INTERNET permission line to AndroidManifest.xml.
+- **Screen stays empty**: No internet, or the INTERNET permission line is missing from AndroidManifest.xml. Check both and run again.
 - **Cannot resolve symbol R (red text)**: Wait for Gradle sync to finish, or click File → Sync Project with Gradle Files. Check that the first line package matches your project. Red text on a class name: click it and press Alt+Enter to import it.
 - **App keeps stopping**: Open Logcat at the bottom of Android Studio and read the red line. Usually a missing permission line in AndroidManifest.xml or an empty number box.

@@ -1,46 +1,33 @@
 package com.example.myapp;
 
-import android.Manifest;
 import android.app.AlertDialog;
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.os.Bundle;
+import android.content.*;
+import android.os.*;
 import android.provider.Telephony;
 import android.telephony.SmsMessage;
-import android.view.Gravity;
-import android.widget.TextView;
+import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
-    BroadcastReceiver receiver = new BroadcastReceiver() {
-        public void onReceive(Context context, Intent intent) {
-            SmsMessage[] msgs = Telephony.Sms.Intents.getMessagesFromIntent(intent);
-            new AlertDialog.Builder(MainActivity.this)
-                    .setTitle("New Message")
-                    .setMessage("From: " + msgs[0].getOriginatingAddress() + "\n\n" + msgs[0].getMessageBody())
-                    .setPositiveButton("OK", null)
-                    .show();
-        }
-    };
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        TextView t = new TextView(this);
+        t.setText("Waiting for SMS...");
+        t.setTextSize(24);
+        t.setPadding(50, 150, 50, 50);
+        setContentView(t);
+        requestPermissions(new String[]{"android.permission.RECEIVE_SMS"}, 1);
 
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-
-        TextView text = new TextView(this);
-        text.setText("Waiting for SMS...");
-        text.setTextSize(22);
-        text.setGravity(Gravity.CENTER);
-        setContentView(text);
-
-        requestPermissions(new String[]{Manifest.permission.RECEIVE_SMS}, 1);
-        registerReceiver(receiver, new IntentFilter("android.provider.Telephony.SMS_RECEIVED"));
-    }
-
-    protected void onDestroy() {
-        super.onDestroy();
-        unregisterReceiver(receiver);
+        registerReceiver(new BroadcastReceiver() {
+            public void onReceive(Context c, Intent i) {
+                SmsMessage sms = Telephony.Sms.Intents.getMessagesFromIntent(i)[0];
+                new AlertDialog.Builder(MainActivity.this)
+                        .setTitle("New Message")
+                        .setMessage("From: " + sms.getOriginatingAddress() + "\n" + sms.getMessageBody())
+                        .setPositiveButton("OK", null)
+                        .show();
+            }
+        }, new IntentFilter("android.provider.Telephony.SMS_RECEIVED"));
     }
 }

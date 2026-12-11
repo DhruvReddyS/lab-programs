@@ -1,1 +1,1 @@
-<receiver android:name=".MainActivity$AlarmReceiver" />
+<receiver android:name=".MainActivity$Alarm" />

@@ -1,57 +1,45 @@
 package com.example.myapp;
 
-import android.os.Bundle;
-import android.view.Gravity;
-import android.widget.Button;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.os.*;
+import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL);
+        l.setPadding(50, 150, 50, 50);
 
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setGravity(Gravity.CENTER);
-        layout.setPadding(50, 150, 50, 50);
+        TextView t1 = new TextView(this);
+        t1.setTextSize(24);
+        TextView t2 = new TextView(this);
+        t2.setTextSize(24);
+        Button start = new Button(this);
+        start.setText("Start Threads");
 
-        TextView text1 = new TextView(this);
-        text1.setText("Thread 1: 0");
-        text1.setTextSize(24);
+        l.addView(t1);
+        l.addView(t2);
+        l.addView(start);
+        setContentView(l);
 
-        TextView text2 = new TextView(this);
-        text2.setText("Thread 2: 10");
-        text2.setTextSize(24);
-
-        Button startBtn = new Button(this);
-        startBtn.setText("Start Threads");
-
-        layout.addView(text1);
-        layout.addView(text2);
-        layout.addView(startBtn);
-        setContentView(layout);
-
-        startBtn.setOnClickListener(v -> {
-            Thread t1 = new Thread(() -> {
+        start.setOnClickListener(v -> {
+            new Thread(() -> {
                 for (int i = 1; i <= 10; i++) {
                     int n = i;
-                    runOnUiThread(() -> text1.setText("Thread 1: " + n));
-                    try { Thread.sleep(1000); } catch (Exception e) { }
+                    runOnUiThread(() -> t1.setText("Thread 1: " + n));
+                    SystemClock.sleep(1000);
                 }
-            });
+            }).start();
 
-            Thread t2 = new Thread(() -> {
+            new Thread(() -> {
                 for (int i = 10; i >= 1; i--) {
                     int n = i;
-                    runOnUiThread(() -> text2.setText("Thread 2: " + n));
-                    try { Thread.sleep(1000); } catch (Exception e) { }
+                    runOnUiThread(() -> t2.setText("Thread 2: " + n));
+                    SystemClock.sleep(1000);
                 }
-            });
-
-            t1.start();
-            t2.start();
+            }).start();
         });
     }
 }

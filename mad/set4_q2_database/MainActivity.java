@@ -2,64 +2,53 @@ package com.example.myapp;
 
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
-import android.os.Bundle;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import android.widget.Toast;
+import android.os.*;
+import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setPadding(50, 150, 50, 50);
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL);
+        l.setPadding(50, 150, 50, 50);
 
         EditText name = new EditText(this);
-        name.setHint("Student name");
-
+        name.setHint("Name");
         EditText marks = new EditText(this);
         marks.setHint("Marks");
+        Button insert = new Button(this);
+        insert.setText("Insert");
+        Button view = new Button(this);
+        view.setText("View");
+        TextView t = new TextView(this);
+        t.setTextSize(20);
 
-        Button insertBtn = new Button(this);
-        insertBtn.setText("Insert");
-
-        Button viewBtn = new Button(this);
-        viewBtn.setText("View");
-
-        TextView result = new TextView(this);
-        result.setTextSize(20);
-
-        layout.addView(name);
-        layout.addView(marks);
-        layout.addView(insertBtn);
-        layout.addView(viewBtn);
-        layout.addView(result);
-        setContentView(layout);
+        l.addView(name);
+        l.addView(marks);
+        l.addView(insert);
+        l.addView(view);
+        l.addView(t);
+        setContentView(l);
 
         SQLiteDatabase db = openOrCreateDatabase("StudentDB", MODE_PRIVATE, null);
         db.execSQL("CREATE TABLE IF NOT EXISTS student(name TEXT, marks INTEGER)");
 
-        insertBtn.setOnClickListener(v -> {
-            db.execSQL("INSERT INTO student VALUES(?, ?)",
-                    new Object[]{name.getText().toString(), marks.getText().toString()});
-            Toast.makeText(this, "Record inserted", Toast.LENGTH_SHORT).show();
+        insert.setOnClickListener(v -> {
+            db.execSQL("INSERT INTO student VALUES('" + name.getText() + "', " + marks.getText() + ")");
+            Toast.makeText(this, "Inserted", Toast.LENGTH_SHORT).show();
             name.setText("");
             marks.setText("");
         });
 
-        viewBtn.setOnClickListener(v -> {
+        view.setOnClickListener(v -> {
             Cursor c = db.rawQuery("SELECT * FROM student", null);
-            String data = "Name - Marks\n";
+            String s = "Name - Marks\n";
             while (c.moveToNext()) {
-                data = data + c.getString(0) + " - " + c.getInt(1) + "\n";
+                s = s + c.getString(0) + " - " + c.getInt(1) + "\n";
             }
-            c.close();
-            result.setText(data);
+            t.setText(s);
         });
     }
 }

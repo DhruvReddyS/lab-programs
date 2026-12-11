@@ -1,33 +1,28 @@
 package com.example.myapp;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.os.Bundle;
+import android.graphics.*;
+import android.os.*;
 import android.view.View;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
         setContentView(new MyView(this));
     }
 
     static class MyView extends View {
-        Paint p = new Paint();
-
         MyView(Context c) {
             super(c);
         }
 
         protected void onDraw(Canvas c) {
-            c.drawColor(Color.WHITE);
+            Paint p = new Paint();
             p.setTextSize(50);
-            p.setStrokeWidth(8);
+            p.setStrokeWidth(10);
 
-            p.setColor(Color.BLACK);
             c.drawText("Graphical Primitives", 150, 250, p);
 
             p.setColor(Color.RED);
@@ -45,7 +40,6 @@ public class MainActivity extends AppCompatActivity {
             p.setColor(Color.BLACK);
             p.setStrokeWidth(25);
             c.drawPoint(800, 1000, p);
-            c.drawText("Point", 760, 1080, p);
         }
     }
 }
